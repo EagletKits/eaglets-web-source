@@ -69,7 +69,7 @@ function allFiles(dir) {
 }
 for (const asset of allFiles(dist)) known.add(asset);
 
-const BASE = process.env.BASE_PATH ?? '/eaglets-web';
+const BASE = process.env.BASE_PATH ?? '/';
 const stripBase = (href) => {
   if (BASE === '/' || BASE === '') return href;
   return href.startsWith(BASE) ? href.slice(BASE.length) || '/' : null;

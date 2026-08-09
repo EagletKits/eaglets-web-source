@@ -20,7 +20,7 @@
 
 import { chromium } from 'playwright-core';
 
-const BASE_URL = process.env.BASE_URL ?? 'http://localhost:4322/eaglets-web';
+const BASE_URL = process.env.BASE_URL ?? 'http://localhost:4322';
 import { existsSync } from 'node:fs';
 
 /*

@@ -6,39 +6,25 @@ import tailwindcss from '@tailwindcss/vite';
 import { REDIRECTS } from './src/lib/redirects.mjs';
 import { redirectStubs } from './src/lib/redirect-integration.mjs';
 
-// Deployment target is switchable in one place.
-//
-// GitHub Pages project site (today):
-//   SITE_URL=https://5417eaglets.github.io  BASE_PATH=/eaglets-web
-//
-// Custom domain (blocked — see below):
-//   SITE_URL=https://eagletskits.org  BASE_PATH=/
-//
-// Do not switch to this yet. Checked 8 August 2026: eagletskits.com,
-// eagletkits.com, and eagletskits.org all return NXDOMAIN. Not one of the
-// organization's domains resolves, including the one hyperlinked in every
-// outgoing email signature.
-//
-// THE INTENDED DOMAIN IS `.org`, AND IT WAS NEVER BOUGHT. The 2025-2026 Bill
-// of Materials carries a line item reading "Eaglets GitHub website domain name:
-// eagletskits.org", vendor Squarespace, $9.00 — with the Ordered column left
-// blank. The 2022 sponsorship packet also prints eagletskits.org as the website.
-// The email signature says eagletskits.com, which is a third spelling nobody
-// appears to own.
-//
-// So the cleanest reading is: `.org` is the intended canonical name, the $9
-// purchase never happened, and the signature has been pointing families and
-// sponsors at a domain the organization does not hold. Buy `.org` first, then
-// switch the two variables below.
-//
-// The GitHub Pages URL below is the only address that actually serves the site,
-// and it is what the 2026-2027 sponsorship packet prints as the website. It
-// stays the target until someone registers a domain and DNS resolves.
-//
-// Nothing else in the codebase hardcodes the origin or the base path; internal
-// links go through `href()` in src/lib/paths.ts.
-const SITE_URL = process.env.SITE_URL ?? 'https://5417eaglets.github.io';
-const BASE_PATH = process.env.BASE_PATH ?? '/eaglets-web';
+/*
+  Deployment target, switchable in one place.
+
+  GitHub Pages project site:
+    SITE_URL=https://<owner>.github.io   BASE_PATH=/<repository-name>
+
+  Custom domain:
+    SITE_URL=https://example.org         BASE_PATH=/
+
+  CI derives both from the repository automatically (see the deploy workflow),
+  so a fork needs no edit here to build correctly. Set the SITE_URL and
+  BASE_PATH repository variables to override.
+
+  Nothing else in the codebase hardcodes the origin or the base path; internal
+  links go through `href()` in src/lib/paths.ts, which is what makes moving
+  between a project URL and a custom domain a two-variable change.
+*/
+const SITE_URL = process.env.SITE_URL ?? 'http://localhost:4321';
+const BASE_PATH = process.env.BASE_PATH ?? '/';
 
 /**
  * Rewrite root-relative links and images inside Markdown content so they
@@ -59,7 +45,7 @@ const BASE_PATH = process.env.BASE_PATH ?? '/eaglets-web';
  * happening anyway: Astro now rewrites root-relative Markdown links against the
  * base path natively. The one such link in the content
  * (`camp-code-2025.md` → `/impact/news/`) renders as
- * `/eaglets-web/impact/news/` in the built HTML, which was verified directly
+ * the base-prefixed path in the built HTML, which was verified directly
  * rather than assumed.
  *
  * Two consequences worth knowing before you edit this file:

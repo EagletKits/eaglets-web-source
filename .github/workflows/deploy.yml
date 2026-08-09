@@ -50,13 +50,13 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://5417eaglets.github.io' }}
-          BASE_PATH: ${{ vars.BASE_PATH || '/eaglets-web' }}
+          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
+          BASE_PATH: ${{ vars.BASE_PATH || format('/{0}', github.event.repository.name) }}
 
       - name: Audit built output
         run: npm run audit
         env:
-          BASE_PATH: ${{ vars.BASE_PATH || '/eaglets-web' }}
+          BASE_PATH: ${{ vars.BASE_PATH || format('/{0}', github.event.repository.name) }}
 
       # Section 24.4. Reports expired programs, passed deadlines, lapsed
       # sponsorships, and stale resources. Deliberately non-blocking — a date
@@ -74,14 +74,16 @@ jobs:
         run: npx playwright-core install --with-deps chromium
 
       - name: Browser checks
+        env:
+          BASE_PATH: ${{ vars.BASE_PATH || format('/{0}', github.event.repository.name) }}
         run: |
           npx astro preview --port 4322 &
           for i in $(seq 1 30); do
-            curl -sf http://localhost:4322/eaglets-web/ >/dev/null && break
+            curl -sf "http://localhost:4322${BASE_PATH}/" >/dev/null && break
             sleep 1
           done
-          BASE_URL=http://localhost:4322/eaglets-web npm run check:layout
-          BASE_URL=http://localhost:4322/eaglets-web npm run check:perf
+          BASE_URL="http://localhost:4322${BASE_PATH}" npm run check:layout
+          BASE_URL="http://localhost:4322${BASE_PATH}" npm run check:perf
 
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'

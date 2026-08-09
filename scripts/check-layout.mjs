@@ -14,7 +14,7 @@
  *      including padding, at phone width.
  *
  *   npm run check:layout                    # needs `npm run preview` running
- *   BASE_URL=http://localhost:4322/eaglets-web npm run check:layout
+ *   BASE_URL=http://localhost:4322 npm run check:layout
  *   npm run check:layout -- --strict        # fail on touch-target warnings too
  */
 
@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const BASE_URL = process.env.BASE_URL ?? 'http://localhost:4322/eaglets-web';
+const BASE_URL = process.env.BASE_URL ?? 'http://localhost:4322';
 const STRICT = process.argv.includes('--strict');
 
 import { existsSync } from 'node:fs';

@@ -1,7 +1,6 @@
 # Eaglets website — source
 
-The static site build for [Eaglets](https://5417eaglets.github.io/eaglets-web/),
-a student-led robotics education nonprofit that runs free robotics camps for
+The static site build for Eaglets, a student-led robotics education nonprofit that runs free robotics camps for
 students in grades 3–8.
 
 Astro, TypeScript, Tailwind. No client framework, no analytics, no tracking.

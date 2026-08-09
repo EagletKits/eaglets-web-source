@@ -1,4 +1,4 @@
-# Eaglets — https://5417eaglets.github.io/eaglets-web/
+# Example robots policy for a static brochure site.
 #
 # Section 21.1 requires an appropriate robots directive on every public page.
 # The site has nothing to hide from crawlers: no member area, no user accounts,
@@ -9,4 +9,5 @@ User-agent: *
 Allow: /
 
 # Update this alongside SITE_URL when the custom domain is restored.
-Sitemap: https://5417eaglets.github.io/eaglets-web/sitemap-index.xml
+# Set this to your deployed origin.
+# Sitemap: https://example.org/sitemap-index.xml
