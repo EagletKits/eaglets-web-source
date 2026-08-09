@@ -1,0 +1,181 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import { absoluteUrl, href } from '../lib/paths';
+import { SITE_NAME } from '../lib/site';
+import { jsonLdScript } from '../lib/jsonld';
+
+interface Props {
+  /** Page title, without the site name — the layout appends it. */
+  title: string;
+  description: string;
+  /** Path to a release-cleared social image, relative to /public. */
+  socialImage?: string;
+  socialImageAlt?: string;
+  /** Keep a page out of search results and the sitemap. */
+  noindex?: boolean;
+  /** JSON-LD. Only ever passed for facts confirmed on the page itself. */
+  structuredData?: Record<string, unknown> | null;
+}
+
+const {
+  title,
+  description,
+  socialImage = '/social/eaglets-default.jpg',
+  socialImageAlt = 'Eaglets students building and testing a student-designed robot.',
+  noindex = false,
+  structuredData = null,
+} = Astro.props;
+
+const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const socialImageUrl = absoluteUrl(socialImage, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    {/*
+      SECURITY POLICY, delivered as meta tags rather than HTTP headers.
+
+      This is a compromise forced by the host, and worth understanding before
+      anyone "fixes" it. Real security headers — Content-Security-Policy,
+      X-Frame-Options, Strict-Transport-Security, X-Content-Type-Options,
+      Permissions-Policy — are set by the server on the response. GitHub Pages
+      does not let you configure response headers at all. There is no _headers
+      file, no config, no hook.
+
+      What a static host still allows is the subset the HTML parser enforces
+      itself, which is CSP and Referrer-Policy. So those two are declared here
+      and the rest genuinely cannot be set on this host. Documented in
+      SECURITY.md rather than left as an invisible gap.
+
+      Two consequences of the meta form specifically:
+        - `frame-ancestors` is IGNORED in a meta CSP and is deliberately NOT
+          listed below. It only works as a real header, and including it made
+          Chrome log "directive 'frame-ancestors' is ignored when delivered via
+          a <meta> element" on every page — a warning that trains people to
+          ignore the console. Clickjacking protection therefore does not exist
+          on this host. For a brochure site with no forms, no login, and no
+          state-changing action there is nothing for a clickjack to steal, but
+          that is a fact about today's site: if a form is ever embedded, this
+          needs a host that can set headers. Recorded in SECURITY.md.
+        - The policy applies from parse time, so anything before this tag is
+          unprotected. It is placed immediately after <meta charset>.
+
+      THE POLICY IS TIGHT because the site genuinely needs almost nothing:
+      verified 9 August 2026 against dist/ — no analytics, no iframes, no
+      embeds, no web fonts, no forms, no external JavaScript.
+
+      `script-src` carries a build-generated hash rather than a blanket
+      permission. There is exactly one inline script in the output — the
+      mobile-nav enhancement in SiteHeader.astro that adds Escape-to-close and
+      click-outside-to-close. An early version of this policy omitted script-src
+      entirely, so `default-src 'none'` blocked that script and quietly broke
+      both behaviours; Chrome reported it, which is the only reason it was
+      caught. The `{{INLINE_SCRIPT_HASHES}}` token below is replaced after the
+      build by scripts/apply-csp.mjs with the sha256 of whatever actually
+      shipped. Do not hardcode a hash here — see that file for why.
+
+      `object-src 'none'` kills Flash/Java-era plugin vectors. `base-uri 'none'`
+      stops an injected <base> tag silently repointing every relative URL on the
+      page. `form-action 'none'` means an injected form has nowhere to post to;
+      revisit it if a real form is ever added. Images allow data: for the
+      inlined placeholders Astro generates. `style-src` needs 'unsafe-inline'
+      for Astro's scoped style attributes — the one genuine loosening, and a far
+      smaller risk than inline script since CSS cannot execute.
+    */}
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src {{INLINE_SCRIPT_HASHES}}; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    {/*
+      Send the full URL to our own pages, origin only to third parties, and
+      nothing at all over a downgrade to HTTP. The default in most browsers is
+      already strict-origin-when-cross-origin; declaring it means the behaviour
+      does not depend on the visitor's browser version.
+    */}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+
+    {/*
+      Section 2.4 found 16 placeholder canonical URLs on the current site.
+      This one is derived from the real request path, so it cannot go stale.
+    */}
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
+
+    {/*
+      All generated from the official mark — see scripts/generate-icons.mjs.
+
+      These 404'd silently until 9 August 2026: href() appended a trailing slash
+      to every path, so the browser requested `/favicon-32.png/` and got nothing.
+      The PNGs were correct and present the whole time. If the tab icon ever
+      vanishes again, read the built HTML in dist/ before touching the artwork.
+
+      16 and 32 are both declared rather than leaving the browser to downscale;
+      they are separately rendered crops tuned for legibility at those sizes.
+    */}
+    <link rel="icon" href={href('/favicon-16.png')} sizes="16x16" type="image/png" />
+    <link rel="icon" href={href('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="icon" href={href('/favicon-192.png')} sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+    {/*
+      Not href(). `site.webmanifest` is an endpoint route, so Astro's
+      `trailingSlash: 'always'` appends a slash on top of whatever href()
+      returns, giving `/site.webmanifest/`. `astro preview` serves that happily;
+      GitHub Pages does not, because the build emits a FILE at that path and a
+      trailing slash asks for a directory. Local 200, production 404 — the worst
+      shape of bug. Prefixed manually so the emitted path is exact.
+    */}
+    <link rel="manifest" href={`${import.meta.env.BASE_URL}site.webmanifest`} />
+    <meta name="theme-color" content="#0B1633" />
+    <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
+
+    <link rel="sitemap" href={href('/sitemap-index.xml')} />
+
+    {
+      structuredData && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={jsonLdScript(structuredData)}
+        />
+      )
+    }
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-surface text-ink antialiased">
+    {/* First tab stop on every page. */}
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <AnnouncementBar />
+    <SiteHeader />
+
+    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+
+    <SiteFooter />
+  </body>
+</html>

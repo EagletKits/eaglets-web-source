@@ -1,0 +1,36 @@
+---
+import { STATUS_META, type ProgramStatus } from '../lib/programs';
+
+interface Props {
+  status: ProgramStatus;
+  size?: 'sm' | 'md';
+  /** Include the plain-language meaning as a visible line beneath. */
+  withMeaning?: boolean;
+}
+
+const { status, size = 'sm', withMeaning = false } = Astro.props;
+const meta = STATUS_META[status];
+---
+
+{/*
+  The badge always carries its label as text. Colour is a reinforcement, never
+  the signal — a visitor who cannot distinguish the tints still reads "Open" or
+  "Closed", and the contrast check covers every ink/surface pair.
+*/}
+<span class="inline-flex flex-col gap-1">
+  <span
+    class:list={[
+      'inline-flex w-fit items-center gap-1.5 rounded-pill font-semibold',
+      size === 'sm' ? 'px-2.5 py-1 text-[0.75rem]' : 'px-3 py-1.5 text-[0.875rem]',
+    ]}
+    style={`color: ${meta.ink}; background-color: ${meta.surface};`}
+  >
+    <span
+      class="h-1.5 w-1.5 rounded-full bg-current"
+      aria-hidden="true"
+    ></span>
+    <span class="sr-only">Registration status:</span>
+    {meta.label}
+  </span>
+  {withMeaning && <span class="text-[0.875rem] text-ink-muted">{meta.meaning}</span>}
+</span>

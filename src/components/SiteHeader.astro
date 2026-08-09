@@ -1,0 +1,158 @@
+---
+import { href, isActive } from '../lib/paths';
+import { PRIMARY_NAV, PRIMARY_ACTION, SITE_NAME } from '../lib/site';
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+
+const current = Astro.url.pathname;
+---
+
+{/*
+  Navigation is plain <a> elements throughout.
+
+  Section 2.4 flagged the current site for JavaScript-driven clickable
+  containers standing in for links: those break middle-click, Cmd-click, and
+  screen-reader link lists. Every destination here is a real anchor, so the
+  browser's own behavior does the work.
+
+  The mobile menu is a native <details> disclosure — keyboard operable and
+  fully functional with JavaScript disabled. The small script at the bottom
+  only adds Escape-to-close and outside-click-to-close on top of that.
+*/}
+<header class="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    {/*
+      min-h-11 = 44px. Section 18.1 asks for 44x44 targets where practical;
+      the logo is the primary "go home" control on mobile so it qualifies.
+      Flex centring keeps the mark optically in place despite the taller box.
+    */}
+    <a
+      href={href('/')}
+      class="flex min-h-11 shrink-0 items-center rounded-sm"
+      aria-label={`${SITE_NAME} home`}
+    >
+      <Logo class="h-9 w-auto" />
+    </a>
+
+    {/* Desktop navigation */}
+    <nav aria-label="Main" class="ml-auto hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          PRIMARY_NAV.map((item) => {
+            const active = isActive(current, href(item.href));
+            return (
+              <li>
+                <a
+                  href={href(item.href)}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'block rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors',
+                    active
+                      ? 'text-electric-ink'
+                      : 'text-ink hover:bg-sky hover:text-electric-ink-strong',
+                  ]}
+                >
+                  {item.label}
+                  {/* Active state is not colour-only: an underline carries it too. */}
+                  {active && (
+                    <span
+                      class="mt-1 block h-0.5 rounded-full bg-electric-ink"
+                      aria-hidden="true"
+                    />
+                  )}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="ml-auto hidden lg:ml-4 lg:block">
+      <Button href={PRIMARY_ACTION.href} size="sm">{PRIMARY_ACTION.label}</Button>
+    </div>
+
+    {/* Mobile disclosure */}
+    <details class="ml-auto lg:hidden" data-mobile-nav>
+      <summary
+        class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md border border-border-strong px-4 py-2 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M3 5h14M3 10h14M3 15h14" />
+        </svg>
+        Menu
+      </summary>
+
+      <nav
+        aria-label="Main"
+        class="absolute inset-x-0 top-full border-b border-border bg-surface shadow-card"
+      >
+        <ul class="mx-auto max-w-7xl px-4 py-3 sm:px-6">
+          {
+            PRIMARY_NAV.map((item) => {
+              const active = isActive(current, href(item.href));
+              return (
+                <li>
+                  <a
+                    href={href(item.href)}
+                    aria-current={active ? 'page' : undefined}
+                    class:list={[
+                      'flex items-center justify-between border-b border-border py-3 text-base font-medium',
+                      active ? 'text-electric-ink' : 'text-ink',
+                    ]}
+                  >
+                    {item.label}
+                    {/*
+                      Section 7.1: on mobile the current page is indicated in
+                      text as well as styling.
+                    */}
+                    {active && (
+                      <span class="label-technical text-electric-ink">Current</span>
+                    )}
+                  </a>
+                </li>
+              );
+            })
+          }
+          <li class="pt-4 pb-2">
+            <Button href={PRIMARY_ACTION.href} fullWidth>{PRIMARY_ACTION.label}</Button>
+          </li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Progressive enhancement only. Without this the <details> menu still opens,
+  // closes, and is keyboard operable — this just adds the conveniences a user
+  // expects from a menu.
+  const nav = document.querySelector<HTMLDetailsElement>('[data-mobile-nav]');
+  if (nav) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.open) {
+        nav.open = false;
+        nav.querySelector('summary')?.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (nav.open && !nav.contains(event.target as Node)) nav.open = false;
+    });
+
+    // Collapse the menu if the viewport grows past the mobile breakpoint,
+    // otherwise it stays open behind the desktop nav.
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) nav.open = false;
+    });
+  }
+</script>

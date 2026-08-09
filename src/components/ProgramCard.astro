@@ -1,0 +1,105 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { href, externalLinkAttrs } from '../lib/paths';
+import { gradeRange, primaryAction, sessionRange } from '../lib/programs';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  program: CollectionEntry<'programs'>;
+}
+
+const { program } = Astro.props;
+const { data } = program;
+
+const detailHref = href(`/programs/${program.id}`);
+const action = primaryAction(program, detailHref);
+const dates = sessionRange(data.sessions, data.timeZone);
+
+/*
+  Section 9.4 requires name, status, format, grades, dates, location, cost, and
+  a primary action on every card. Anything genuinely unknown is omitted rather
+  than filled with "TBD", so a card never implies a detail that has not been
+  decided.
+*/
+const facts = [
+  { label: 'Grades', value: gradeRange(data.grades) },
+  { label: 'Dates', value: dates },
+  { label: 'Location', value: data.location ? `${data.location.name}, ${data.location.city}` : null },
+  { label: 'Cost', value: data.cost },
+].filter((f): f is { label: string; value: string } => Boolean(f.value));
+---
+
+{/*
+  The whole card is not a click target. Section 2.4 flagged JavaScript-driven
+  clickable containers on the current site; here the heading link and the action
+  button are real anchors, which keeps keyboard order sane and gives screen
+  readers two clearly named destinations instead of one giant unlabelled one.
+*/}
+<article
+  class="group flex h-full flex-col rounded-card border border-border bg-white p-6 shadow-card transition-[box-shadow,transform] duration-[--duration-base] ease-[--ease-out-quart] hover:-translate-y-0.5 hover:shadow-card-lift"
+>
+  {/*
+    Wraps rather than shrink-0. At 320px the card is roughly 240px of usable
+    width, and a format label like "Multi-day summer camp" plus a status badge
+    does not fit on one line — with shrink-0 it pushed the whole page into
+    horizontal scroll instead of wrapping.
+  */}
+  <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+    <StatusBadge status={data.status} />
+    <span class="label-technical pt-1">{data.format}</span>
+  </div>
+
+  <h3 class="mt-4 text-h3">
+    <a
+      href={detailHref}
+      class="rounded-sm decoration-2 underline-offset-4 group-hover:underline"
+    >
+      {data.title}
+    </a>
+  </h3>
+
+  <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{data.summary}</p>
+
+  <dl class="mt-5 grid gap-x-6 gap-y-2 text-[0.875rem] sm:grid-cols-2">
+    {
+      facts.map((fact) => (
+        <div>
+          <dt class="label-technical">{fact.label}</dt>
+          <dd class="mt-0.5 font-medium text-ink">{fact.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  {
+    action && (
+      <div class="mt-auto pt-6">
+        <a
+          href={action.href}
+          class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+          {...(action.external ? externalLinkAttrs : {})}
+        >
+          {/*
+            Section 9.4: never a generic "Learn More" where a clearer action
+            exists. The label comes from the status table.
+          */}
+          {action.label}
+          <span class="sr-only">: {data.title}</span>
+          {action.external && <span class="sr-only">(opens in a new tab)</span>}
+          <svg
+            class="h-4 w-4 transition-transform duration-[--duration-fast] group-hover:translate-x-0.5"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </a>
+      </div>
+    )
+  }
+</article>

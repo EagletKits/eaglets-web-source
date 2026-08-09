@@ -1,0 +1,88 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { href, externalLinkAttrs } from '../lib/paths';
+import { formatDate } from '../lib/programs';
+
+interface Props {
+  resource: CollectionEntry<'resources'>;
+}
+
+const { resource } = Astro.props;
+const { data } = resource;
+
+const difficultyLabel = {
+  intro: 'Intro',
+  building: 'Building on it',
+  advanced: 'Advanced',
+} as const;
+
+const audienceLabel = {
+  student: 'Students',
+  volunteer: 'Volunteers',
+  teacher: 'Teachers',
+  parent: 'Parents',
+} as const;
+
+const isExternal = data.downloadUrl ? /^https?:\/\//.test(data.downloadUrl) : false;
+const target = data.downloadUrl ?? href(`/resources/${resource.id}`);
+---
+
+{/* Section 14.3 card fields. Anything unknown is omitted, never faked. */}
+<article class="flex h-full flex-col rounded-card border border-border bg-white p-6 shadow-card">
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="rounded-pill bg-sky px-2.5 py-1 text-[0.75rem] font-semibold text-electric-ink">
+      {difficultyLabel[data.difficulty]}
+    </span>
+    <span class="label-technical">{audienceLabel[data.audience]}</span>
+  </div>
+
+  <h3 class="mt-4 text-h3">
+    <a
+      href={isExternal ? data.downloadUrl! : target}
+      class="decoration-2 underline-offset-4 hover:underline"
+      {...(isExternal ? externalLinkAttrs : {})}
+    >
+      {data.title}
+      {isExternal && <span class="sr-only"> (opens in a new tab)</span>}
+    </a>
+  </h3>
+
+  <p class="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">{data.summary}</p>
+
+  <dl class="mt-5 grid grid-cols-2 gap-x-5 gap-y-2 text-[0.8125rem]">
+    <div>
+      <dt class="label-technical">Time</dt>
+      <dd class="mt-0.5 font-medium">{data.estimatedMinutes} min</dd>
+    </div>
+    <div>
+      <dt class="label-technical">Kit</dt>
+      <dd class="mt-0.5 font-medium">{data.kitVersion}</dd>
+    </div>
+    {
+      data.softwareVersion && (
+        <div>
+          <dt class="label-technical">Software</dt>
+          <dd class="mt-0.5 font-medium">{data.softwareVersion}</dd>
+        </div>
+      )
+    }
+    {
+      data.lastTested && (
+        <div>
+          {/* Section 14.3 requires a last-tested date on every published resource. */}
+          <dt class="label-technical">Last tested</dt>
+          <dd class="mt-0.5 font-medium">{formatDate(data.lastTested)}</dd>
+        </div>
+      )
+    }
+  </dl>
+
+  {
+    data.accessibilityNotes && (
+      <p class="mt-4 text-[0.8125rem] leading-relaxed text-ink-muted">
+        <span class="label-technical">Accessibility</span>{' '}
+        {data.accessibilityNotes}
+      </p>
+    )
+  }
+</article>

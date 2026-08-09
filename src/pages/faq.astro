@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { GLOBAL_FAQ, FAQ_TOPICS } from '../lib/faq';
+import { CONTACTS, BUILD_DATE } from '../lib/site';
+import { href } from '../lib/paths';
+
+/*
+  Section 15.2 asks for a global FAQ answering the recurring questions from the
+  Gmail review. Section 21.2 permits FAQPage structured data "only when the FAQ
+  content is visible and eligible under current search guidance" — it is visible
+  here (the answers are in the DOM whether or not a panel is open), so the markup
+  is emitted.
+*/
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: GLOBAL_FAQ.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const updated = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'America/Chicago',
+}).format(BUILD_DATE);
+---
+
+<BaseLayout
+  title="Frequently Asked Questions"
+  description="Answers to the questions families ask most about Eaglets robotics programs: who can join, what it costs, what is provided, and how to request accommodations."
+  structuredData={structuredData}
+>
+  <PageHero
+    eyebrow="Questions"
+    title="Frequently asked questions"
+    intro="The questions families email us most. If a specific program differs from an answer here, that program's page is the one to trust."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
+    updated={updated}
+  />
+
+  {
+    FAQ_TOPICS.map((topic, i) => {
+      const items = GLOBAL_FAQ.filter((f) => f.topic === topic.key);
+      if (items.length === 0) return null;
+      return (
+        <Section
+          tone={i % 2 === 1 ? 'soft' : 'default'}
+          title={topic.label}
+          id={topic.key}
+        >
+          <FAQAccordion items={items} class="max-w-3xl" />
+        </Section>
+      );
+    })
+  }
+
+  <Section>
+    <div class="rounded-card border border-border bg-white p-8 text-center sm:p-12">
+      <h2 class="text-h2">Still not sure?</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-body-lg text-ink-muted">
+        Ask us directly. There is no question too basic. If something on this
+        site is unclear, that is a problem with the site, not with you.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <Button href="/contact" size="lg">Contact us</Button>
+        <Button href="/programs" size="lg" variant="secondary">See programs</Button>
+      </div>
+      <p class="mt-8 text-[0.9375rem] text-ink-muted">
+        Accessibility or accommodation questions go straight to{' '}
+        <a
+          href={`mailto:${CONTACTS.accessibility}`}
+          class="font-medium text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+          >{CONTACTS.accessibility}</a
+        >, and they stay private.
+      </p>
+      <p class="mt-3 text-[0.875rem] text-ink-muted">
+        Something on this site wrong or out of date?{' '}
+        <a
+          href={href('/contact')}
+          class="underline decoration-1 underline-offset-4 hover:text-electric-ink"
+          >Tell us</a
+        > and we would rather fix it than have it mislead the next family.
+      </p>
+    </div>
+  </Section>
+</BaseLayout>

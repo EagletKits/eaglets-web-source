@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import { visible } from '../../lib/content';
+import { externalLinkAttrs } from '../../lib/paths';
+
+/*
+  Section 13.5: categorize so relationships are not blurred, and do not use
+  "in partnership with" as a catch-all. Every partner entry also needs approved
+  wording, logo permission, a start date, a review date, and a named internal
+  owner — all of which the `partners` schema requires before publication.
+*/
+
+const partners = visible(await getCollection('partners'));
+
+const CATEGORIES = [
+  { key: 'program-host', label: 'Program hosts', body: 'Schools and organizations that have hosted an Eaglets program.' },
+  { key: 'funding-partner', label: 'Funding partners', body: 'Organizations whose funding made programs possible.' },
+  { key: 'education-partner', label: 'Education partners', body: 'Districts and educational bodies Eaglets works alongside.' },
+  { key: 'technical-partner', label: 'Technical partners', body: 'Robotics teams and technical collaborators.' },
+  { key: 'media-coverage', label: 'Media', body: 'Outlets that have covered Eaglets programs.' },
+] as const;
+---
+
+<BaseLayout
+  title="Partners"
+  description="The schools, funders, and organizations Eaglets works with, and exactly how each relationship works."
+>
+  <PageHero
+    eyebrow="About"
+    title="Partners"
+    intro="Eaglets programs happen because other organizations host them, fund them, or work alongside the team. Each relationship is different, and this page says which is which."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'About', href: '/about' },
+      { label: 'Partners' },
+    ]}
+  />
+
+  <Section>
+    {
+      partners.length > 0 ? (
+        <div class="space-y-16">
+          {CATEGORIES.map((cat) => {
+            const inCat = partners.filter((p) => p.data.category === cat.key);
+            if (inCat.length === 0) return null;
+            return (
+              <div>
+                <h2 class="text-h2">{cat.label}</h2>
+                <p class="mt-2 text-ink-muted">{cat.body}</p>
+                <ul class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {inCat.map((partner) => (
+                    <li class="rounded-card border border-border bg-white p-6">
+                      <h3 class="text-h3">{partner.data.name}</h3>
+                      <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
+                        {partner.data.approvedDescription}
+                      </p>
+                      {partner.data.url && (
+                        <p class="mt-4">
+                          <a
+                            href={partner.data.url}
+                            class="text-[0.875rem] font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+                            {...externalLinkAttrs}
+                          >
+                            Visit {partner.data.name}
+                            <span class="sr-only"> (opens in a new tab)</span>
+                          </a>
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="max-w-3xl">
+          <p class="text-body-lg leading-relaxed text-ink-muted">
+            Eaglets has worked with school districts, community sites, robotics
+            organizations, and funders across Texas. Each of those relationships
+            is being written up with the organization involved, so that what
+            appears here is language they have agreed to rather than our summary
+            of it.
+          </p>
+          <p class="mt-5 leading-relaxed text-ink-muted">
+            In the meantime, the impact and Camp Code pages describe the work
+            itself, and attribute every figure to whoever reported it.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <Button href="/impact">See the impact page</Button>
+            <Button href="/programs/camp-code-2025" variant="secondary">Camp Code 2025</Button>
+          </div>
+        </div>
+      )
+    }
+  </Section>
+
+  <Section tone="soft">
+    <div class="max-w-3xl">
+      <h2 class="text-h2">Working with Eaglets</h2>
+      <p class="mt-4 leading-relaxed text-ink-muted">
+        If your organization wants to host a program, fund one, or collaborate on
+        curriculum, the fastest route is a short email describing what you have
+        in mind.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href="/programs/host">Host a program</Button>
+        <Button href="/get-involved/sponsor" variant="secondary">Sponsor Eaglets</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

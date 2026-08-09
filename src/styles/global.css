@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Eaglets design tokens
+   Source of truth for Section 6.3 (color) and Section 6.4 (typography).
+
+   CONTRAST POLICY
+   Section 6.3 requires every combination to pass WCAG 2.2 AA. Three of the
+   blueprint's stated hues do not, measured against the page background
+   (Warm White #FCFBF7) at normal text size:
+
+     Electric Blue  #2F80ED as link text ....... 3.73:1  FAIL (needs 4.5)
+     Electric Blue  #2F80ED, white text on it .. 3.87:1  FAIL (needs 4.5)
+     Signal Coral   #FF6B6B as text ............ 2.68:1  FAIL (needs 4.5)
+     Spark Yellow   #FFC857 as text ............ 1.49:1  FAIL (spec knew)
+
+   Rather than silently altering the brand, each failing hue keeps its
+   blueprint value as a *surface / decorative* token and gains a darker
+   sibling for anything that carries text. Run `npm run check:contrast` to
+   re-verify every pairing below.
+   ========================================================================== */
+
+@theme {
+  /* --- Core palette, exactly as specified in Section 6.3 ----------------- */
+  --color-midnight: #0b1633;
+  --color-electric: #2f80ed;
+  --color-sky: #eaf6ff;
+  --color-warm-white: #fcfbf7;
+  --color-spark: #ffc857;
+  --color-coral: #ff6b6b;
+  --color-slate: #526078;
+  --color-white: #ffffff;
+
+  /* --- Accessible siblings for text-bearing use ------------------------- */
+  /* Interactive blue: links, primary button fills, active states.
+     5.90:1 on Warm White · 6.11:1 white-on-fill. */
+  --color-electric-ink: #1b5fbf;
+  /* Hover/pressed state, one step darker still. 8.08:1 on Warm White. */
+  --color-electric-ink-strong: #14488f;
+  /* Error and alert text. 6.35:1 on Warm White. Never the sole indicator. */
+  --color-coral-ink: #b42318;
+  /* Text-safe amber for badges on light ground. 4.62:1 on Warm White. */
+  --color-spark-ink: #8a5a00;
+
+  /* --- Semantic aliases -------------------------------------------------- */
+  --color-ink: var(--color-midnight);
+  --color-ink-muted: var(--color-slate);
+  --color-surface: var(--color-warm-white);
+  --color-surface-raised: var(--color-white);
+  --color-surface-soft: var(--color-sky);
+  --color-surface-inverse: var(--color-midnight);
+  /* Decorative hairline. Cards are already separated from the page by fill
+     and shadow, so this is not load-bearing and WCAG 1.4.11 does not gate it. */
+  --color-border: #dfe3ea;
+  /* Form-control boundaries. 1.4.11 DOES gate these — the border is what
+     identifies the input — so this must stay at or above 3:1. 4.03:1 on white. */
+  --color-border-strong: #767f91;
+
+  /* --- Program status colors (Section 9.2) ------------------------------ */
+  /* Each status pairs an accessible ink with a tinted surface. Status is
+     never communicated by color alone — every badge also carries a label. */
+  --color-status-open-ink: #0f6b3f;
+  --color-status-open-surface: #e3f5ec;
+  --color-status-soon-ink: #1b5fbf;
+  --color-status-soon-surface: #e5efff;
+  --color-status-waitlist-ink: #8a5a00;
+  --color-status-waitlist-surface: #fff4dc;
+  --color-status-closed-ink: #4a5568;
+  --color-status-closed-surface: #eef0f4;
+  --color-status-live-ink: #0f6b3f;
+  --color-status-live-surface: #e3f5ec;
+  --color-status-done-ink: #4a5568;
+  --color-status-done-surface: #eef0f4;
+  --color-status-canceled-ink: #b42318;
+  --color-status-canceled-surface: #fdeceb;
+
+  /* --- Typography (Section 6.4) ------------------------------------------
+     Fonts are declared with full system fallbacks so the site never blocks
+     on a network font. To self-host (recommended — hotlinking a font CDN
+     leaks visitor IPs, which matters for a site serving minors), drop the
+     .woff2 files into public/fonts/ and uncomment the @font-face block below.
+     ---------------------------------------------------------------------- */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+    Consolas, "Liberation Mono", monospace;
+
+  /* Fluid scale: fills the Section 6.4 table between 360px and 1280px
+     viewports, so there is no abrupt jump at a breakpoint. */
+  --text-display: clamp(2.75rem, 2.065rem + 3.043vw, 4.5rem); /* 44 → 72 */
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.025em;
+
+  --text-h1: clamp(2.5rem, 2.109rem + 1.739vw, 3.5rem); /* 40 → 56 */
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.022em;
+
+  --text-h2: clamp(2rem, 1.804rem + 0.87vw, 2.5rem); /* 32 → 40 */
+  --text-h2--line-height: 1.14;
+  --text-h2--letter-spacing: -0.018em;
+
+  --text-h3: clamp(1.5rem, 1.402rem + 0.435vw, 1.75rem); /* 24 → 28 */
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.012em;
+
+  --text-body-lg: clamp(1.125rem, 1.076rem + 0.217vw, 1.25rem); /* 18 → 20 */
+  --text-body-lg--line-height: 1.6;
+
+  --text-body: clamp(1rem, 0.976rem + 0.109vw, 1.0625rem); /* 16 → 17 */
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.875rem; /* 14, fixed */
+  --text-small--line-height: 1.5;
+
+  /* Technical accent labels — "SENSOR", "CODE", "TEST" (Section 6.2) */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.12em;
+
+  /* --- Space, radius, shadow -------------------------------------------- */
+  --radius-card: 0.875rem;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgb(11 22 51 / 0.04), 0 8px 24px rgb(11 22 51 / 0.06);
+  --shadow-card-lift: 0 2px 4px rgb(11 22 51 / 0.06),
+    0 16px 40px rgb(11 22 51 / 0.1);
+
+  /* Section 6.7: motion is short and purposeful. */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+}
+
+/*
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+*/
+
+/* ==========================================================================
+   Base layer
+   ========================================================================== */
+
+@layer base {
+  html {
+    /* Anchor targets clear the sticky header instead of hiding under it. */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* A visible, high-contrast focus ring on every interactive element.
+     Never remove this without an equally visible replacement. */
+  :focus-visible {
+    outline: 3px solid var(--color-electric-ink);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Only suppress the ring for pointer users who did not tab here. */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: var(--color-spark);
+    color: var(--color-midnight);
+  }
+
+  /* Images never overflow their column. */
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Section 6.7: respect the OS-level reduced-motion preference. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Component utilities
+   ========================================================================== */
+
+@layer components {
+  /* Keyboard users land here first; it is invisible until focused. */
+  .skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    transform: translateY(-120%);
+    background-color: var(--color-midnight);
+    color: var(--color-white);
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    border-bottom-right-radius: var(--radius-card);
+    transition: transform var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  /* The blueprint-line accent from Section 6.2 — a hairline rule that
+     suggests a plotted path. Decorative only. */
+  .rule-technical {
+    background-image: linear-gradient(
+      to right,
+      var(--color-border) 0 12px,
+      transparent 12px 20px
+    );
+    background-size: 20px 1px;
+    background-repeat: repeat-x;
+    height: 1px;
+  }
+
+  /* Small monospace accent label. */
+  .label-technical {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+}

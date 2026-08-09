@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import logoMark from '../assets/brand/eaglets-logo.png';
+
+interface Props {
+  class?: string;
+  /** Light-on-dark treatment for the footer and dark sections. */
+  inverse?: boolean;
+  /** Mark only, no wordmark — for tight spaces and social avatars. */
+  markOnly?: boolean;
+}
+
+const { class: className = 'h-9', inverse = false, markOnly = false }: Props =
+  Astro.props;
+
+/*
+  THE OFFICIAL MARK.
+
+  `src/assets/brand/eaglets-logo.png` is the organization's own artwork
+  (2971x2971, transparent), taken from the previous Eaglets website repository.
+  It is used unmodified — no recolouring, no redrawing, no tracing.
+
+  DARK BACKGROUNDS
+  The mark is drawn with a black outline and a white body, so on the midnight
+  footer the outline disappears into the background. Rather than alter the
+  artwork, the inverse treatment sets it on a light rounded chip. That is a
+  standard, reversible treatment and keeps the logo official.
+
+  LOCKUP
+  Mark plus an "Eaglets" wordmark set in the display face — the same
+  arrangement the previous site used (mark + "EAGLETS"), in the Section 6.4
+  typography.
+
+  STILL OUTSTANDING (Section 6.5): a proper vector version, plus stacked and
+  one-colour lockups. The media pack also notes the artwork's ownership should
+  be confirmed before launch. A raster mark is fine at these sizes — it is
+  served as an optimized WebP at 2x — but a vector is what a print or
+  large-format use will need.
+*/
+---
+
+<span class:list={['inline-flex items-center gap-2.5', className]}>
+  <span
+    class:list={[
+      'inline-flex aspect-square h-full shrink-0 items-center justify-center',
+      inverse && 'rounded-lg bg-warm-white p-[0.15em]',
+    ]}
+  >
+    {/*
+      Decorative when the wordmark is present — the visible "Eaglets" text is
+      already the accessible name, and describing the mark too would make a
+      screen reader announce the organization twice. With markOnly there is no
+      text, so the image carries the name itself.
+    */}
+    <Image
+      src={logoMark}
+      alt={markOnly ? 'Eaglets' : ''}
+      widths={[64, 128, 192]}
+      sizes="64px"
+      loading="eager"
+      decoding="async"
+      class="h-full w-full object-contain"
+    />
+  </span>
+
+  {
+    !markOnly && (
+      <span
+        class:list={[
+          'font-display text-[1.35em] leading-none font-bold tracking-[-0.025em]',
+          inverse ? 'text-white' : 'text-midnight',
+        ]}
+      >
+        Eaglets
+      </span>
+    )
+  }
+</span>

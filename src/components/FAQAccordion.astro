@@ -1,0 +1,44 @@
+---
+interface Props {
+  items: { q: string; a: string }[];
+  /** Heading level for each question. Pages with an h1 above should use h3. */
+  as?: 'h2' | 'h3';
+  class?: string;
+}
+
+const { items, as: Heading = 'h3', class: className = '' }: Props = Astro.props;
+---
+
+{/*
+  Native <details> disclosures — Section 17.5 and 17.6.
+
+  Keyboard operable and screen-reader announced with no JavaScript at all, and
+  the answer text is in the DOM whether or not the panel is open, so browser
+  find-in-page and search engines can both read it. A custom accordion would
+  need scripting to reach the same place.
+*/}
+<div class:list={['divide-y divide-border border-y border-border', className]}>
+  {
+    items.map((item) => (
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+          <Heading class="font-display text-[1.0625rem] font-bold leading-snug">
+            {item.q}
+          </Heading>
+          <svg
+            class="h-5 w-5 shrink-0 text-electric-ink transition-transform duration-[--duration-fast] group-open:rotate-45"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M10 4v12M4 10h12" />
+          </svg>
+        </summary>
+        <p class="max-w-2xl pb-5 leading-relaxed text-ink-muted">{item.a}</p>
+      </details>
+    ))
+  }
+</div>

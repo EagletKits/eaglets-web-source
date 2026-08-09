@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Prose from '../components/Prose.astro';
+import { CONTACTS, BUILD_DATE } from '../lib/site';
+import { href } from '../lib/paths';
+
+const updated = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'America/Chicago',
+}).format(BUILD_DATE);
+---
+
+{/*
+  This notice describes the site as it is actually built, which is why it can be
+  short: no analytics package, no cookies, no embedded third-party media, no
+  forms posting to this domain, and no fonts loaded from a third-party CDN.
+
+  If ANY of those change — adding analytics, embedding a form or a video,
+  loading a webfont from a CDN — this page has to change with them. It is a
+  factual description, not boilerplate.
+
+  NEEDS REVIEW: an adult adviser should read this before launch, and confirm
+  whether the organization has obligations under school district policy, FERPA,
+  or COPPA that require additional language. This page makes no legal claim
+  about the organization's status.
+*/}
+<BaseLayout
+  title="Privacy"
+  description="What this website collects, which is almost nothing, and how Eaglets handles information about students."
+>
+  <PageHero
+    eyebrow="Privacy"
+    title="What this site collects"
+    intro="Short version: this website does not collect anything about you. The longer version explains exactly what that means and where the exceptions are."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy' }]}
+    updated={updated}
+  />
+
+  <Section>
+    <Prose>
+      <h2>This website</h2>
+      <p>
+        This is a static website. Every page is a file that was built ahead of
+        time and sent to your browser as-is. In practice that means:
+      </p>
+      <ul>
+        <li><strong>No analytics.</strong> There is no analytics package on this site. We do not track which pages you visit, how long you stay, or where you came from.</li>
+        <li><strong>No cookies.</strong> This site does not set cookies.</li>
+        <li><strong>No advertising or tracking pixels.</strong> None, from anyone.</li>
+        <li><strong>No embedded third-party content.</strong> No embedded videos, maps, social feeds, or comment widgets that would load code from another company as you read.</li>
+        <li><strong>No forms that post to this site.</strong> There is nothing here that submits your details to us.</li>
+      </ul>
+      <p>
+        Our web host keeps standard server logs, which typically include IP
+        addresses, as part of delivering any website. We do not have access to
+        those logs and do not use them.
+      </p>
+
+      <h2>When you leave this site</h2>
+      <p>
+        Some links go to other organizations, such as registration and application forms
+        hosted on Google Forms, and news coverage on publishers' own websites.
+        Once you follow one of those links you are on their site, and their
+        privacy policy applies, not this one. Links that leave the site are
+        marked.
+      </p>
+
+      <h3>Forms, and who controls them</h3>
+      <p>
+        Eaglets uses Google Forms for registration and officer applications. When
+        you submit one, the information goes to Google and into a response sheet
+        that Eaglets can read. It does not come to this website, which has no
+        way to receive it.
+      </p>
+      <p>
+        <strong>What is collected</strong> depends on the form, and each form says
+        so at the top. Registration forms typically ask for a participant's name
+        and grade and a parent or guardian's contact details. Officer applications
+        ask about a student's experience and availability.
+      </p>
+      <p>
+        <strong>Why</strong>: to run the program you are signing up for, and to know
+        who is coming, to reach a guardian if something happens on the day, and to
+        prepare the right number of kits.
+      </p>
+      <p>
+        <strong>Who can read it</strong>: the Eaglets officer who owns that form,
+        and where a program is hosted by a school or organization, that host's
+        staff. Responses are not shared with anyone else, sold, or used for
+        advertising.
+      </p>
+      <p>
+        <strong>How long it is kept</strong>: through the program it relates to
+        and the school year it falls in, after which responses are deleted. If you
+        want to know exactly what is held about your student right now, ask and we
+        will tell you.
+      </p>
+
+      <h3>Correcting or deleting information</h3>
+      <p>
+        Email <a href={`mailto:${CONTACTS.privacy}`}>{CONTACTS.privacy}</a> and
+        ask. You can ask us to correct something, to tell you what we hold, or to
+        delete it. You do not need to give a reason, and asking will not affect
+        your student's place in a program.
+      </p>
+      <p>
+        If a program was hosted by a school or district, they may hold their own
+        registration records under their own policies. We will tell you who to
+        contact.
+      </p>
+
+      <h2>If you email us</h2>
+      <p>
+        We will have whatever you write, in our email account, for as long as we
+        keep the message. We use it to answer you.
+      </p>
+      <p>
+        Please do not email us student names, contact details, photographs, or
+        any medical or health information. If your student needs an accommodation
+        to take part in a program, describe the support that would help. You
+        never need to send a diagnosis or medical records.
+      </p>
+
+      <h2>Students in our programs</h2>
+      <p>
+        Eaglets programs serve students in grades 3 through 8, and most Eaglets
+        members are themselves minors. Where a program is hosted by a school or
+        organization, registration and consent are handled through that host's own
+        process and under their policies. Eaglets does not run its own
+        registration database, and this website is not a student-record system,
+        it holds no information about any participant.
+      </p>
+      <p>
+        This site is not intended to collect sensitive student information of any
+        kind, and no page here asks for it. If you are ever asked for a medical
+        detail, a diagnosis, or a student's personal contact information by
+        something claiming to be Eaglets, please tell us.
+      </p>
+
+      <h2>Photographs</h2>
+      <p>
+        Photographs of students are published on this site only where a media
+        release covering public website use has been confirmed by an adult
+        program owner. Where that confirmation does not exist, the photograph is
+        not published, even if we have it.
+      </p>
+      <p>
+        If you are a parent or guardian and you want a photograph of your child
+        removed from this site, email us and we will take it down. You do not
+        need to explain why.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If this site starts doing something it does not do today, this page will
+        be updated before that change goes live. The date at the top of this page
+        reflects the most recent build.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about anything on this page:{' '}
+        <a href={`mailto:${CONTACTS.privacy}`}>{CONTACTS.privacy}</a>.
+      </p>
+      <p>
+        For accessibility issues, see the{' '}
+        <a href={href('/accessibility')}>accessibility statement</a>.
+      </p>
+    </Prose>
+  </Section>
+</BaseLayout>

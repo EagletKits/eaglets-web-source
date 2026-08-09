@@ -1,0 +1,100 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Section 7.4 and 8.2: an announcement expires at BUILD time, so a site that
+  # stops rebuilding keeps showing a banner past its date. This nightly rebuild
+  # is what actually takes expired announcements down.
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never run two deploys at once, but let a scheduled rebuild finish rather than
+# cancelling it partway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Contrast first — it is the fastest check and the easiest to regress.
+      - name: Verify colour contrast
+        run: npm run check:contrast
+
+      - name: Type check
+        run: npx astro check
+
+      # This is where the content gates fire. A program marked `open` without a
+      # registration URL, a person published without name approval, or an
+      # unresolved [VERIFY BEFORE PUBLISHING] item fails the build here rather
+      # than reaching the public site.
+      - name: Build
+        run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://5417eaglets.github.io' }}
+          BASE_PATH: ${{ vars.BASE_PATH || '/eaglets-web' }}
+
+      - name: Audit built output
+        run: npm run audit
+        env:
+          BASE_PATH: ${{ vars.BASE_PATH || '/eaglets-web' }}
+
+      # Section 24.4. Reports expired programs, passed deadlines, lapsed
+      # sponsorships, and stale resources. Deliberately non-blocking — a date
+      # that needs a human is not a reason to stop deploying — so read the log.
+      - name: Content freshness
+        run: npm run check:freshness
+        continue-on-error: true
+
+      # Browser checks need the built site served. Section 26.3 (seven
+      # viewports) and Section 17.7 (performance budget).
+      #
+      # CHROME_PATH is left unset on purpose: the scripts fall back to the
+      # chromium Playwright installs here (see resolveBrowser() in each script).
+      - name: Install Playwright chromium
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Browser checks
+        run: |
+          npx astro preview --port 4322 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4322/eaglets-web/ >/dev/null && break
+            sleep 1
+          done
+          BASE_URL=http://localhost:4322/eaglets-web npm run check:layout
+          BASE_URL=http://localhost:4322/eaglets-web npm run check:perf
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

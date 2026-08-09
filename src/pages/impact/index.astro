@@ -1,0 +1,304 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Figure from '../../components/Figure.astro';
+import { visible } from '../../lib/content';
+import { href, externalLinkAttrs } from '../../lib/paths';
+
+const press = visible(await getCollection('press')).sort(
+  (a, b) => b.data.publishedOn.getTime() - a.data.publishedOn.getTime()
+);
+
+const figures = visible(await getCollection('impactFigures')).flatMap((f) => f.data.figures);
+const stories = visible(await getCollection('stories'));
+
+/*
+  Section 11.1: show credible evidence without inflating scale.
+
+  Section 11.3 sets the evidence hierarchy, and Section 2.6 disposes of the two
+  headline numbers in the internal sponsorship materials — 12 camps and 10,000
+  outreach participants — as unsupported by any clean register. So this page
+  leads with what outside sources actually reported and with the model itself,
+  and prints no aggregate number until one clears the impactFigures schema.
+*/
+
+const evidenceOrder = [
+  'Attendance records with a documented counting method',
+  'Completed program reports',
+  'Host confirmation',
+  'Participant or guardian surveys',
+  'Pre and post learning measures',
+  'Public coverage',
+  'Internal estimates, clearly labelled as estimates',
+];
+---
+
+<BaseLayout
+  title="Impact"
+  description="What Eaglets has actually delivered, what outside sources reported, and how the organization measures its own programs."
+>
+  <PageHero
+    eyebrow="Impact"
+    title="What the record shows"
+    intro="Eaglets publishes what program records and outside sources support. Where the evidence is not there yet, this page says so instead of estimating."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Impact' }]}
+  />
+
+  {/* --- The problem ------------------------------------------------------ */}
+  <Section eyebrow="The gap" title="Watching a robot is not understanding one">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+      <div>
+        <p class="text-body-lg leading-relaxed text-ink-muted">
+          Plenty of students get to see a robot. Far fewer get to build one, wire
+          it wrong, find the mistake, and fix it. That second experience is what
+          changes whether a student thinks engineering is something they could
+          do, and it usually requires equipment, curriculum, and someone with
+          time to teach.
+        </p>
+        <p class="mt-5 leading-relaxed text-ink-muted">
+          Eaglets exists to close that gap for students in grades 3 through 8,
+          particularly at schools and community sites that would not otherwise
+          run a program like this.
+        </p>
+      </div>
+      <Figure asset="impactCompletedRobots" ratio="wide" sizes="(min-width: 1024px) 45vw, 100vw" />
+    </div>
+  </Section>
+
+  {/* --- The model -------------------------------------------------------- */}
+  <Section tone="soft" eyebrow="The model" title="Why students teaching students works">
+    <ul class="grid gap-5 md:grid-cols-3">
+      {
+        [
+          {
+            title: 'Students design the kit',
+            body: 'The people building the curriculum are close enough in age to remember which explanations actually landed.',
+          },
+          {
+            title: 'Students teach it',
+            body: 'A younger student watching a high schooler solve a wiring problem gets a much shorter path to "I could do that" than watching an adult do the same thing.',
+          },
+          {
+            title: 'Students run the program',
+            body: 'Logistics, partnerships, budgets, and training are all student responsibilities. That is the second curriculum, and it is not simulated.',
+          },
+        ].map((item) => (
+          <li class="rounded-card border border-border bg-white p-7">
+            <h3 class="text-h3">{item.title}</h3>
+            <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">{item.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  {/* --- Camp Code evidence ----------------------------------------------- */}
+  <Section eyebrow="Evidence" title="Camp Code 2025">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
+      <div>
+        <p class="text-body-lg leading-relaxed text-ink-muted">
+          During Camp Code 2025, Eaglets students helped bring hands-on robotics
+          instruction to participating Texas communities through a Texas
+          Workforce Commission-funded initiative with BEST of Texas Robotics.
+          Students used custom-built robots, learned programming and electronics,
+          and worked through engineering challenges guided by student
+          instructors.
+        </p>
+
+        <div class="mt-8 rounded-card border border-border bg-sky p-6">
+          <p class="label-technical text-electric-ink">What outside sources reported</p>
+          <ul class="mt-4 space-y-3 text-[0.9375rem] leading-relaxed">
+            <li>
+              Allen ISD reported a robotics grant of roughly $99,000 and more
+              than 200 kits produced.
+            </li>
+            <li>
+              KTRE covered a Diboll ISD camp with more than 20 students, and
+              described the custom student-created curriculum.
+            </li>
+            <li>
+              KSAT covered a Harlandale ISD camp in San Antonio where elementary
+              and middle school students built and programmed robots.
+            </li>
+            <li>
+              BEST of Texas Robotics described Chillicothe as the first of ten
+              camps in its own Camp Code series.
+            </li>
+          </ul>
+          {/*
+            Section 2.6 and 11.5: each claim is attributed to the body that made
+            it. Eaglets did not independently receive or administer the grant,
+            and BEST's camp count is BEST's, not Eaglets'.
+          */}
+          <p class="mt-5 text-[0.8125rem] leading-relaxed text-ink-muted">
+            Each figure above belongs to the organization that reported it. The
+            Texas Workforce Commission grant was awarded to BEST of Texas
+            Robotics; Eaglets contributed student-created camps, robot kits,
+            curriculum, and instruction.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href="/programs/camp-code-2025">Read the case study</Button>
+          <Button href="/impact/news" variant="secondary">All coverage</Button>
+        </div>
+      </div>
+
+      <Figure asset="impactRobotChallenge" ratio="wide" sizes="(min-width: 1024px) 40vw, 100vw" />
+    </div>
+  </Section>
+
+  {/* --- Published figures, if any ---------------------------------------- */}
+  {
+    figures.length > 0 && (
+      <Section tone="inverse" eyebrow="By the numbers" title="Verified figures">
+        <dl class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {figures.map((fig) => (
+            <div>
+              <dt class="label-technical !text-spark">{fig.label}</dt>
+              <dd class="mt-2 font-display text-h2 text-white">{fig.value}</dd>
+              {fig.qualifier && (
+                <p class="mt-1 text-[0.875rem] text-sky/70">{fig.qualifier}</p>
+              )}
+              <p class="mt-2 text-[0.75rem] text-sky/60">
+                Source: {fig.evidence.sourceDocument}
+              </p>
+            </div>
+          ))}
+        </dl>
+      </Section>
+    )
+  }
+
+  {/* --- How we measure --------------------------------------------------- */}
+  <Section tone="soft" eyebrow="Method" title="How Eaglets counts">
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="leading-relaxed text-ink-muted">
+          It is easy to make an outreach number look bigger than it is: count
+          every session a repeat student attends, add projected camps to
+          delivered ones, or round an estimate into a fact. Eaglets tracks each
+          program against a register: host, dates, sessions, unique registered
+          students, unique attending students, volunteer hours, kits used. It
+          publishes a figure only once the register supports it and the counting
+          method is written down.
+        </p>
+        <p class="mt-5 leading-relaxed text-ink-muted">
+          That is why you will not find a headline participation total on this
+          page yet. The reconciliation is in progress. When a number goes up, the
+          method behind it goes up with it.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="label-technical">Evidence, strongest first</h3>
+        <ol class="mt-4 space-y-2">
+          {
+            evidenceOrder.map((item, i) => (
+              <li class="flex gap-4 border-b border-border py-2.5 last:border-0">
+                <span class="label-technical shrink-0 pt-0.5">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="text-[0.9375rem] leading-relaxed">{item}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </Section>
+
+  {/* --- Stories ---------------------------------------------------------- */}
+  {
+    stories.length > 0 && (
+      <Section eyebrow="Stories" title="Where it leads">
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {stories.map((story) => (
+            <li>
+              <article class="flex h-full flex-col rounded-card border border-border bg-white p-6 shadow-card">
+                <h3 class="text-h3">
+                  <a
+                    href={href(`/impact/${story.id}`)}
+                    class="decoration-2 underline-offset-4 hover:underline"
+                  >
+                    {story.data.title}
+                  </a>
+                </h3>
+                <p class="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">
+                  {story.data.summary}
+                </p>
+                <p class="mt-5 font-semibold">
+                  {story.data.subject}
+                  {story.data.subjectRole && (
+                    <span class="block font-normal text-[0.875rem] text-ink-muted">
+                      {story.data.subjectRole}
+                    </span>
+                  )}
+                </p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  {/* --- Press ------------------------------------------------------------ */}
+  {
+    press.length > 0 && (
+      <Section tone="soft" eyebrow="Coverage" title="In the news">
+        <ul class="divide-y divide-border border-y border-border">
+          {press.slice(0, 3).map((item) => (
+            <li class="py-5">
+              <a
+                href={item.data.url}
+                class="font-display text-[1.125rem] font-bold decoration-2 underline-offset-4 hover:text-electric-ink hover:underline"
+                {...externalLinkAttrs}
+              >
+                {item.data.headline}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <p class="mt-1 text-[0.875rem] text-ink-muted">
+                {item.data.publication} ·{' '}
+                {new Intl.DateTimeFormat('en-US', {
+                  month: 'long',
+                  day: 'numeric',
+                  year: 'numeric',
+                  timeZone: 'America/Chicago',
+                }).format(item.data.publishedOn)}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-8">
+          <Button href="/impact/news" variant="secondary">All coverage</Button>
+        </div>
+      </Section>
+    )
+  }
+
+  {/* --- CTA -------------------------------------------------------------- */}
+  <section class="bg-midnight">
+    <div class="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
+      <h2 class="mx-auto max-w-2xl text-h2 text-white">Help this reach more students</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-body-lg text-sky/85">
+        Programs happen when a school asks for one and when someone funds the
+        kits. Both routes are open.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <Button href="/programs/host" size="lg" variant="inverse">Host a program</Button>
+        <Button
+          href="/get-involved/sponsor"
+          size="lg"
+          variant="ghost"
+          class="!text-white ring-1 ring-inset ring-white/30 hover:!bg-white/10"
+        >
+          Sponsor Eaglets
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

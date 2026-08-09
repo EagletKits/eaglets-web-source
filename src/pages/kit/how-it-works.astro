@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Figure from '../../components/Figure.astro';
+import Button from '../../components/Button.astro';
+
+/*
+  Section 10.3: explain the system through inputs, logic, and outputs.
+  Section 10.3 also requires a text equivalent for every diagram — the SVG below
+  is marked aria-hidden and the same information is given in the ordered list
+  beside it, so nothing lives only in the picture.
+*/
+
+const stages = [
+  {
+    n: '01',
+    label: 'Input',
+    title: 'The sensor reads the environment',
+    body: 'The distance sensor measures how far away the nearest thing in front of the robot is, many times a second. On its own that number means nothing. It is just a reading.',
+  },
+  {
+    n: '02',
+    label: 'Logic',
+    title: 'The controller runs the student’s program',
+    body: 'The program decides what that number means. Closer than 15 centimetres? Stop and turn. This is where a student’s thinking becomes the robot’s behavior.',
+  },
+  {
+    n: '03',
+    label: 'Output',
+    title: 'The motors turn instructions into movement',
+    body: 'The controller sends power to two wheels. Equal power drives straight, unequal power turns. Every movement the robot makes comes from this one mechanism.',
+  },
+  {
+    n: '04',
+    label: 'Circuit',
+    title: 'The wiring makes it inspectable',
+    body: 'Connections are visible rather than sealed away, so when something does not work a student can trace the path and find the break instead of guessing.',
+  },
+  {
+    n: '05',
+    label: 'Structure',
+    title: 'The chassis holds the system together',
+    body: 'A laser-cut base gives everything a fixed position. It also means a student can take one part off, change it, and put it back, which is what iteration requires.',
+  },
+];
+---
+
+<BaseLayout
+  title="How the Kit Works"
+  description="How the Eaglets robot works: the sensor reads the room, the controller runs the student's program, and the motors turn that into movement."
+>
+  <PageHero
+    eyebrow="The kit"
+    title="How it works"
+    intro="Every robot, from this one to a self-driving car, runs the same loop: sense something, decide something, do something. The kit makes that loop small enough to hold."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'The Kit', href: '/kit' },
+      { label: 'How it works' },
+    ]}
+  />
+
+  {/* --- The loop --------------------------------------------------------- */}
+  <Section eyebrow="The loop" title="Sense, decide, act">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+      {/*
+        Decorative diagram. Every fact it encodes also appears in the list
+        below, so a screen reader user loses nothing by skipping it.
+      */}
+      <div class="rounded-card border border-border bg-white p-8">
+        <svg viewBox="0 0 400 260" class="w-full" aria-hidden="true" fill="none">
+          <defs>
+            <marker
+              id="arrow-flow"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path d="M0 0 L10 5 L0 10 z" fill="var(--color-slate)"></path>
+            </marker>
+          </defs>
+
+          <g>
+            <rect x="10" y="40" width="110" height="64" rx="12" fill="var(--color-sky)"></rect>
+            <text x="65" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--color-midnight)">Sensor</text>
+            <text x="65" y="86" text-anchor="middle" font-size="11" fill="var(--color-slate)">reads distance</text>
+          </g>
+
+          <g>
+            <rect x="145" y="40" width="110" height="64" rx="12" fill="var(--color-electric-ink)"></rect>
+            <text x="200" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Controller</text>
+            <text x="200" y="86" text-anchor="middle" font-size="11" fill="#EAF6FF">runs your code</text>
+          </g>
+
+          <g>
+            <rect x="280" y="40" width="110" height="64" rx="12" fill="var(--color-sky)"></rect>
+            <text x="335" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--color-midnight)">Motors</text>
+            <text x="335" y="86" text-anchor="middle" font-size="11" fill="var(--color-slate)">drive the wheels</text>
+          </g>
+
+          <path d="M124 72 H141" stroke="var(--color-slate)" stroke-width="2" marker-end="url(#arrow-flow)"></path>
+          <path d="M259 72 H276" stroke="var(--color-slate)" stroke-width="2" marker-end="url(#arrow-flow)"></path>
+
+          <path
+            d="M335 108 V150 Q335 168 317 168 H83 Q65 168 65 150 V108"
+            stroke="var(--color-slate)"
+            stroke-width="2"
+            stroke-dasharray="6 6"
+            marker-end="url(#arrow-flow)"></path>
+          <text x="200" y="192" text-anchor="middle" font-size="11" fill="var(--color-slate)">
+            the robot moves, the world changes, the sensor reads again
+          </text>
+
+          <rect x="60" y="212" width="280" height="36" rx="10" fill="none" stroke="var(--color-border)" stroke-width="1.5" stroke-dasharray="4 5"></rect>
+          <text x="200" y="235" text-anchor="middle" font-size="11" fill="var(--color-slate)">
+            all of it mounted on the chassis, wired so you can see it
+          </text>
+        </svg>
+      </div>
+
+      <ol class="space-y-6">
+        {
+          stages.map((stage) => (
+            <li class="flex gap-5">
+              <span class="label-technical shrink-0 pt-1 text-electric-ink">{stage.n}</span>
+              <div>
+                <p class="label-technical">{stage.label}</p>
+                <h3 class="mt-1 font-display text-[1.1875rem] font-bold leading-snug">
+                  {stage.title}
+                </h3>
+                <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{stage.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </Section>
+
+  {/* --- Why it is wired this way ----------------------------------------- */}
+  <Section tone="soft">
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+      <Figure
+        asset="kitAssembledOpen"
+        ratio="portrait"
+        caption="An assembled robot with the lid off. Every connection is reachable, and that is the design decision."
+        sizes="(min-width: 1024px) 55vw, 100vw"
+      />
+      <div>
+        <h2 class="text-h2">Why nothing is hidden</h2>
+        <p class="mt-5 leading-relaxed text-ink-muted">
+          It would be easier to ship the robot as a sealed unit. It would also be
+          useless for teaching. When a wire is loose and the robot only turns
+          left, a student who can see the wiring has a problem they can solve. A
+          student holding a sealed box has a problem they can only report.
+        </p>
+        <p class="mt-4 leading-relaxed text-ink-muted">
+          Almost every genuinely valuable moment in an Eaglets program happens
+          when something stops working.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  {/* --- The board underneath --------------------------------------------- */}
+  <Section eyebrow="Underneath" title="Somebody drew this">
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+      <div>
+        <p class="text-body-lg leading-relaxed text-ink-muted">
+          The board the components plug into was designed by students. This is
+          its layout: the copper routing that carries power and signal between
+          the controller, the motors, the indicator LEDs, and the light sensors.
+        </p>
+        <p class="mt-5 leading-relaxed text-ink-muted">
+          It is worth pausing on what that means. A student decided where each
+          track runs, checked that nothing crossed that should not, sent the
+          files to be manufactured, and then found out whether it worked. Getting
+          a board back that does not work is an expensive and instructive
+          afternoon, and it is one of the reasons the technical officer roles
+          here are not decorative.
+        </p>
+        <p class="mt-5 leading-relaxed text-ink-muted">
+          Campers never see this file. They see the finished board, plug things
+          into it, and get on with their programme, which is the point of doing
+          the work properly.
+        </p>
+      </div>
+      <Figure
+        asset="kitPcbLayout"
+        ratio="wide"
+        caption="The Eaglets V3.0 board layout, with headers labelled for the controller, motors, LEDs, and light-dependent resistors."
+        sizes="(min-width: 1024px) 50vw, 100vw"
+      />
+    </div>
+  </Section>
+
+  <Section tone="soft">
+    <div class="rounded-card border border-border bg-white p-8 text-center sm:p-12">
+      <h2 class="text-h3">Want to try it?</h2>
+      <p class="mx-auto mt-3 max-w-xl text-ink-muted">
+        Setup guides and first programs live in the tutorials. Troubleshooting is
+        organized by what went wrong, not by what chapter it is in.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <Button href="/kit/tutorials">Tutorials</Button>
+        <Button href="/resources/troubleshooting" variant="secondary">Troubleshooting</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

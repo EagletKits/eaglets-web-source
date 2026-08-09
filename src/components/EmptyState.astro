@@ -1,0 +1,36 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  title: string;
+  body: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+}
+
+const { title, body, primary, secondary } = Astro.props;
+---
+
+{/*
+  Section 8.2 and 9.5: when there is nothing to register for, the page must look
+  deliberate rather than broken or abandoned. An empty state still gives the
+  visitor two real next actions.
+*/}
+<div class="rounded-card border border-border bg-white px-6 py-14 text-center shadow-card sm:px-12">
+  <p class="label-technical">Nothing open right now</p>
+  <h3 class="mt-3 text-h3">{title}</h3>
+  <p class="mx-auto mt-3 max-w-xl text-body-lg text-ink-muted">{body}</p>
+
+  {
+    (primary || secondary) && (
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        {primary && <Button href={primary.href}>{primary.label}</Button>}
+        {secondary && (
+          <Button href={secondary.href} variant="secondary">
+            {secondary.label}
+          </Button>
+        )}
+      </div>
+    )
+  }
+</div>

@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Figure from '../../components/Figure.astro';
+import { visible } from '../../lib/content';
+import { href } from '../../lib/paths';
+
+const openRoles = visible(await getCollection('roles')).filter(
+  (r) => r.data.openStatus === 'open' || r.data.openStatus === 'closing-soon'
+);
+
+const routes = [
+  {
+    title: 'Volunteer or join',
+    audience: 'Students who want to build and teach',
+    commitment: 'A few hours a week, heavier around camps',
+    body: 'Assemble and test kits, learn the curriculum, and help teach younger students at camps and outreach events.',
+    action: 'See what volunteers do',
+    href: '/get-involved/volunteer',
+  },
+  {
+    title: 'Apply for a leadership role',
+    audience: 'Students ready to own a piece of the program',
+    commitment: '2 to 4 hours a week, plus events',
+    body:
+      openRoles.length > 0
+        ? `${openRoles.length} officer ${openRoles.length === 1 ? 'role is' : 'roles are'} open right now. Officers run the technical, financial, and program sides of a real education program.`
+        : 'Officers run the technical, financial, and program sides of a real education program.',
+    action: 'See open officer roles',
+    href: '/get-involved/officers',
+  },
+  {
+    title: 'Sponsor the program',
+    audience: 'Businesses, foundations, and individuals',
+    commitment: 'One-time or ongoing',
+    body: 'Fund a specific piece of access: kits in students’ hands, or an outreach program at a school that could not otherwise host one.',
+    action: 'See sponsorship',
+    href: '/get-involved/sponsor',
+  },
+];
+---
+
+<BaseLayout
+  title="Get Involved"
+  description="Volunteer with Eaglets, apply for a student leadership role, or sponsor the program."
+>
+  <PageHero
+    eyebrow="Get involved"
+    title="Three ways in"
+    intro="Eaglets runs because students show up and do the work, and because schools and sponsors make it possible. Pick whichever of these is you."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Get Involved' }]}
+  />
+
+  <Section>
+    <ul class="grid gap-6 lg:grid-cols-3">
+      {
+        routes.map((route) => (
+          <li>
+            <article class="flex h-full flex-col rounded-card border border-border bg-white p-7 shadow-card">
+              <h2 class="text-h3">{route.title}</h2>
+
+              <dl class="mt-4 space-y-2 text-[0.875rem]">
+                <div>
+                  <dt class="label-technical">Who it is for</dt>
+                  <dd class="mt-0.5 text-ink-muted">{route.audience}</dd>
+                </div>
+                <div>
+                  <dt class="label-technical">Commitment</dt>
+                  <dd class="mt-0.5 text-ink-muted">{route.commitment}</dd>
+                </div>
+              </dl>
+
+              <p class="mt-5 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">
+                {route.body}
+              </p>
+
+              <p class="mt-6">
+                <a
+                  href={href(route.href)}
+                  class="inline-flex items-center gap-1.5 font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+                >
+                  {route.action}
+                </a>
+              </p>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section tone="soft">
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+      <Figure asset="volunteerTeamPlanning" ratio="wide" sizes="(min-width: 1024px) 45vw, 100vw" />
+      <div>
+        <h2 class="text-h2">What it is actually like</h2>
+        <p class="mt-5 leading-relaxed text-ink-muted">
+          Less glamorous than it sounds and more rewarding than you would expect.
+          A lot of it is testing kits, rehearsing a lesson until it makes sense to
+          a nine-year-old, and packing boxes the night before a camp.
+        </p>
+        <p class="mt-4 leading-relaxed text-ink-muted">
+          Then a student who has never wired anything gets their robot to turn
+          the corner, and you remember why the boxes mattered.
+        </p>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

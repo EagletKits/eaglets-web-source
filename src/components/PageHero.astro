@@ -1,0 +1,140 @@
+---
+import Button from './Button.astro';
+import { href } from '../lib/paths';
+import { jsonLdScript } from '../lib/jsonld';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  tone?: 'default' | 'soft' | 'inverse';
+  primary?: { label: string; href: string; external?: boolean };
+  secondary?: { label: string; href: string; external?: boolean };
+  /** Breadcrumb trail. The last item is the current page and is not a link. */
+  breadcrumbs?: { label: string; href?: string }[];
+  /** Section 9.3 requires a visible last-updated date on program pages. */
+  updated?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  intro,
+  tone = 'default',
+  primary,
+  secondary,
+  breadcrumbs = [],
+  updated,
+} = Astro.props;
+
+const tones = {
+  default: 'bg-surface text-ink border-b border-border',
+  soft: 'bg-sky text-ink',
+  inverse: 'bg-midnight text-white',
+} as const;
+
+/*
+  Section 21.2: BreadcrumbList on deeper pages.
+
+  Emitted here rather than in BaseLayout because this component already owns the
+  trail — deriving it twice would let the visible breadcrumbs and the structured
+  data drift apart, which is worse than having neither. JSON-LD is valid
+  anywhere in the document, so being in <body> is fine.
+*/
+const breadcrumbSchema =
+  breadcrumbs.length > 1
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: crumb.label,
+          ...(crumb.href && Astro.site
+            ? { item: new URL(href(crumb.href), Astro.site).toString() }
+            : {}),
+        })),
+      }
+    : null;
+
+const introTone = tone === 'inverse' ? 'text-sky/85' : 'text-ink-muted';
+const eyebrowTone = tone === 'inverse' ? '!text-spark' : 'text-electric-ink';
+const crumbTone = tone === 'inverse' ? 'text-sky/70' : 'text-ink-muted';
+---
+
+{
+  breadcrumbSchema && (
+    <script is:inline type="application/ld+json" set:html={jsonLdScript(breadcrumbSchema)} />
+  )
+}
+
+<section class:list={[tones[tone], 'py-16 sm:py-20']}>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    {
+      breadcrumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" class="mb-8">
+          <ol class:list={['flex flex-wrap items-center gap-2 text-[0.875rem]', crumbTone]}>
+            {breadcrumbs.map((crumb, i) => (
+              <li class="flex items-center gap-2">
+                {crumb.href ? (
+                  <a
+                    href={href(crumb.href)}
+                    class="underline decoration-1 underline-offset-4 hover:text-electric-ink"
+                  >
+                    {crumb.label}
+                  </a>
+                ) : (
+                  <span aria-current="page" class="font-medium">
+                    {crumb.label}
+                  </span>
+                )}
+                {i < breadcrumbs.length - 1 && <span aria-hidden="true">/</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class="max-w-3xl">
+      {eyebrow && <p class:list={['label-technical', eyebrowTone]}>{eyebrow}</p>}
+      <h1 class:list={[eyebrow && 'mt-3', 'text-h1']}>{title}</h1>
+      {intro && <p class:list={['mt-5 text-body-lg', introTone]}>{intro}</p>}
+
+      {
+        (primary || secondary) && (
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            {primary && (
+              <Button
+                href={primary.href}
+                size="lg"
+                variant={tone === 'inverse' ? 'inverse' : 'primary'}
+                external={primary.external}
+              >
+                {primary.label}
+              </Button>
+            )}
+            {secondary && (
+              <Button
+                href={secondary.href}
+                size="lg"
+                variant="secondary"
+                external={secondary.external}
+              >
+                {secondary.label}
+              </Button>
+            )}
+          </div>
+        )
+      }
+
+      {
+        updated && (
+          <p class:list={['mt-8 text-[0.875rem]', crumbTone]}>
+            Last updated {updated}
+          </p>
+        )
+      }
+    </div>
+  </div>
+</section>

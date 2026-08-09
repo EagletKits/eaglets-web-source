@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import ResourceEmpty from '../../components/ResourceEmpty.astro';
+import { visible } from '../../lib/content';
+
+const CATEGORIES = ['start-here', 'kit-setup', 'scratch', 'python', 'electronics', 'sensors-movement', 'challenges'] as const;
+
+const resources = visible(await getCollection('resources')).filter((r) =>
+  (CATEGORIES as readonly string[]).includes(r.data.category)
+);
+---
+
+<BaseLayout
+  title="Tutorials"
+  description="Step-by-step guides for building, wiring, and programming the Eaglets robot kit."
+>
+  <PageHero
+    eyebrow="Resources"
+    title="Tutorials"
+    intro="Setup, first programs, circuits, sensors, and challenges to try once the robot works. Each guide names the kit version it was written for."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Resources', href: '/resources' },
+      { label: 'Tutorials' },
+    ]}
+  />
+
+  <Section>
+    {
+      resources.length > 0 ? (
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {resources.map((resource) => (
+            <li class="h-full">
+              <ResourceCard resource={resource} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ResourceEmpty topic="Tutorial" />
+      )
+    }
+  </Section>
+
+  <Section tone="soft">
+    <div class="max-w-3xl">
+      <h2 class="text-h2">Why every guide has a tested date</h2>
+      <p class="mt-4 leading-relaxed text-ink-muted">A tutorial that no longer matches the hardware is worse than no tutorial, because it costs a student an hour before they realize the problem is not them. Nothing goes up here until someone has run it start to finish on a current kit.</p>
+    </div>
+  </Section>
+</BaseLayout>

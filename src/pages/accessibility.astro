@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Prose from '../components/Prose.astro';
+import { CONTACTS, BUILD_DATE } from '../lib/site';
+
+const updated = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'America/Chicago',
+}).format(BUILD_DATE);
+---
+
+{/*
+  An honest accessibility statement names the known gaps. A statement that only
+  lists what works is marketing, and the people who need this page can tell the
+  difference immediately.
+
+  Keep the "known gaps" section current. Removing an item because it was fixed
+  is good; removing one because it is embarrassing is not.
+*/}
+<BaseLayout
+  title="Accessibility"
+  description="How this site is built for accessibility, what has been checked, what has not, and how to report a problem."
+>
+  <PageHero
+    eyebrow="Accessibility"
+    title="Accessibility statement"
+    intro="Eaglets aims to meet WCAG 2.2 Level AA across this website. This page says what has been done, what has not been verified yet, and how to tell us when something does not work."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Accessibility' }]}
+    updated={updated}
+  />
+
+  <Section>
+    <Prose>
+      <h2>What has been built in</h2>
+      <ul>
+        <li>
+          <strong>Colour contrast is verified, not assumed.</strong> Every text
+          and interface colour pairing used on this site is checked against WCAG
+          2.2 AA by an automated test that runs against the real stylesheet. Three
+          colours from the original brand palette did not pass as text colours and
+          were replaced with darker variants for anything carrying text.
+        </li>
+        <li>
+          <strong>Real links and buttons.</strong> Navigation and actions are
+          ordinary links and buttons, so they work with a keyboard, a screen
+          reader, and browser features like open-in-new-tab.
+        </li>
+        <li>
+          <strong>Visible focus.</strong> Every interactive element shows a
+          high-contrast focus ring when you tab to it.
+        </li>
+        <li>
+          <strong>Skip link.</strong> The first thing you reach with the keyboard
+          on any page is a link that jumps past the navigation.
+        </li>
+        <li>
+          <strong>Reduced motion is respected.</strong> If your device is set to
+          reduce motion, animations and transitions are switched off.
+        </li>
+        <li>
+          <strong>Text alternatives.</strong> Every photograph carries a written
+          description. Diagrams have their information repeated in text nearby,
+          so nothing exists only in a picture.
+        </li>
+        <li>
+          <strong>Status is never colour alone.</strong> Program registration
+          status is always spelled out in words as well as shown in colour.
+        </li>
+        <li>
+          <strong>Text scales.</strong> Type sizes are fluid and the layout
+          reflows, so zooming in does not break the page or force sideways
+          scrolling.
+        </li>
+        <li>
+          <strong>The mobile menu works without JavaScript.</strong> It is a
+          native browser disclosure. Script only adds conveniences on top.
+        </li>
+      </ul>
+
+      <h2>What has not been verified yet</h2>
+      <p>
+        This site is new. The following checks have not been completed, and we
+        would rather say so than imply a level of testing that has not happened:
+      </p>
+      <ul>
+        <li>Testing with actual screen readers: VoiceOver, NVDA, and JAWS.</li>
+        <li>Testing by people who use this site with assistive technology day to day.</li>
+        <li>A full keyboard-only walkthrough of every page by a second person.</li>
+        <li>
+          Accessibility review of downloadable resources such as PDFs and slide
+          decks. Any resource published here states its own accessibility notes.
+        </li>
+        <li>Testing at 400% browser zoom on every page.</li>
+      </ul>
+
+      <h2>Known gaps</h2>
+      <ul>
+        <li>
+          Some photographs are described in more detail by their alternative text
+          than a sighted reader might infer from the image alone. That is
+          deliberate: where a photograph carries information, such as which components
+          are visible or what a student is actually doing, the description says so
+          rather than naming the subject generically.
+        </li>
+        <li>
+          The organization's logo is a redrawn vector awaiting design review. It
+          carries a text label, so it is readable by assistive technology.
+        </li>
+      </ul>
+
+      <h2>Accommodations in our programs</h2>
+      <p>
+        Website accessibility and program accessibility are different things, and
+        we care about both. If your student needs an accommodation to take part in
+        an Eaglets program, email us before you register and we will work it out
+        with you.
+      </p>
+      <p>
+        You never need to share a diagnosis or medical records to ask. Tell us
+        what support would help.
+      </p>
+
+      <h2>Telling us about a problem</h2>
+      <p>
+        If something on this site does not work for you, we want to know,
+        including if you are not sure whether it is a bug or just confusing.
+      </p>
+      <p>
+        Email <a href={`mailto:${CONTACTS.accessibility}`}>{CONTACTS.accessibility}</a>.
+        It helps if you can say which page, what you were trying to do, and what
+        happened, but send what you have. If you tell us what you need in order
+        to get the information another way, we will get it to you.
+      </p>
+      <p>
+        Eaglets is run by students, so give us a few days. We will reply.
+      </p>
+    </Prose>
+  </Section>
+</BaseLayout>

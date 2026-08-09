@@ -1,0 +1,111 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Prose from '../../components/Prose.astro';
+import Button from '../../components/Button.astro';
+import Figure from '../../components/Figure.astro';
+import { visible } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const stories = visible(await getCollection('stories'));
+  return stories.map((story) => ({
+    params: { slug: story.id },
+    props: { story },
+  }));
+}
+
+interface Props {
+  story: CollectionEntry<'stories'>;
+}
+
+const { story } = Astro.props;
+const { data } = story;
+const { Content } = await render(story);
+
+/*
+  Section 21.2: Article for stories. Emitted only with the fields actually on the
+  page — no invented publish date, no fabricated author.
+*/
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.summary,
+  dateModified: data.updated.toISOString(),
+  author: { '@type': 'Organization', name: 'Eaglets' },
+  publisher: { '@type': 'Organization', name: 'Eaglets' },
+};
+
+/* The Section 11.6 narrative pattern, rendered in order. */
+const beats = [
+  { label: 'Where they started', body: data.startingPoint },
+  { label: 'The challenge', body: data.challenge },
+  { label: 'What they built', body: data.whatTheyBuilt },
+  { label: 'What changed', body: data.whatChanged },
+];
+---
+
+<BaseLayout title={data.title} description={data.summary} structuredData={structuredData}>
+  <PageHero
+    eyebrow="Student story"
+    title={data.title}
+    intro={data.summary}
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Impact', href: '/impact' },
+      { label: 'Stories', href: '/impact/stories' },
+      { label: data.subject },
+    ]}
+  />
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] lg:gap-16">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <Figure asset="impactCompletedRobots" ratio="square" sizes="(min-width: 1024px) 30vw, 100vw" />
+        <p class="mt-5 font-display text-[1.25rem] font-bold">{data.subject}</p>
+        {data.subjectRole && <p class="text-[0.9375rem] text-ink-muted">{data.subjectRole}</p>}
+      </div>
+
+      <div>
+        {
+          data.quote && (
+            <blockquote class="border-l-4 border-spark pl-6 font-display text-h3 leading-snug">
+              “{data.quote}”
+            </blockquote>
+          )
+        }
+
+        <dl class="mt-12 space-y-8">
+          {
+            beats.map((beat) => (
+              <div>
+                <dt class="label-technical text-electric-ink">{beat.label}</dt>
+                <dd class="mt-2 text-body-lg leading-relaxed text-ink">{beat.body}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <Prose class="mt-12">
+          <Content />
+        </Prose>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="soft">
+    <div class="text-center">
+      <h2 class="text-h2">This starts with one program</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-body-lg text-ink-muted">
+        Every story here began with a student sitting down in front of a box of
+        parts.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <Button href="/programs">Explore programs</Button>
+        <Button href="/get-involved/volunteer" variant="secondary">Volunteer with Eaglets</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

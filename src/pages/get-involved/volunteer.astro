@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Figure from '../../components/Figure.astro';
+import { CONTACTS } from '../../lib/site';
+
+const work = [
+  { title: 'Assemble and test kits', body: 'Build kits before a camp and test every one. A kit that fails on the day costs a camper an hour.' },
+  { title: 'Learn the curriculum', body: 'Know the lesson well enough to teach it when a student asks something off-script.' },
+  { title: 'Help teach coding and electronics', body: 'Work with small groups, mostly by asking questions rather than giving answers.' },
+  { title: 'Prepare materials', body: 'Sort parts, pack boxes, print worksheets, charge batteries. Unglamorous and load-bearing.' },
+  { title: 'Support check-in and room setup', body: 'Get the room ready before students arrive and reset it after.' },
+  { title: 'Document approved activities', body: 'Photograph and write up programs, within the permission rules.' },
+  { title: 'Help with sponsor research and outreach', body: 'Find organizations who might fund or host, and help make the ask.' },
+  { title: 'Improve technical documentation', body: 'Write down what you had to figure out, so the next person does not have to.' },
+];
+
+const expectations = [
+  'Attend training before your first program',
+  'Show up for the programs you signed up for, on time',
+  'Reply to messages within a couple of days',
+  'Follow the conduct rules around minors, without exception',
+  'Respect every host site’s own rules while you are there',
+  'Complete any district or partner requirements the host asks for',
+  'Never collect student data independently. Registration and consent stay with the host',
+];
+---
+
+<BaseLayout
+  title="Volunteer with Eaglets"
+  description="What Eaglets volunteers actually do, what is expected, and how to get started."
+>
+  <PageHero
+    eyebrow="Get involved"
+    title="Volunteer with Eaglets"
+    intro="Eaglets needs people who will show up, learn the system, and help younger students build with confidence."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Get Involved', href: '/get-involved' },
+      { label: 'Volunteer' },
+    ]}
+    primary={{
+      label: 'Email us about volunteering',
+      href: `mailto:${CONTACTS.volunteer}?subject=${encodeURIComponent('Volunteering with Eaglets')}`,
+      external: true,
+    }}
+  />
+
+  <Section eyebrow="The work" title="What volunteers actually do">
+    <ul class="grid gap-5 md:grid-cols-2">
+      {
+        work.map((item) => (
+          <li class="rounded-card border border-border bg-white p-6">
+            <h3 class="font-display text-[1.0625rem] font-bold">{item.title}</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{item.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section tone="soft">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+      <Figure asset="volunteerPlanningMaze" ratio="wide" sizes="(min-width: 1024px) 45vw, 100vw" />
+      <div>
+        <h2 class="text-h2">What is expected</h2>
+        <p class="mt-4 leading-relaxed text-ink-muted">
+          Stated plainly, because a volunteer who does not know the expectations
+          cannot meet them.
+        </p>
+        <ul class="mt-7 space-y-3">
+          {
+            expectations.map((item) => (
+              <li class="flex items-start gap-3 text-[0.9375rem] leading-relaxed">
+                <svg
+                  class="mt-1 h-4 w-4 shrink-0 text-electric-ink"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m3 8.5 3.5 3.5L13 4.5" />
+                </svg>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section>
+    <div class="rounded-card border border-border bg-white p-8 text-center sm:p-12">
+      <h2 class="text-h2">Ready to start?</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-body-lg text-ink-muted">
+        Email us and tell us a bit about yourself: your grade, whether you have
+        done anything with robotics or code before, and how much time you can
+        realistically give. No experience needed for most of what we do.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <Button
+          href={`mailto:${CONTACTS.volunteer}?subject=${encodeURIComponent('Volunteering with Eaglets')}`}
+          size="lg"
+          external
+        >
+          Email us about volunteering
+        </Button>
+        <Button href="/get-involved/officers" size="lg" variant="secondary">
+          Or apply for an officer role
+        </Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,12 @@
+# Eaglets — https://5417eaglets.github.io/eaglets-web/
+#
+# Section 21.1 requires an appropriate robots directive on every public page.
+# The site has nothing to hide from crawlers: no member area, no user accounts,
+# and no private routes. Individual pages that should stay out of search set
+# their own noindex via the `noindex` prop on BaseLayout (currently only /404/).
+
+User-agent: *
+Allow: /
+
+# Update this alongside SITE_URL when the custom domain is restored.
+Sitemap: https://5417eaglets.github.io/eaglets-web/sitemap-index.xml

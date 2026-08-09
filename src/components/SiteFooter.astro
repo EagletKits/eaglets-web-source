@@ -1,0 +1,135 @@
+---
+import { href, externalLinkAttrs } from '../lib/paths';
+import {
+  SITE_NAME,
+  SITE_DESCRIPTION,
+  FOOTER_NAV,
+  LEGAL_NAV,
+  LEGAL_STATEMENT,
+  SOCIAL,
+  CONTACTS,
+  BUILD_DATE,
+} from '../lib/site';
+import Logo from './Logo.astro';
+
+const year = BUILD_DATE.getFullYear();
+const updated = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'America/Chicago',
+}).format(BUILD_DATE);
+
+// Section 7.3 marks both handles [VERIFY BEFORE PUBLISHING]. Rather than link
+// to an account that may not exist, unverified handles are simply omitted.
+const socials = SOCIAL.filter((s) => s.verified);
+---
+
+<footer class="mt-24 bg-midnight text-sky">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,2.6fr)]">
+      <div>
+        <Logo class="h-10 w-auto" inverse />
+        <p class="mt-5 max-w-sm text-[0.9375rem] leading-relaxed text-sky/85">
+          {SITE_DESCRIPTION}
+        </p>
+
+        <p class="mt-6 text-[0.9375rem]">
+          {/*
+            Role-based address only. Section 7.3 forbids personal student phone
+            numbers or email addresses in the footer.
+          */}
+          <a
+            href={`mailto:${CONTACTS.general}`}
+            class="font-medium text-spark underline decoration-1 underline-offset-4 hover:text-white"
+          >
+            {CONTACTS.general}
+          </a>
+        </p>
+
+        {
+          socials.length > 0 && (
+            <ul class="mt-4 flex gap-4">
+              {socials.map((s) => (
+                <li>
+                  <a
+                    href={s.url}
+                    class="text-[0.9375rem] text-sky/85 underline underline-offset-4 hover:text-white"
+                    {...externalLinkAttrs}
+                  >
+                    {s.label} {s.handle}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      <nav aria-label="Footer" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          FOOTER_NAV.map((group) => (
+            <div>
+              <h2 class="label-technical !text-spark">{group.heading}</h2>
+              <ul class="mt-4 space-y-2.5">
+                {group.links.map((link) => (
+                  <li>
+                    <a
+                      href={href(link.href)}
+                      class="text-[0.9375rem] text-sky/85 hover:text-white hover:underline hover:underline-offset-4"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="mt-14 border-t border-white/15 pt-8">
+      {
+        /*
+          Section 7.3 asks for an approved legal or fiscal statement and marks
+          it [VERIFY BEFORE PUBLISHING]. Section 5.4 forbids the words nonprofit,
+          charity, and tax-exempt without approved wording. Until that wording
+          exists, nothing is printed here — an empty footer is safer than an
+          inaccurate legal claim.
+        */
+        LEGAL_STATEMENT && (
+          <p class="mb-4 max-w-3xl text-[0.8125rem] leading-relaxed text-sky/70">
+            {LEGAL_STATEMENT}
+          </p>
+        )
+      }
+
+      <div
+        class="flex flex-col gap-4 text-[0.8125rem] text-sky/70 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <p>© {year} {SITE_NAME}. All rights reserved.</p>
+
+        <ul class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          {
+            LEGAL_NAV.map((link) => (
+              <li>
+                <a
+                  href={href(link.href)}
+                  class="hover:text-white hover:underline hover:underline-offset-4"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            {/* Section 7.3: the footer carries a site update date. */}
+            <span>Site updated {updated}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

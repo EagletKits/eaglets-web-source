@@ -1,0 +1,520 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Figure from '../../components/Figure.astro';
+import { CONTACTS, BUILD_DATE, MAILING_ADDRESS } from '../../lib/site';
+import { formatDate } from '../../lib/programs';
+import { href } from '../../lib/paths';
+
+/*
+  Section 12.4: fund a specific piece of access, not a vague promise.
+
+  TIERS AND BUDGET ARE NOW PUBLISHED. They were previously withheld pending
+  re-confirmation. The source is the organization's own **Sponsorship Packet
+  2026-2027**, owned by the Eaglets account and last revised 19 July 2026 —
+  that is, the packet the team is currently using for this season, not the 2022
+  material Section 12.4 was warning about.
+
+  Two things from that packet are still deliberately NOT reproduced here:
+
+    1. Named officer contacts. The packet lists two students' personal Gmail
+       addresses and cell phone numbers. Section 7.3 forbids personal student
+       phone numbers or email on the public site. Sponsors reach the shared
+       inbox instead.
+    2. The packet's flat claim that "Donations are tax-deductible". The only
+       tax-exempt entity the packet actually identifies is the Booster Club, so
+       the footer names that entity and its EIN, and the FAQ below still tells a
+       sponsor to ask rather than making a tax claim on a webpage.
+
+  The per-kit unit costs behind the $7,000 subtotal have still not been
+  re-derived by a Treasurer. The budget below is therefore presented as the
+  organization's stated preliminary budget — which is what it is — rather than
+  as a costed quote.
+*/
+
+/** Sponsorship Packet 2026-2027, "Sponsorship Levels". */
+const TIERS = [
+  { name: 'Golden Eagle', amount: '$5,000+' },
+  { name: 'Soaring Eagle', amount: '$2,500+' },
+  { name: 'Fledgling', amount: '$1,000+' },
+  { name: 'Nestling', amount: '$100+' },
+] as const;
+
+/**
+ * The benefit schedule, exactly as the packet sets it out. `true` where the
+ * packet marks a tier as receiving that benefit.
+ *
+ * Order runs from the benefit every sponsor receives to the ones reserved for
+ * the top tier, so the table reads as a ladder.
+ */
+const BENEFITS = [
+  {
+    label: 'Website',
+    detail: 'Featured on this site, where families, educators, and community members find us.',
+    tiers: [true, true, true, true],
+  },
+  {
+    label: 'Camp flyer',
+    detail: 'On the promotional flyers distributed to schools, families, and the community.',
+    tiers: [true, true, true, true],
+  },
+  {
+    label: 'Camp T-shirt',
+    detail: 'On the shirt worn by staff and volunteers throughout camp, and in media appearances.',
+    tiers: [true, true, true, false],
+  },
+  {
+    label: 'Robot kit',
+    detail: 'On the kit every camper builds and takes home.',
+    tiers: [true, true, true, false],
+  },
+  {
+    label: 'Presentations',
+    detail: 'Included in the teaching material used throughout camp.',
+    tiers: [true, true, false, false],
+  },
+  {
+    label: 'YouTube channel',
+    detail: 'Recognized on the channel carrying our instructional content.',
+    tiers: [true, false, false, false],
+  },
+  {
+    label: 'Instructional manuals',
+    detail: 'Featured in the digital manuals campers keep after the program.',
+    tiers: [true, false, false, false],
+  },
+  {
+    label: 'Instagram post',
+    detail: 'A dedicated appreciation post to our online community.',
+    tiers: [true, false, false, false],
+  },
+] as const;
+
+/** "2026-2027 Preliminary Budget" from the same packet. */
+const BUDGET = {
+  kits: [
+    { label: 'Electronics: sensors, motors, and more', amount: '$3,000' },
+    { label: 'PCB and PCB assembly', amount: '$3,000' },
+    { label: 'Hardware: wood, screws, and more', amount: '$500' },
+    { label: 'Miscellaneous', amount: '$500' },
+  ],
+  kitsSubtotal: '$7,000',
+  kitsCount: 50,
+  outreach: [
+    { label: 'Marketing materials', amount: '$1,000' },
+    { label: 'Apparel and printing', amount: '$1,000' },
+  ],
+  outreachSubtotal: '$2,000',
+} as const;
+
+const uses = [
+  {
+    title: 'Kits in students’ hands',
+    body: 'Each student needs a kit to build. Funding kits is the most direct way to increase how many students a program can take.',
+  },
+  {
+    title: 'Programs at schools that could not otherwise host one',
+    body: 'Some sites can provide the room and the students but not the equipment budget. Sponsorship covers that gap.',
+  },
+  {
+    title: 'Replacement parts and spares',
+    body: 'Motors fail, wires break, and things get dropped. A program without spares stops.',
+  },
+  {
+    title: 'Curriculum and documentation work',
+    body: 'The unglamorous part: writing, testing, and revising the material so another instructor can teach it.',
+  },
+];
+---
+
+<BaseLayout
+  title="Sponsor Eaglets"
+  description="Sponsor student-built robot kits and hands-on robotics programs for students in grades 3 through 8."
+>
+  <PageHero
+    eyebrow="Get involved"
+    title="Fund a specific piece of access"
+    intro="Eaglets is not asking for general support. Sponsorship buys kits, spares, and programs at schools that could not otherwise run one, and we will tell you exactly which."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Get Involved', href: '/get-involved' },
+      { label: 'Sponsor' },
+    ]}
+    updated={formatDate(BUILD_DATE)}
+    primary={{
+      label: 'Talk to us about sponsoring',
+      href: `mailto:${CONTACTS.sponsor}?subject=${encodeURIComponent('Sponsorship enquiry')}`,
+      external: true,
+    }}
+  />
+
+  {/* --- The need --------------------------------------------------------- */}
+  <Section eyebrow="The need" title="What the money is for">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+      <div>
+        <p class="text-body-lg leading-relaxed text-ink-muted">
+          The limiting factor on how many students Eaglets reaches is almost
+          never enthusiasm. It is hardware. A program's size is set by how many
+          working kits exist on the morning it starts.
+        </p>
+        <ul class="mt-8 space-y-5">
+          {
+            uses.map((use) => (
+              <li class="rounded-card border border-border bg-white p-6">
+                <h3 class="font-display text-[1.0625rem] font-bold">{use.title}</h3>
+                <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{use.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <Figure asset="kitAssemblyWorktable" ratio="portrait" sizes="(min-width: 1024px) 40vw, 100vw" />
+    </div>
+  </Section>
+
+  {/* --- Why the model is efficient --------------------------------------- */}
+  <Section tone="soft" eyebrow="Why this model" title="What a sponsor is actually funding">
+    <div class="grid gap-8 md:grid-cols-3">
+      {
+        [
+          {
+            title: 'No paid instructors',
+            body: 'The teaching is done by students. Funding goes into hardware and materials rather than staffing.',
+          },
+          {
+            title: 'Kits get reused',
+            body: 'Kits are built to survive multiple programs, so a kit funded once teaches more than one cohort.',
+          },
+          {
+            title: 'The curriculum already exists',
+            body: 'Eaglets has run these programs before. Sponsorship extends a working program rather than starting a new one from scratch.',
+          },
+        ].map((item) => (
+          <div class="rounded-card border border-border bg-white p-7">
+            <h3 class="text-h3">{item.title}</h3>
+            <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">{item.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  {/* --- Levels ----------------------------------------------------------- */}
+  <Section eyebrow="Levels" title="What recognition looks like at each level">
+    <div class="max-w-3xl">
+      <p class="text-body-lg leading-relaxed text-ink-muted">
+        Recognition rises with the level of support, and the schedule below is
+        the one we work to. It is worth reading for what it says about where
+        sponsors actually become visible: a logo on a kit is seen by a student
+        every time they open the box, which outlasts anything published on a
+        page.
+      </p>
+      <p class="mt-5 leading-relaxed text-ink-muted">
+        Nothing here is automatic. Every placement is agreed in writing, with a
+        start and end date, before it appears anywhere.
+      </p>
+    </div>
+
+    {/*
+      `relative` is load-bearing, not decoration. Each cell carries an `sr-only`
+      span naming the tier for screen readers, and `sr-only` is
+      `position: absolute`. An absolutely positioned element is clipped by an
+      ancestor's overflow only if that ancestor is its containing block — which
+      a `position: static` element is not. Without `relative` here, those spans
+      resolve against a distant positioned ancestor, escape the scroll
+      container, and push the whole document to 684px wide at a 320px viewport.
+
+      Caught by `npm run check:layout`. The table itself scrolls correctly
+      either way, which is what makes this one easy to miss by eye.
+    */}
+    <div class="relative mt-10 overflow-x-auto">
+      <table class="w-full min-w-[44rem] border-collapse text-left text-[0.9375rem]">
+        <caption class="sr-only">
+          Sponsorship benefits by level, from the Eaglets Sponsorship Packet
+          2026&ndash;2027.
+        </caption>
+        <thead>
+          <tr class="border-b-2 border-border-strong">
+            <th scope="col" class="py-4 pr-6 align-bottom font-display text-[1rem] font-bold">
+              Benefit
+            </th>
+            {
+              TIERS.map((tier) => (
+                <th scope="col" class="px-3 py-4 text-center align-bottom">
+                  <span class="block font-display text-[0.9375rem] font-bold">{tier.name}</span>
+                  <span class="mt-1 block text-[0.8125rem] font-semibold text-ink-muted">
+                    {tier.amount}
+                  </span>
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            BENEFITS.map((benefit) => (
+              <tr class="border-b border-border align-top">
+                <th scope="row" class="py-5 pr-6 font-normal">
+                  <span class="font-display text-[0.9375rem] font-bold">{benefit.label}</span>
+                  <span class="mt-1 block max-w-md text-[0.875rem] leading-relaxed text-ink-muted">
+                    {benefit.detail}
+                  </span>
+                </th>
+                {
+                  benefit.tiers.map((included, i) => (
+                    <td class="px-3 py-5 text-center">
+                      {included ? (
+                        <>
+                          <svg
+                            class="mx-auto h-5 w-5 text-electric-ink"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.25"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m3 8.5 3.5 3.5L13 4.5" />
+                          </svg>
+                          <span class="sr-only">
+                            Included at {TIERS[i]!.name}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span class="text-ink-muted" aria-hidden="true">
+                            &ndash;
+                          </span>
+                          <span class="sr-only">Not included at {TIERS[i]!.name}</span>
+                        </>
+                      )}
+                    </td>
+                  ))
+                }
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-6 max-w-3xl text-[0.875rem] leading-relaxed text-ink-muted">
+      Support at any level below $100, or in the form of materials rather than
+      funds, is genuinely welcome and arranged individually. In-kind
+      contributions of parts and tools have carried whole builds before.
+    </p>
+  </Section>
+
+  {/* --- Budget ----------------------------------------------------------- */}
+  <Section tone="soft" eyebrow="Budget" title="Where a season's funding goes">
+    <div class="max-w-3xl">
+      <p class="text-body-lg leading-relaxed text-ink-muted">
+        This is the preliminary budget for the 2026&ndash;2027 season, built
+        around a production run of {BUDGET.kitsCount} kits. Electronics and
+        printed circuit boards account for most of it, which is the honest shape
+        of the problem: the expensive part of a robot kit is the part that makes
+        it a robot.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <div class="rounded-card border border-border bg-white p-7">
+        <h3 class="text-h3">Robot kits</h3>
+        <p class="mt-1 text-[0.875rem] text-ink-muted">
+          For {BUDGET.kitsCount} kits
+        </p>
+        <dl class="mt-5 space-y-3 text-[0.9375rem]">
+          {
+            BUDGET.kits.map((line) => (
+              <div class="flex items-baseline justify-between gap-4 border-b border-border pb-3">
+                <dt class="leading-relaxed text-ink-muted">{line.label}</dt>
+                <dd class="shrink-0 font-semibold tabular-nums">{line.amount}</dd>
+              </div>
+            ))
+          }
+          <div class="flex items-baseline justify-between gap-4 pt-1">
+            <dt class="font-display font-bold">Subtotal</dt>
+            <dd class="shrink-0 font-display font-bold tabular-nums">{BUDGET.kitsSubtotal}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="rounded-card border border-border bg-white p-7">
+        <h3 class="text-h3">Outreach</h3>
+        <p class="mt-1 text-[0.875rem] text-ink-muted">
+          Reaching the families who have not heard of us
+        </p>
+        <dl class="mt-5 space-y-3 text-[0.9375rem]">
+          {
+            BUDGET.outreach.map((line) => (
+              <div class="flex items-baseline justify-between gap-4 border-b border-border pb-3">
+                <dt class="leading-relaxed text-ink-muted">{line.label}</dt>
+                <dd class="shrink-0 font-semibold tabular-nums">{line.amount}</dd>
+              </div>
+            ))
+          }
+          <div class="flex items-baseline justify-between gap-4 pt-1">
+            <dt class="font-display font-bold">Subtotal</dt>
+            <dd class="shrink-0 font-display font-bold tabular-nums">{BUDGET.outreachSubtotal}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <p class="mt-8 max-w-3xl text-[0.875rem] leading-relaxed text-ink-muted">
+      One qualification worth stating plainly: these are planning figures drawn
+      from our own sponsorship packet, not a costed quote. The per-kit unit
+      costs behind them have not been re-derived against current supplier
+      pricing, shipping, or tax. Ask us before committing to a specific line and
+      we will work out the real number with you.
+    </p>
+  </Section>
+
+  {/* --- Track record ----------------------------------------------------- */}
+  <Section eyebrow="Track record" title="This has been done before">
+    <div class="max-w-3xl">
+      <p class="text-body-lg leading-relaxed text-ink-muted">
+        During Camp Code 2025, Eaglets students helped bring hands-on robotics
+        instruction to participating Texas communities through a Texas Workforce
+        Commission-funded initiative with BEST of Texas Robotics. Allen ISD
+        reported a grant of roughly $99,000 and more than 200 kits produced;
+        KTRE, KSAT, and BEST of Texas Robotics covered individual camps.
+      </p>
+      <p class="mt-5 leading-relaxed text-ink-muted">
+        Eaglets is deliberately careful about what it claims. The impact page
+        sets out what the evidence supports and what is still being reconciled,
+        worth reading before you fund anything.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href="/impact">See the evidence</Button>
+        <Button href="/programs/camp-code-2025" variant="secondary">Camp Code 2025</Button>
+      </div>
+    </div>
+  </Section>
+
+  {/* --- Recognition ------------------------------------------------------ */}
+  <Section tone="soft" eyebrow="Recognition" title="How sponsors are acknowledged">
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="leading-relaxed text-ink-muted">
+          Sponsor recognition is arranged directly, in writing, with a start and
+          end date. Every logo goes up with the sponsor's permission and comes
+          down when the term ends.
+        </p>
+        <ul class="mt-6 space-y-3 text-[0.9375rem]">
+          {
+            [
+              'Written benefit schedule, agreed before anything is published',
+              'A defined start and end date for every sponsorship',
+              'Logo placement matched to that schedule, with alternative text',
+              'No implied endorsement by any school district',
+            ].map((item) => (
+              <li class="flex items-start gap-3 leading-relaxed">
+                <svg
+                  class="mt-1 h-4 w-4 shrink-0 text-electric-ink"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m3 8.5 3.5 3.5L13 4.5" />
+                </svg>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="rounded-card border border-border bg-white p-7">
+        <h3 class="text-h3">Before you ask</h3>
+        <dl class="mt-5 space-y-5 text-[0.9375rem]">
+          <div>
+            <dt class="font-semibold">Who receives the money?</dt>
+            {/*
+              Section 5.4 and 12.4: do not claim tax deductibility, and do not
+              call Eaglets a nonprofit or tax-exempt organization, without
+              approved legal wording.
+
+              What changed in August 2026: the 2026-2027 sponsorship packet
+              names the receiving entities and the Booster Club's EIN, so this
+              answer can now be specific about where a cheque goes. It still
+              stops short of the packet's blanket "donations are tax-deductible"
+              claim, because deductibility depends on the donor's own
+              circumstances and is not ours to assert.
+            */}
+            <dd class="mt-1 leading-relaxed text-ink-muted">
+              Never a student's personal account. Contributions to the Booster
+              Club are made payable to <strong>Allen Eagle Robotics</strong>, a
+              509(a)(2) organization, EIN 81-5184772. Some donors prefer to give
+              directly to the school club, in which case cheques are made
+              payable to <strong>Allen High School Eagle Robotics</strong>. We
+              will confirm which route suits you before you commit anything.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Is a donation tax deductible?</dt>
+            <dd class="mt-1 leading-relaxed text-ink-muted">
+              The Booster Club holds the exemption, so gifts made through it are
+              ordinarily deductible. Whether that applies to you depends on your
+              own circumstances, and we would rather you heard that from your
+              accountant than from us. Ask and we will send the documentation.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Where do we post a cheque?</dt>
+            <dd class="mt-1 leading-relaxed text-ink-muted">
+              {MAILING_ADDRESS.organization}, {MAILING_ADDRESS.attention},{' '}
+              {MAILING_ADDRESS.street}, {MAILING_ADDRESS.city},{' '}
+              {MAILING_ADDRESS.state} {MAILING_ADDRESS.postalCode}. Tell us it
+              is coming so we can watch for it and thank you properly.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Where does the money go?</dt>
+            <dd class="mt-1 leading-relaxed text-ink-muted">
+              Never to a student's personal account. We will walk you through
+              the arrangement before you commit anything.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </Section>
+
+  {/* --- Contact ---------------------------------------------------------- */}
+  <section class="bg-midnight">
+    <div class="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
+      <h2 class="mx-auto max-w-2xl text-h2 text-white">Start with a conversation</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-body-lg text-sky/85">
+        Tell us what you care about funding and roughly what scale you are
+        thinking about. We will come back with specifics: what it buys, how many
+        students it reaches, and how we would report on it.
+      </p>
+      <div class="mt-8">
+        <Button
+          href={`mailto:${CONTACTS.sponsor}?subject=${encodeURIComponent('Sponsorship enquiry')}`}
+          size="lg"
+          variant="inverse"
+          external
+        >
+          Email {CONTACTS.sponsor}
+        </Button>
+      </div>
+      <p class="mt-6 text-[0.875rem] text-sky/70">
+        Schools and organizations looking to host rather than fund:{' '}
+        <a
+          href={href('/programs/host')}
+          class="font-medium text-spark underline decoration-2 underline-offset-4 hover:text-white"
+          >plan a program</a
+        >.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

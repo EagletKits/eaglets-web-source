@@ -1,0 +1,225 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import { visible } from '../../lib/content';
+import { formatDate } from '../../lib/programs';
+import { BUILD_DATE } from '../../lib/site';
+
+const roles = visible(await getCollection('roles')).sort((a, b) => a.data.order - b.data.order);
+const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStatus === 'closing-soon');
+---
+
+<BaseLayout
+  title="Officer Roles"
+  description="Open Eaglets officer roles: what each one does, how much time it takes, and how to apply."
+>
+  <PageHero
+    eyebrow="Get involved"
+    title="Officer roles"
+    intro="Officers run Eaglets. Not as a title on a college application, but as the people who own the budget, the hardware, the curriculum, and whether a camp happens."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Get Involved', href: '/get-involved' },
+      { label: 'Officer roles' },
+    ]}
+    updated={formatDate(BUILD_DATE)}
+  />
+
+  <Section
+    eyebrow={open.length > 0 ? `${open.length} open` : 'Recruiting'}
+    title={open.length > 0 ? 'Roles open now' : 'No roles are open right now'}
+    intro={
+      open.length > 0
+        ? 'Each role below is genuinely vacant. Read the commitment honestly before you apply, because these are real responsibilities and other people depend on them.'
+        : undefined
+    }
+  >
+    {
+      open.length > 0 ? (
+        <ul class="space-y-8">
+          {open.map((role) => (
+            <li>
+              <article class="rounded-card border border-border bg-white p-7 shadow-card sm:p-9">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <h2 class="text-h2">{role.data.roleName}</h2>
+                    <p class="mt-3 max-w-2xl text-body-lg leading-relaxed text-ink-muted">
+                      {role.data.purpose}
+                    </p>
+                  </div>
+                  <span class="shrink-0 rounded-pill bg-status-open-surface px-3 py-1.5 text-[0.8125rem] font-semibold text-status-open-ink">
+                    {role.data.openStatus === 'closing-soon' ? 'Closing soon' : 'Open'}
+                  </span>
+                </div>
+
+                <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+                  <div>
+                    <h3 class="label-technical">What you would own</h3>
+                    <ul class="mt-3 space-y-2">
+                      {role.data.responsibilities.map((r) => (
+                        <li class="flex items-start gap-3 text-[0.9375rem] leading-relaxed">
+                          <span
+                            class="mt-2 h-1 w-1 shrink-0 rounded-full bg-electric-ink"
+                            aria-hidden="true"
+                          />
+                          {r}
+                        </li>
+                      ))}
+                    </ul>
+
+                    {role.data.requiredSkills.length > 0 && (
+                      <>
+                        <h3 class="label-technical mt-7">What you need</h3>
+                        <ul class="mt-3 space-y-2">
+                          {role.data.requiredSkills.map((s) => (
+                            <li class="flex items-start gap-3 text-[0.9375rem] leading-relaxed">
+                              <span
+                                class="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate"
+                                aria-hidden="true"
+                              />
+                              {s}
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+
+                    {role.data.preferredSkills.length > 0 && (
+                      <>
+                        <h3 class="label-technical mt-7">Helpful, not required</h3>
+                        <ul class="mt-3 space-y-2">
+                          {role.data.preferredSkills.map((s) => (
+                            <li class="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-ink-muted">
+                              <span
+                                class="mt-2 h-1 w-1 shrink-0 rounded-full bg-border-strong"
+                                aria-hidden="true"
+                              />
+                              {s}
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </div>
+
+                  <div class="rounded-card bg-sky p-6">
+                    <dl class="space-y-4 text-[0.9375rem]">
+                      <div>
+                        <dt class="label-technical">Weekly time</dt>
+                        <dd class="mt-1 font-medium">{role.data.weeklyHours}</dd>
+                      </div>
+                      <div>
+                        <dt class="label-technical">Events</dt>
+                        <dd class="mt-1 font-medium">{role.data.eventCommitment}</dd>
+                      </div>
+                      {role.data.trainingProcess && (
+                        <div>
+                          <dt class="label-technical">Training</dt>
+                          <dd class="mt-1 leading-relaxed text-ink-muted">
+                            {role.data.trainingProcess}
+                          </dd>
+                        </div>
+                      )}
+                      {role.data.applicationDeadline && (
+                        <div>
+                          <dt class="label-technical">Apply by</dt>
+                          <dd class="mt-1 font-medium">
+                            {formatDate(role.data.applicationDeadline)}
+                          </dd>
+                        </div>
+                      )}
+                      {role.data.interviewPeriod && (
+                        <div>
+                          <dt class="label-technical">Interviews</dt>
+                          <dd class="mt-1 font-medium">{role.data.interviewPeriod}</dd>
+                        </div>
+                      )}
+                      {role.data.decisionDate && (
+                        <div>
+                          <dt class="label-technical">Decision</dt>
+                          <dd class="mt-1 font-medium">{formatDate(role.data.decisionDate)}</dd>
+                        </div>
+                      )}
+                    </dl>
+
+                    {role.data.applicationUrl && (
+                      <div class="mt-6">
+                        <Button href={role.data.applicationUrl} fullWidth external>
+                          Apply for {role.data.roleName}
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="rounded-card border border-border bg-white px-6 py-14 text-center shadow-card">
+          <h2 class="text-h3">Nothing open at the moment</h2>
+          <p class="mx-auto mt-3 max-w-xl leading-relaxed text-ink-muted">
+            Officer roles turn over at the end of each school year. In the
+            meantime, volunteering is the usual route in. Most officers started
+            there.
+          </p>
+          <div class="mt-8">
+            <Button href="/get-involved/volunteer">Volunteer with Eaglets</Button>
+          </div>
+        </div>
+      )
+    }
+  </Section>
+
+  {/* --- How applications work -------------------------------------------- */}
+  <Section tone="soft" eyebrow="Process" title="How applying works">
+    <div class="grid gap-8 md:grid-cols-2 lg:gap-16">
+      <div>
+        <ol class="space-y-5">
+          {
+            [
+              ['Apply', 'Fill in the application form for the role you want. It takes about fifteen minutes.'],
+              ['Conversation', 'Current officers talk with you about the role and what you would take on. It is not an interrogation.'],
+              ['Decision', 'You hear back either way. If it is a no, we will tell you why.'],
+              ['Handover', 'The outgoing officer walks you through the role before you are on your own.'],
+            ].map(([title, body], i) => (
+              <li class="flex gap-5">
+                <span class="label-technical shrink-0 pt-1 text-electric-ink">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 class="font-display text-[1.0625rem] font-bold">{title}</h3>
+                  <p class="mt-1 text-[0.9375rem] leading-relaxed text-ink-muted">{body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="rounded-card border border-border bg-white p-7">
+        <h3 class="text-h3">Before you apply</h3>
+        <p class="mt-3 leading-relaxed text-ink-muted">
+          Be honest with yourself about the time. Every one of these roles has
+          weeks where it is quiet and weeks, usually right before a camp, where
+          it is not. The program works when officers can be relied on.
+        </p>
+        <p class="mt-4 leading-relaxed text-ink-muted">
+          You do not need to already know how to do the job. You do need to be
+          willing to learn it and to say so when you are stuck.
+        </p>
+
+        {/*
+          Section 12.3 requires PCD to be spelled out in plain language on first
+          use, and marks the expansion [VERIFY BEFORE PUBLISHING]. Nothing about
+          PCD is stated on this page until someone confirms what it stands for
+          and what the standard actually is — an unexplained acronym in a
+          recruitment ad just deters people.
+        */}
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

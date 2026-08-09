@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import ProgramCard from '../../components/ProgramCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import Button from '../../components/Button.astro';
+import { acceptingPrograms } from '../../lib/programs';
+import { href } from '../../lib/paths';
+
+const open = acceptingPrograms(await getCollection('programs'));
+---
+
+<BaseLayout
+  title="Current and Upcoming Programs"
+  description="What Eaglets is running right now, with registration status, dates, and eligibility on every program."
+>
+  <PageHero
+    eyebrow="Current and upcoming"
+    title={open.length > 0 ? 'What is running now' : 'Nothing is open today'}
+    intro={
+      open.length > 0
+        ? 'Every program below is either accepting registrations or collecting interest for a confirmed date.'
+        : 'This page is up to date. There is simply nothing open at the moment.'
+    }
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Programs', href: '/programs' },
+      { label: 'Current and upcoming' },
+    ]}
+  />
+
+  <Section>
+    {
+      open.length > 0 ? (
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {open.map((program) => (
+            <li class="h-full">
+              <ProgramCard program={program} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        /*
+          Section 9.5 supplies this copy almost verbatim, and is explicit that
+          the page must never look broken or abandoned just because there are no
+          current dates.
+        */
+        <EmptyState
+          title="No Eaglets registration is open today"
+          body="We are planning future robotics programs and school partnerships. Join the interest list for announcements, or contact us about hosting a program."
+          primary={{ label: 'Join the interest list', href: '/contact' }}
+          secondary={{ label: 'Contact us about hosting', href: '/programs/host' }}
+        />
+      )
+    }
+  </Section>
+
+  <Section
+    tone="soft"
+    title="While you wait"
+    intro="Two things worth doing even when nothing is open."
+  >
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-card border border-border bg-white p-7">
+        <h3 class="text-h3">Look at the kit</h3>
+        <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
+          See what students actually build: the controller, the motors, the
+          sensor, and how code turns into movement.
+        </p>
+        <p class="mt-5">
+          <a
+            href={href('/kit')}
+            class="font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+            >Explore the kit</a
+          >
+        </p>
+      </div>
+      <div class="rounded-card border border-border bg-white p-7">
+        <h3 class="text-h3">Bring a program to your school</h3>
+        <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
+          Most Eaglets programs happen because a teacher, librarian, or parent
+          asked. If you want one where you are, tell us.
+        </p>
+        <p class="mt-5">
+          <a
+            href={href('/programs/host')}
+            class="font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+            >Plan a program</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10">
+      <Button href="/programs" variant="secondary">See all programs, including past ones</Button>
+    </div>
+  </Section>
+</BaseLayout>

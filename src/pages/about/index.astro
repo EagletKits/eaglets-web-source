@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Figure from '../../components/Figure.astro';
+import { href } from '../../lib/paths';
+import { SITE_DESCRIPTION } from '../../lib/site';
+
+/* Section 13.3 rewrites the four values as specific behaviors. */
+const values = [
+  {
+    name: 'Student-Led',
+    body: 'Students design the kit, create the learning activities, teach the sessions, and run the program, with appropriate adult oversight.',
+  },
+  {
+    name: 'Accessibility',
+    body: 'Programs are built to welcome students who are new to robotics, with clear prerequisites, transparent costs, and a real path to request an accommodation.',
+  },
+  {
+    name: 'Community Impact',
+    body: 'Eaglets works with schools and community organizations to bring hands-on learning to students where they already are.',
+  },
+  {
+    name: 'Innovation',
+    body: 'The team tests its hardware, software, curriculum, and teaching methods, and changes them based on what actually happened in the room.',
+  },
+];
+---
+
+<BaseLayout title="About Eaglets" description={SITE_DESCRIPTION}>
+  <PageHero
+    eyebrow="About"
+    title="Students build the robots. Students teach the next generation."
+    intro={SITE_DESCRIPTION}
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+  />
+
+  {/* --- Origin ----------------------------------------------------------- */}
+  <Section eyebrow="Origin" title="Where this came from">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
+      <div>
+        <p class="text-body-lg leading-relaxed text-ink-muted">
+          Eaglets began in 2020 when student robotics members saw a gap between
+          watching a robot and understanding how one works. They began developing
+          a simpler, hands-on platform that younger students could assemble,
+          wire, code, test, and improve.
+        </p>
+        <p class="mt-5 leading-relaxed text-ink-muted">
+          That project grew into student-led camps, curriculum, outreach, and a
+          continuing effort to make robotics education more accessible. The kit
+          has been through several generations since. Each one was built because the
+          last one taught the team something.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href="/about/story-values">Our story and values</Button>
+          <Button href="/kit/evolution" variant="secondary">How the kit evolved</Button>
+        </div>
+      </div>
+      <Figure asset="kitV1" ratio="wide" caption="The first generation of the kit." sizes="(min-width: 1024px) 40vw, 100vw" />
+    </div>
+  </Section>
+
+  {/* --- Values ----------------------------------------------------------- */}
+  <Section tone="soft" eyebrow="Values" title="What we hold ourselves to">
+    <ul class="grid gap-6 md:grid-cols-2">
+      {
+        values.map((value) => (
+          <li class="rounded-card border border-border bg-white p-7">
+            <h3 class="text-h3">{value.name}</h3>
+            <p class="mt-3 leading-relaxed text-ink-muted">{value.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  {/* --- How students lead ------------------------------------------------ */}
+  <Section eyebrow="The model" title="What “student-led” actually means here">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {
+        [
+          ['Design', 'Students design and revise the physical robot kit.'],
+          ['Curriculum', 'Students write the coding, electronics, and engineering activities.'],
+          ['Teaching', 'Students teach younger students at camps and outreach programs.'],
+          ['Operations', 'Students manage volunteer training, logistics, partnerships, and delivery.'],
+        ].map(([title, body]) => (
+          <div class="rounded-card border border-border bg-white p-6">
+            <p class="label-technical text-electric-ink">{title}</p>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 max-w-3xl leading-relaxed text-ink-muted">
+      Adults are involved where they should be: supervision, safety, and the
+      things a student cannot legally sign. The engineering and the teaching are
+      not among them.
+    </p>
+  </Section>
+
+  {/* --- Where to go next ------------------------------------------------- */}
+  <Section tone="soft">
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        [
+          { title: 'Leadership and alumni', body: 'Who runs Eaglets, and where former members ended up.', href: '/about/leadership-alumni' },
+          { title: 'Partners', body: 'The schools, funders, and organizations Eaglets works with, and how each relationship works.', href: '/about/partners' },
+          { title: 'Contact', body: 'Role-based contacts for programs, hosting, sponsorship, press, and accessibility.', href: '/contact' },
+        ].map((card) => (
+          <div class="flex h-full flex-col rounded-card border border-border bg-white p-7">
+            <h3 class="text-h3">{card.title}</h3>
+            <p class="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">{card.body}</p>
+            <p class="mt-6">
+              <a
+                href={href(card.href)}
+                class="font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+              >
+                {card.title}
+              </a>
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+</BaseLayout>

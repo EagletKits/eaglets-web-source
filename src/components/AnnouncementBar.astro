@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import { href, externalLinkAttrs } from '../lib/paths';
+
+/*
+  Section 7.4: one announcement bar at a time, and every announcement carries an
+  expiration date so expired ones disappear automatically during the build.
+  Section 8.2 states the rule this exists to enforce — never leave an expired
+  registration banner online.
+
+  Because expiry is evaluated at build time, the scheduled rebuild in CI is what
+  actually takes a stale banner down. A site that stops rebuilding will keep
+  showing the last live announcement past its date.
+*/
+
+const now = new Date();
+
+const all = await getCollection('announcements', ({ data }) => data.publishState === 'published');
+
+const live = all
+  .filter(({ data }) => data.startsOn <= now && data.expiresOn > now)
+  .sort((a, b) => a.data.priority - b.data.priority);
+
+const announcement = live[0];
+const isExternal = announcement?.data.linkHref
+  ? /^https?:\/\//.test(announcement.data.linkHref)
+  : false;
+---
+
+{
+  announcement && (
+    <div class="bg-midnight text-white">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center text-[0.875rem] sm:px-6 lg:px-8">
+        <p class="text-sky">{announcement.data.message}</p>
+        {announcement.data.linkHref && announcement.data.linkLabel && (
+          <a
+            href={
+              isExternal
+                ? announcement.data.linkHref
+                : href(announcement.data.linkHref)
+            }
+            class="inline-flex min-h-11 items-center font-semibold text-spark underline decoration-2 underline-offset-4 hover:text-white"
+            {...(isExternal ? externalLinkAttrs : {})}
+          >
+            {announcement.data.linkLabel}
+            {isExternal && <span class="sr-only"> (opens in a new tab)</span>}
+          </a>
+        )}
+      </div>
+    </div>
+  )
+}

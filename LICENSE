@@ -1,0 +1,46 @@
+MIT License
+
+Copyright (c) 2026 Eaglets
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+NOT COVERED BY THIS LICENSE
+
+The MIT grant above applies to the SOURCE CODE in this repository and nothing
+else. Two categories are explicitly excluded:
+
+1. THE EAGLETS NAME, LOGO, MASCOT, AND VISUAL IDENTITY.
+
+   Trademark and brand assets are not licensed. You may reuse this codebase for
+   your own organization, but replace the name, the mascot artwork, the logo,
+   and the wordmark with your own. A permissive code licence is not permission
+   to publish a site that appears to be Eaglets.
+
+2. PHOTOGRAPHS AND WRITTEN CONTENT ABOUT REAL PEOPLE.
+
+   Deliberately absent from this repository. The sample content under
+   src/content/ is illustrative. Real programme records, officer biographies,
+   alumni accounts, and camp photography live in a separate private repository,
+   because much of it concerns minors and is governed by individual media
+   releases rather than by any software licence.
+
+   If you fork this, do not assume the absence of those files is an oversight.
+   It is the point. See README.md.

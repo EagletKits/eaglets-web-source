@@ -1,0 +1,54 @@
+---
+interface Props {
+  /** What photograph belongs here, from the Section 6.6 priority list. */
+  brief: string;
+  ratio?: 'wide' | 'square' | 'portrait' | 'hero';
+  class?: string;
+}
+
+const { brief, ratio = 'wide', class: className = '' } = Astro.props;
+
+const ratios = {
+  hero: 'aspect-[4/3] lg:aspect-[5/4]',
+  wide: 'aspect-[16/10]',
+  square: 'aspect-square',
+  portrait: 'aspect-[3/4]',
+} as const;
+---
+
+{/*
+  PLACEHOLDER — every one of these must be replaced before launch.
+
+  Section 6.6 sets the photography brief and Section 6.2 asks for real images of
+  hands building, wiring, coding, testing, and teaching. No release-cleared
+  photography was available while building, so rather than ship a stock photo or
+  an unreleased image of a minor, each slot states what belongs in it.
+
+  The `brief` text is visible on purpose. A placeholder nobody can see is a
+  placeholder that ships.
+
+  When replacing: use the `image` schema in src/content.config.ts, which
+  requires alt text and fails the build on an identifiable minor with no
+  release on file.
+*/}
+<div
+  class:list={[
+    'relative flex items-center justify-center overflow-hidden rounded-card border-2 border-dashed border-border-strong bg-sky',
+    ratios[ratio],
+    className,
+  ]}
+  role="img"
+  aria-label={`Placeholder for a photograph: ${brief}`}
+>
+  <div
+    class="pointer-events-none absolute inset-0 opacity-[0.35]"
+    style="background-image: linear-gradient(var(--color-border-strong) 1px, transparent 1px), linear-gradient(90deg, var(--color-border-strong) 1px, transparent 1px); background-size: 28px 28px;"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative max-w-xs px-6 py-8 text-center">
+    <p class="label-technical text-electric-ink">Photo needed</p>
+    <p class="mt-2 text-[0.875rem] leading-relaxed text-ink-muted">{brief}</p>
+  </div>
+</div>

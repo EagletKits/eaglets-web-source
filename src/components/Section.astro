@@ -1,0 +1,73 @@
+---
+interface Props {
+  /** Small monospace label above the heading — Section 6.2. */
+  eyebrow?: string;
+  title?: string;
+  /** Heading level. Every page has exactly one h1, so sections default to h2. */
+  as?: 'h2' | 'h3';
+  intro?: string;
+  tone?: 'default' | 'soft' | 'inverse';
+  /** Constrain the heading block but let the slot run full width. */
+  align?: 'left' | 'center';
+  id?: string;
+  class?: string;
+}
+
+// Annotated explicitly: without it, TypeScript widens the destructured `tone`
+// to `any` and the token lookups below lose their type safety.
+const {
+  eyebrow,
+  title,
+  as: Heading = 'h2',
+  intro,
+  tone = 'default',
+  align = 'left',
+  id,
+  class: className = '',
+}: Props = Astro.props;
+
+const tones = {
+  default: 'bg-surface text-ink',
+  soft: 'bg-sky text-ink',
+  inverse: 'bg-midnight text-white',
+} as const;
+
+const introTones = {
+  default: 'text-ink-muted',
+  soft: 'text-ink-muted',
+  inverse: 'text-sky/85',
+} as const;
+
+const eyebrowTones = {
+  default: 'text-ink-muted',
+  soft: 'text-electric-ink',
+  inverse: '!text-spark',
+} as const;
+---
+
+<section id={id} class:list={[tones[tone], 'py-20 sm:py-24', className]}>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    {
+      (eyebrow || title || intro) && (
+        <div
+          class:list={[
+            'max-w-3xl',
+            align === 'center' && 'mx-auto text-center',
+          ]}
+        >
+          {eyebrow && <p class:list={['label-technical', eyebrowTones[tone]]}>{eyebrow}</p>}
+          {title && (
+            <Heading class:list={[eyebrow && 'mt-3', 'text-h2']}>{title}</Heading>
+          )}
+          {intro && (
+            <p class:list={['mt-4 text-body-lg', introTones[tone]]}>{intro}</p>
+          )}
+        </div>
+      )
+    }
+
+    <div class:list={[(eyebrow || title || intro) && 'mt-12']}>
+      <slot />
+    </div>
+  </div>
+</section>

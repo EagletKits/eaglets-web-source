@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import ResourceEmpty from '../../components/ResourceEmpty.astro';
+import { visible } from '../../lib/content';
+
+const CATEGORIES = ['troubleshooting'] as const;
+
+const resources = visible(await getCollection('resources')).filter((r) =>
+  (CATEGORIES as readonly string[]).includes(r.data.category)
+);
+---
+
+<BaseLayout
+  title="Troubleshooting"
+  description="Fixes for the most common Eaglets robot problems, organized by symptom."
+>
+  <PageHero
+    eyebrow="Resources"
+    title="When the robot will not cooperate"
+    intro="Organized by what is actually happening in front of you, not by which chapter it belongs to."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Resources', href: '/resources' },
+      { label: 'Troubleshooting' },
+    ]}
+  />
+
+  <Section>
+    {
+      resources.length > 0 ? (
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {resources.map((resource) => (
+            <li class="h-full">
+              <ResourceCard resource={resource} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ResourceEmpty topic="Troubleshooting" />
+      )
+    }
+  </Section>
+
+  <Section tone="soft">
+    <div class="max-w-3xl">
+      <h2 class="text-h2">The order worth checking</h2>
+      <p class="mt-4 leading-relaxed text-ink-muted">
+        Almost every fault is one of three things: power, a connection, or code
+        doing exactly what you wrote rather than what you meant. Work through
+        them in that order. It is faster than starting with the most interesting
+        theory, and the interesting theory is rarely the right one.
+      </p>
+      <p class="mt-5 leading-relaxed text-ink-muted">
+        Two failures are worth knowing about in advance, because neither
+        announces itself clearly. A weak battery does not look like a flat one.
+        the wheel simply resists more in one direction than the other, which you
+        can feel by hand before you reach for a meter. And if your computer
+        cannot see the Pico at all, the usual cause is not the cable but the
+        board shorting through the breadboard beneath it.
+      </p>
+      <p class="mt-5 leading-relaxed text-ink-muted">
+        Error messages deserve more patience than they usually get. They
+        generally state what is wrong on the first line and where it happened on
+        the next. In Python, indentation groups lines the way brackets do
+        elsewhere, so an inconsistent indent is a real syntax error rather than
+        an untidy habit, and a tab followed by a space will fail even though it
+        looks correct.
+      </p>
+    </div>
+  </Section>
+</BaseLayout>

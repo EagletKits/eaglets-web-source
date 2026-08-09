@@ -1,0 +1,124 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import ResourceEmpty from '../../components/ResourceEmpty.astro';
+import Figure from '../../components/Figure.astro';
+import { visible } from '../../lib/content';
+import { href } from '../../lib/paths';
+import { BUILD_DATE } from '../../lib/site';
+import { formatDate } from '../../lib/programs';
+
+const resources = visible(await getCollection('resources'));
+
+/* Section 14.2 category list. */
+const CATEGORIES = [
+  { key: 'start-here', label: 'Start here', body: 'New to the kit? Begin at the beginning.' },
+  { key: 'kit-setup', label: 'Kit setup', body: 'Unboxing, assembly, and first power-on.' },
+  { key: 'scratch', label: 'Scratch', body: 'Block-based programming for younger students.' },
+  { key: 'python', label: 'Python', body: 'Text-based programming on the controller.' },
+  { key: 'electronics', label: 'Electronics and circuits', body: 'Wiring, components, and how current gets around.' },
+  { key: 'sensors-movement', label: 'Sensors and movement', body: 'Reading the room and driving accurately.' },
+  { key: 'challenges', label: 'Challenges', body: 'Things to try once the robot works.' },
+  { key: 'troubleshooting', label: 'Troubleshooting', body: 'Organized by what went wrong.' },
+  { key: 'teacher-volunteer', label: 'Teacher and volunteer guides', body: 'For adults and student instructors running a session.' },
+  { key: 'archived', label: 'Archived program materials', body: 'Kept for reference. May not match the current kit.' },
+] as const;
+
+const byCategory = new Map<string, typeof resources>();
+for (const r of resources) {
+  const list = byCategory.get(r.data.category) ?? [];
+  list.push(r);
+  byCategory.set(r.data.category, list);
+}
+---
+
+<BaseLayout
+  title="Resources"
+  description="Guides, tutorials, and troubleshooting for the Eaglets robot kit, for students, volunteers, and teachers."
+>
+  <PageHero
+    eyebrow="Resources"
+    title="Learn the kit"
+    intro="Setup guides, programming tutorials, and troubleshooting. Every guide states which kit version it was written for and when it was last tested on real hardware."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Resources' }]}
+    updated={formatDate(BUILD_DATE)}
+  />
+
+  {/* --- Category index --------------------------------------------------- */}
+  <Section eyebrow="Browse" title="By category">
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        CATEGORIES.map((cat) => {
+          const count = byCategory.get(cat.key)?.length ?? 0;
+          return (
+            <li>
+              <div class="flex h-full flex-col rounded-card border border-border bg-white p-5">
+                <div class="flex items-start justify-between gap-3">
+                  <h2 class="font-display text-[1.0625rem] font-bold">{cat.label}</h2>
+                  <span class="label-technical shrink-0 pt-1">
+                    {count > 0 ? `${count}` : '\u2013'}
+                  </span>
+                </div>
+                <p class="mt-2 text-[0.875rem] leading-relaxed text-ink-muted">{cat.body}</p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </Section>
+
+  {/* --- Published resources ---------------------------------------------- */}
+  <Section tone="soft" title="Available now">
+    {
+      resources.length > 0 ? (
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {resources.map((resource) => (
+            <li class="h-full">
+              <ResourceCard resource={resource} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ResourceEmpty topic="Kit and coding" />
+      )
+    }
+  </Section>
+
+  {/* --- Reuse terms ------------------------------------------------------ */}
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
+    <div class="max-w-3xl">
+      <h2 class="text-h2">Using this material</h2>
+      <p class="mt-4 leading-relaxed text-ink-muted">
+        Eaglets curriculum and guides are written by students for Eaglets
+        programs. If you are a teacher or another organization and want to use
+        something here, get in touch first. We are usually glad to say yes, and
+        we would rather know where it is being used so we can tell you when it
+        changes.
+      </p>
+      <p class="mt-4 leading-relaxed text-ink-muted">
+        Every resource lists its own reuse terms and the kit version it was
+        written for. A guide written for an older kit may not match the hardware
+        in front of you.
+      </p>
+      <p class="mt-6">
+        <a
+          href={href('/contact')}
+          class="font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+          >Ask about using a resource</a
+        >
+      </p>
+    </div>
+      <Figure
+        asset="kitAssemblyGluing"
+        ratio="portrait"
+        caption="Assembly work on a chassis. The guides here are written from doing this, repeatedly."
+        sizes="(min-width: 1024px) 35vw, 100vw"
+      />
+    </div>
+  </Section>
+</BaseLayout>

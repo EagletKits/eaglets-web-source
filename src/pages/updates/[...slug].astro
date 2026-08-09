@@ -1,0 +1,63 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Prose from '../../components/Prose.astro';
+import { visible } from '../../lib/content';
+import { formatDate } from '../../lib/programs';
+
+/*
+  Individual update pages exist so a program cancellation or a policy change has
+  somewhere to live and something to link to.
+
+  There is deliberately no /updates/ index page. Section 3.2 lists "a news
+  section that no officer has agreed to maintain" as a non-goal for version one,
+  and an empty, stale blog index is worse than no blog at all. Add the index when
+  an officer owns it.
+*/
+
+export async function getStaticPaths() {
+  const updates = visible(await getCollection('updates'));
+  return updates.map((update) => ({
+    params: { slug: update.id },
+    props: { update },
+  }));
+}
+
+interface Props {
+  update: CollectionEntry<'updates'>;
+}
+
+const { update } = Astro.props;
+const { data } = update;
+const { Content } = await render(update);
+
+/* Section 21.2: Article for updates. */
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.summary,
+  datePublished: data.publishedOn.toISOString(),
+  dateModified: data.updated.toISOString(),
+  author: { '@type': 'Organization', name: 'Eaglets' },
+  publisher: { '@type': 'Organization', name: 'Eaglets' },
+};
+---
+
+<BaseLayout title={data.title} description={data.summary} structuredData={structuredData}>
+  <PageHero
+    eyebrow={`Update: ${formatDate(data.publishedOn)}`}
+    title={data.title}
+    intro={data.summary}
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: data.title }]}
+    updated={formatDate(data.updated)}
+  />
+
+  <Section>
+    <Prose>
+      <Content />
+    </Prose>
+  </Section>
+</BaseLayout>

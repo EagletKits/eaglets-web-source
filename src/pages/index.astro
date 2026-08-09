@@ -1,0 +1,475 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import ProgramCard from '../components/ProgramCard.astro';
+import EmptyState from '../components/EmptyState.astro';
+import Figure from '../components/Figure.astro';
+import { href, externalLinkAttrs } from '../lib/paths';
+import { acceptingPrograms } from '../lib/programs';
+import { visible } from '../lib/content';
+import { SITE_TAGLINE } from '../lib/site';
+
+// Section 8.2: show no more than three program cards.
+const programs = acceptingPrograms(await getCollection('programs')).slice(0, 3);
+
+const press = visible(await getCollection('press'))
+  .sort((a, b) => b.data.publishedOn.getTime() - a.data.publishedOn.getTime())
+  .slice(0, 3);
+
+const stories = visible(await getCollection('stories')).filter((s) => s.data.featured);
+const story = stories[0];
+---
+
+<BaseLayout
+  title="Eaglets | Student-Led Robotics Programs for Grades 3-8"
+  description="Eaglets brings student-built robot kits, coding, electronics, and hands-on engineering programs to students in grades 3 through 8."
+>
+  {/* --- Section 2: Hero ------------------------------------------------- */}
+  <section class="relative overflow-hidden border-b border-border bg-surface">
+    {/*
+      Section 6.2 asks for graphic lines that suggest robot paths. Purely
+      decorative, hidden from assistive technology, and it does not animate —
+      Section 6.7 allows a single trace on load, which is added only once a real
+      hero image exists to trace across.
+    */}
+    {/*
+      Hidden below lg. At narrow widths the single-column hero puts this path
+      directly behind the body copy, and a dashed line running through a
+      paragraph reads as a rendering fault rather than an accent.
+    */}
+    <svg
+      class="pointer-events-none absolute inset-0 hidden h-full w-full opacity-[0.07] lg:block"
+      aria-hidden="true"
+      preserveAspectRatio="none"
+      viewBox="0 0 1200 600"
+      fill="none"
+    >
+      <path
+        d="M-40 480 H320 V300 H600 V420 H900 V180 H1240"
+        stroke="var(--color-midnight)"
+        stroke-width="2"
+        stroke-dasharray="10 12"
+      ></path>
+      <circle cx="320" cy="300" r="6" fill="var(--color-midnight)"></circle>
+      <circle cx="600" cy="420" r="6" fill="var(--color-midnight)"></circle>
+      <circle cx="900" cy="180" r="6" fill="var(--color-midnight)"></circle>
+    </svg>
+
+    <div
+      class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-28 lg:px-8"
+    >
+      <div>
+        <p class="label-technical">Student-built robotics education</p>
+        <h1 class="mt-4 text-display">Build a robot.<br />Learn how it thinks.</h1>
+        <p class="mt-6 max-w-xl text-body-lg text-ink-muted">
+          Eaglets is run by high school students who design robot kits, write the
+          curriculum, and teach the camps themselves. Students in grades 3
+          through 8 leave having built a working robot and understanding why it
+          works.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <Button href="/programs" size="lg">Explore Programs</Button>
+          <Button href="/programs/host" size="lg" variant="secondary">
+            Bring Eaglets to Your School
+          </Button>
+        </div>
+
+        <p class="mt-6">
+          <a
+            href={href('/get-involved/volunteer')}
+            class="font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+          >
+            Volunteer with Eaglets
+          </a>
+        </p>
+      </div>
+
+      {/*
+        The media pack's primary hero recommendation. It carries
+        `release-required`, so until an adult program owner confirms the media
+        release it renders as a placeholder describing the shot.
+      */}
+      <Figure
+        asset="heroMentorAndStudent"
+        ratio="hero"
+        priority
+        sizes="(min-width: 1024px) 50vw, 100vw"
+      />
+    </div>
+  </section>
+
+  {/* --- Section 3: The model in three steps ----------------------------- */}
+  <Section
+    eyebrow="How it works"
+    title="Nothing arrives assembled"
+    intro="Every camp runs the same loop. A student builds the robot, programs it, watches it fail at something, and works out why. The failing is not a setback in the plan; it is the plan."
+  >
+    <ol class="grid gap-6 md:grid-cols-3">
+      {
+        [
+          {
+            step: 'Build',
+            label: 'Assemble',
+            body: 'Put the robot together and learn what each part does: chassis, motors, sensor, and the wiring that connects them. Nothing is hidden inside a sealed case.',
+            asset: 'kitAssemblyCloseUp' as const,
+          },
+          {
+            step: 'Code',
+            label: 'Program',
+            body: 'Write the movement, read the sensor, decide what the robot does with what it reads. Every line has a consequence you can watch happen on the floor.',
+            asset: 'programStudentsCoding' as const,
+          },
+          {
+            step: 'Test',
+            label: 'Iterate',
+            body: 'Run the challenge, find where it breaks, change one thing, run it again. Debugging is where the understanding actually forms.',
+            asset: 'impactRobotChallenge' as const,
+          },
+        ].map((card, i) => (
+          <li class="flex flex-col rounded-card border border-border bg-white p-6 shadow-card">
+            <Figure
+              asset={card.asset}
+              ratio="wide"
+              class="mb-6"
+              sizes="(min-width: 768px) 33vw, 100vw"
+            />
+            <p class="label-technical">
+              Step {i + 1}: {card.label}
+            </p>
+            <h3 class="mt-2 text-h3">{card.step}</h3>
+            <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">{card.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  {/* --- Section 4: Current programs ------------------------------------- */}
+  <Section
+    tone="soft"
+    eyebrow="Programs"
+    title="What is running now"
+    intro="Every card states its registration status plainly. You should never have to email us to find out whether something is still open."
+  >
+    {
+      programs.length > 0 ? (
+        <>
+          <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {programs.map((program) => (
+              <li class="h-full">
+                <ProgramCard program={program} />
+              </li>
+            ))}
+          </ul>
+          <div class="mt-10">
+            <Button href="/programs" variant="secondary">
+              See all programs
+            </Button>
+          </div>
+        </>
+      ) : (
+        /*
+          Section 8.2: with nothing open, show a deliberate empty state with an
+          interest-list action and a host-a-program action — never a stale
+          registration card left over from last season.
+        */
+        <EmptyState
+          title="No registration is open today"
+          body="We are planning future robotics programs and school partnerships. Join the interest list to hear first, or talk to us about bringing a program to your students."
+          primary={{ label: 'Join the interest list', href: '/contact' }}
+          secondary={{ label: 'Bring Eaglets to your school', href: '/programs/host' }}
+        />
+      )
+    }
+  </Section>
+
+  {/* --- Section 5: Student-built kit feature ---------------------------- */}
+  <Section>
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      {/*
+        Cleared for use: hardware only, no identifiable people. This is why the
+        kit sections carry real photography at launch while the camp sections
+        wait on releases.
+      */}
+      <Figure
+        asset="kitV36"
+        ratio="wide"
+        alt="An Eaglets robot kit with its engraved wooden lid beside the open chassis, showing the wheels, motors, controller, battery, and wiring."
+        sizes="(min-width: 1024px) 50vw, 100vw"
+      />
+
+      <div>
+        <p class="label-technical">The kit</p>
+        <h2 class="mt-3 text-h2">The kit is the classroom</h2>
+        <p class="mt-4 text-body-lg text-ink-muted">
+          Students design this robot to be taken apart and understood, which is a
+          different goal from making it easy to assemble. The wiring stays
+          visible. The components stay reachable. Every part exists to give a
+          camper something to ask about.
+        </p>
+
+        {/*
+          Four concepts, not a component list. Section 8.2 is explicit that this
+          must not become an unmaintainable bill of materials, and Section 2.2
+          notes kit versions change over time.
+        */}
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            [
+              { label: 'Controller', body: 'Runs the program a student wrote.' },
+              { label: 'Motors and movement', body: 'Turns instructions into motion.' },
+              { label: 'Sensor input', body: 'Lets the robot react to the room.' },
+              /*
+                Section 8.2 lists this fourth concept as "Breadboard and
+                circuits". Confirmed, and no longer a judgement call.
+
+                It had been softened to "Circuits and wiring" because no
+                breadboard was visible in the V3.6 photograph or the assembly
+                close-up. The 2025-2026 Bill of Materials settles it: breadboards
+                are a line item, alongside 140 transistors "for Breadboards" and
+                breadboard jumper wire in two lengths. The photographs show the
+                2023-24 PCB build, which seated the controller directly on the
+                board; the camp kits from 2025 onward are breadboard-based.
+              */
+              { label: 'Breadboard and circuits', body: 'Makes every connection visible.' },
+            ].map((item) => (
+              <li class="rounded-card border border-border bg-white p-4">
+                <p class="label-technical text-electric-ink">{item.label}</p>
+                <p class="mt-1.5 text-[0.9375rem] text-ink-muted">{item.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-8">
+          <Button href="/kit">Explore the Kit</Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  {/* --- Section 6: Verified impact -------------------------------------- */}
+  <Section
+    tone="inverse"
+    eyebrow="Impact"
+    title="What the record actually shows"
+    intro="We publish what outside sources and our own records will support, and stop there. Where a number is still being reconciled, we say so rather than round it up."
+  >
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+      <div>
+        <h3 class="text-h3 text-white">Camp Code 2025</h3>
+        <p class="mt-4 leading-relaxed text-sky/85">
+          Camp Code took student-built robots and student-written curriculum to
+          communities across Texas, funded by the Texas Workforce Commission
+          through BEST of Texas Robotics. Campers assembled the robots
+          themselves, programmed them, and worked through engineering challenges
+          with high school instructors beside them.
+        </p>
+        <p class="mt-4 leading-relaxed text-sky/85">
+          The clearest outside account came from East Texas, where BEST Robotics'
+          national executive director told a reporter that the camps are created
+          by the Allen students, who write the curriculum and do the teaching.
+          That is the claim we would most want verified by someone other than
+          ourselves, and it was.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href="/programs/camp-code-2025" variant="inverse">
+            Read the case study
+          </Button>
+          <Button href="/impact" variant="ghost" class="!text-spark hover:!bg-white/10">
+            See how we measure impact
+          </Button>
+        </div>
+      </div>
+
+      {
+        press.length > 0 && (
+          <div>
+            <h3 class="label-technical !text-spark">In the news</h3>
+            <ul class="mt-4 space-y-4">
+              {press.map((item) => (
+                <li class="border-b border-white/15 pb-4 last:border-0">
+                  <a
+                    href={item.data.url}
+                    class="font-semibold text-white underline decoration-1 underline-offset-4 hover:text-spark"
+                    {...externalLinkAttrs}
+                  >
+                    {item.data.headline}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  <p class="mt-1 text-[0.875rem] text-sky/70">
+                    {item.data.publication} ·{' '}
+                    {new Intl.DateTimeFormat('en-US', {
+                      month: 'long',
+                      year: 'numeric',
+                      timeZone: 'America/Chicago',
+                    }).format(item.data.publishedOn)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-5">
+              <a
+                href={href('/impact/news')}
+                class="font-semibold text-spark underline decoration-2 underline-offset-4 hover:text-white"
+              >
+                All coverage
+              </a>
+            </p>
+          </div>
+        )
+      }
+    </div>
+
+    {/*
+      No statistics band here on purpose — but the position has moved.
+
+      Section 2.6 rules out the "12 camps" and "10,000 participants" figures
+      until a register supports them, and that still holds. What is new as of
+      August 2026 is `src/content/impact-figures/press-reported.md`: the
+      $99,050 grant, the 200-plus kits, and the ten-camp series, each sourced to
+      published coverage a reader can open. Those three are complete apart from a
+      named second reviewer.
+
+      Add `verifiedBy` and `verifiedDate` to each, publish that file, and a
+      statistics band here becomes both possible and honest.
+    */}
+  </Section>
+
+  {/* --- Section 7: Host a program --------------------------------------- */}
+  <Section tone="soft">
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <div>
+        <p class="label-technical text-electric-ink">For schools and organizations</p>
+        <h2 class="mt-3 text-h2">We travel to the students</h2>
+        <p class="mt-4 max-w-xl text-body-lg text-ink-muted">
+          Camps hosted in partner communities are free for the students who
+          attend. If you have the room and the students but not the equipment
+          budget, that gap is the one we exist to close.
+        </p>
+
+        <dl class="mt-8 space-y-4">
+          {
+            [
+              ['Who it is for', 'Students in grades 3 through 8.'],
+              ['Formats', 'Introductory workshops, multi-session camps, classroom series, and demonstration stations.'],
+              ['Eaglets brings', 'Robot kits, curriculum, student instructors, laptops, and volunteer training.'],
+              ['You provide', 'Adult supervision, space and power, and your registration and consent process.'],
+            ].map(([term, def]) => (
+              <div class="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                <dt class="label-technical pt-1">{term}</dt>
+                <dd class="text-ink">{def}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="mt-9">
+          <Button href="/programs/host" size="lg">Plan a Program</Button>
+        </div>
+      </div>
+
+      <Figure
+        asset="programClassroomWide"
+        ratio="portrait"
+        sizes="(min-width: 1024px) 40vw, 100vw"
+      />
+    </div>
+  </Section>
+
+  {/* --- Section 8: Get involved ----------------------------------------- */}
+  <Section
+    eyebrow="Get involved"
+    title="Three ways to be part of this"
+    intro="Eaglets works because students turn up and do the work, and because schools and sponsors make it possible for them to."
+  >
+    <ul class="grid gap-6 md:grid-cols-3">
+      {
+        [
+          {
+            title: 'Join as a technician',
+            body: 'Where most people start. Build and test kits, learn the curriculum, and help teach at camps. Three levels, each with a real bar to clear.',
+            action: 'See the technician pathway',
+            href: '/get-involved/officers',
+          },
+          {
+            title: 'Take an officer role',
+            body: 'Officers own the technical, financial, and programme sides of an organization that genuinely depends on them. Several seats are open.',
+            action: 'See open roles',
+            href: '/get-involved/officers',
+          },
+          {
+            title: 'Sponsor a specific thing',
+            body: 'Not general support. Kits in students’ hands, or a camp at a school that could not otherwise afford the equipment.',
+            action: 'Sponsor Eaglets',
+            href: '/get-involved/sponsor',
+          },
+        ].map((card) => (
+          <li class="flex h-full flex-col rounded-card border border-border bg-white p-7 shadow-card">
+            <h3 class="text-h3">{card.title}</h3>
+            <p class="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">
+              {card.body}
+            </p>
+            <p class="mt-6">
+              <a
+                href={href(card.href)}
+                class="inline-flex items-center gap-1.5 font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+              >
+                {card.action}
+              </a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  {/* --- Section 9: Alumni or student story ------------------------------ */}
+  {
+    story && (
+      <Section tone="soft" eyebrow="Student story" title={story.data.title}>
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-14">
+          <Figure asset="impactCompletedRobots" ratio="square" sizes="(min-width: 1024px) 33vw, 100vw" />
+          <div>
+            {story.data.quote && (
+              <blockquote class="text-h3 font-display leading-snug">
+                “{story.data.quote}”
+              </blockquote>
+            )}
+            <p class="mt-6 leading-relaxed text-ink-muted">{story.data.whatChanged}</p>
+            <p class="mt-6 font-semibold">
+              {story.data.subject}
+              {story.data.subjectRole && (
+                <span class="font-normal text-ink-muted"> {story.data.subjectRole}</span>
+              )}
+            </p>
+          </div>
+        </div>
+      </Section>
+    )
+  }
+
+  {/* --- Section 10: Final call to action -------------------------------- */}
+  <section class="bg-midnight">
+    <div class="mx-auto max-w-7xl px-4 py-24 text-center sm:px-6 lg:px-8">
+      <h2 class="mx-auto max-w-3xl text-h1 text-white">
+        Start with one robot and one student
+      </h2>
+      <p class="mx-auto mt-5 max-w-2xl text-body-lg text-sky/85">{SITE_TAGLINE}</p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <Button href="/programs" size="lg" variant="inverse">Explore Programs</Button>
+        <Button
+          href="/programs/host"
+          size="lg"
+          variant="ghost"
+          class="!text-white ring-1 ring-inset ring-white/30 hover:!bg-white/10"
+        >
+          Bring Eaglets to Your School
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

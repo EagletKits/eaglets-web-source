@@ -1,0 +1,213 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Figure from '../../components/Figure.astro';
+import { visible } from '../../lib/content';
+import { CONTACTS, BUILD_DATE } from '../../lib/site';
+import { formatDate } from '../../lib/programs';
+
+/*
+  Section 2.3 is the controlling instruction for this page:
+
+    "Do not publish an officer grid until every person's role, name, photo
+    permission, school year, and expected term have been confirmed. A stale
+    leadership page damages trust more than a temporary page that lists only the
+    President and a role-based contact."
+
+  So the page publishes whoever has confirmed, and presents the rest of the
+  organization as a role structure rather than a roster of unconfirmed names.
+  The `people` schema enforces this: publishing an entry whose
+  nameApprovedForPublication is false fails the build.
+*/
+
+const people = visible(await getCollection('people'));
+const leadership = people
+  .filter((p) => p.data.group === 'leadership' || p.data.group === 'founder')
+  .sort((a, b) => a.data.order - b.data.order);
+const alumni = people.filter((p) => p.data.group === 'alumni');
+
+/*
+  The role structure, independent of who currently holds each seat.
+
+  Revised for the 2026 technical restructure. The previous arrangement —
+  Director of Technicians, Electrical/Software Officer, Hardware Officer —
+  overlapped badly, and electrical work in particular fell into the gap between
+  the last two. Three clearer seats replace them: one that owns the technical
+  operation, one that owns code and behaviour, one that owns the physical object
+  and everything electrical in it.
+
+  Hardware and Electronics is not marked open because it is currently filled.
+  (Officer names are kept in the private content repository, not in code.)
+
+  It carried the same flag before that for a much more delicate reason: the
+  previous officer had not said whether he was leaving, and advertising the
+  vacancy would have announced his departure for him. Worth remembering as the
+  general rule, since it will come up again at the next handover.
+*/
+const structure = [
+  { role: 'President', body: 'Leads the organization, owns partnerships and program planning.' },
+  { role: 'Director of Business Affairs', body: 'Sponsors, partners, email, and social media.' },
+  { role: 'Technical Director', body: 'Owns the technical roadmap, standards, and camp readiness.', open: true },
+  { role: 'Camp Program Officer', body: 'Writes the curriculum and teaches it. Two officers share the role.' },
+  { role: 'Software and Controls Officer', body: 'Firmware, libraries, releases, and how the robot behaves.', open: true },
+  { role: 'Hardware and Electronics Officer', body: 'CAD, schematics, PCB, wiring standards, parts, and tools.' },
+  { role: 'Media Officer', body: 'Graphics, photography, social media, and this website.' },
+  { role: 'Treasurer', body: 'Budget, purchasing, and financial records.', open: true },
+  { role: 'Volunteer Coordinator', body: 'Recruits, trains, schedules volunteers, and takes attendance.' },
+  { role: 'Technician', body: 'Builds and tests kits. Three levels, and where most members start.', open: true },
+];
+
+/*
+  Counted rather than typed. This sentence used to read "Four are open right
+  now" as a hardcoded word, which is precisely the kind of detail that goes
+  stale the first time someone flips an `open` flag above and does not think to
+  reread the prose underneath it.
+*/
+const openCount = structure.filter((item) => item.open).length;
+const openLabel =
+  ['none', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][openCount] ??
+  String(openCount);
+const openSentence =
+  openCount === 0
+    ? 'Every seat is filled right now.'
+    : `${openLabel} ${openCount === 1 ? 'is' : 'are'} open right now.`;
+---
+
+<BaseLayout
+  title="Leadership and Alumni"
+  description="How Eaglets is organized, who leads it, and where former members have gone."
+>
+  <PageHero
+    eyebrow="About"
+    title="Who runs Eaglets"
+    intro="Every role here is held by a student. The officer team turns over each year, which is part of the point, but it also means this page only lists people whose details are current and confirmed."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'About', href: '/about' },
+      { label: 'Leadership and alumni' },
+    ]}
+    updated={formatDate(BUILD_DATE)}
+  />
+
+  {/* --- Confirmed leadership --------------------------------------------- */}
+  {
+    leadership.length > 0 && (
+      <Section eyebrow="Leadership" title="Current officers">
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {leadership.map((person) => (
+            <li>
+              <article class="flex h-full flex-col rounded-card border border-border bg-white p-7 shadow-card">
+                <p class="label-technical text-electric-ink">{person.data.role}</p>
+                <h2 class="mt-2 text-h3">{person.data.name}</h2>
+                <p class="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">
+                  {person.data.responsibility}
+                </p>
+                {person.data.schoolYear && (
+                  <p class="mt-4 text-[0.875rem] text-ink-muted">{person.data.schoolYear}</p>
+                )}
+                {/* Section 13.4: no personal email, phone, or social by default. */}
+                {person.data.contact.roleBasedEmail && (
+                  <p class="mt-4 text-[0.875rem]">
+                    <a
+                      href={`mailto:${person.data.contact.roleBasedEmail}`}
+                      class="font-medium text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+                    >
+                      {person.data.contact.roleBasedEmail}
+                    </a>
+                  </p>
+                )}
+              </article>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  {/* --- Role structure --------------------------------------------------- */}
+  <Section
+    tone="soft"
+    eyebrow="Structure"
+    title="How the organization is set up"
+    intro={`Nine officer roles and a technician pathway. ${openSentence} Names go up here as each person confirms their details for the new school year.`}
+  >
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        structure.map((item) => (
+          <li class="flex h-full flex-col rounded-card border border-border bg-white p-6">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display text-[1.0625rem] font-bold leading-snug">{item.role}</h3>
+              {item.open && (
+                <span class="shrink-0 rounded-pill bg-status-open-surface px-2.5 py-1 text-[0.75rem] font-semibold text-status-open-ink">
+                  Open
+                </span>
+              )}
+            </div>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{item.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      <Button href="/get-involved/officers">See open officer roles</Button>
+      <Button href={`mailto:${CONTACTS.general}`} variant="secondary" external>
+        Contact the team
+      </Button>
+    </div>
+  </Section>
+
+  {/* --- Alumni ----------------------------------------------------------- */}
+  <Section eyebrow="Alumni" title="Where members go next">
+    {
+      alumni.length > 0 ? (
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {alumni.map((person) => (
+            <li>
+              <article class="flex h-full flex-col rounded-card border border-border bg-white p-7">
+                <p class="label-technical">{person.data.role}</p>
+                <h3 class="mt-2 text-h3">{person.data.name}</h3>
+                {person.data.bio && (
+                  <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
+                    {person.data.bio}
+                  </p>
+                )}
+              </article>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <p class="text-body-lg leading-relaxed text-ink-muted">
+            Eaglets was founded by five students in their junior year of high
+            school. Of those five, one went on to study electrical engineering
+            and now volunteers as a peer instructor in a university makerspace;
+            another served as president for two years and has since spent over a
+            year teaching introductory computer science as a university teaching
+            assistant.
+          </p>
+          <p class="mt-5 leading-relaxed text-ink-muted">
+            Their accounts are written and waiting on one thing: their own
+            sign-off on the wording. A person's biography is theirs to approve,
+            not ours to assume, so this section stays as it is until they have
+            read it.
+          </p>
+          <div class="mt-8">
+            <Button href="/impact/stories" variant="secondary">Alumni stories</Button>
+          </div>
+        </div>
+          <Figure
+            asset="heroStudentMentorGuidance"
+            ratio="portrait"
+            caption="A student instructor working alongside a camper. The role most alumni held first."
+            sizes="(min-width: 1024px) 35vw, 100vw"
+          />
+        </div>
+      )
+    }
+  </Section>
+</BaseLayout>

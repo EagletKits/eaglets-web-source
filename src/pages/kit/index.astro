@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Figure from '../../components/Figure.astro';
+import { href } from '../../lib/paths';
+
+/*
+  Section 10.2. The purpose of this page is to show what makes Eaglets
+  distinctive and give a technical reader enough substance to trust the work.
+
+  Section 2.2 and 10.7 constrain how far it can go: describe the system at a
+  conceptual level until the current version number and bill of materials are
+  approved, and get every diagram, component name, and code sample signed off by
+  the Software and Controls Officer or the Technical Director. So this page
+  talks about what each part is FOR, not what part number it is.
+
+  The sensor question that used to sit here is settled: it is ultrasonic,
+  confirmed against the 2025-2026 Bill of Materials, which orders 200 HC-SR04
+  units and no infrared part. See the resolved note on
+  `src/content/kit-versions/v3-6.md`.
+
+  The page still describes the sensor by what it does rather than by part
+  number, because Section 2.2 constrains the whole component list until the
+  bill of materials is approved as a set — not because the part is unknown.
+*/
+
+const subsystems = [
+  {
+    label: 'Controller',
+    title: 'The part that runs your program',
+    body: 'A small microcontroller board. Whatever a student writes ends up here, and it executes exactly what it was told, which is most of the lesson.',
+  },
+  {
+    label: 'Motors',
+    title: 'Turning instructions into movement',
+    body: 'Two independently driven wheels. Drive them together and the robot goes straight; drive them differently and it turns. Turning accurately is harder than it sounds.',
+  },
+  {
+    label: 'Sensor',
+    title: 'Letting the robot notice things',
+    body: 'A distance sensor gives the robot input from the room. This is where a program stops being a fixed sequence and starts being a decision.',
+  },
+  {
+    label: 'Circuits',
+    title: 'Every connection visible',
+    body: 'Wiring is exposed rather than hidden in a sealed harness, so a student can trace a signal, find the break, and fix it themselves.',
+  },
+  {
+    label: 'Chassis',
+    title: 'Holding it together',
+    body: 'A laser-cut base that everything mounts to, with a lid engraved with the Eaglets mascot. Sturdy enough to survive a room of third graders and a few collisions.',
+  },
+];
+
+const challenges = [
+  'Drive a set distance and stop where you meant to',
+  'Make a turn that repeats the same way twice',
+  'Navigate a maze',
+  'React to what the distance sensor sees',
+  'Draw a shape with a marker attachment',
+  'Test a circuit and prove it works',
+  'Diagnose a wiring or code problem someone else created',
+];
+---
+
+<BaseLayout
+  title="The Kit"
+  description="The Eaglets robot kit is designed by students as a platform for learning: a controller, motors, a sensor, and visible wiring on a laser-cut chassis."
+>
+  <PageHero
+    eyebrow="The kit"
+    title="The kit is the classroom"
+    intro="Students design this robot to be understood rather than admired. The wiring stays visible, the components stay reachable, and every part is there to give a camper something to ask about."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'The Kit' }]}
+  />
+
+  {/* --- Overview --------------------------------------------------------- */}
+  <Section>
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <Figure
+        asset="kitV36"
+        ratio="wide"
+        alt="An Eaglets robot kit with its engraved wooden lid beside the open chassis, showing the wheels, motors, controller, battery, and wiring."
+        priority
+        sizes="(min-width: 1024px) 50vw, 100vw"
+      />
+      <div>
+        <h2 class="text-h2">Built to be taken apart</h2>
+        <p class="mt-5 text-body-lg text-ink-muted">
+          Most robotics demonstrations hand a student a finished machine and a
+          button to press. This one arrives as parts. Students assemble it, wire
+          it, program it, break it, and repair it, and by the end they can
+          account for every piece, which is a different and more durable
+          outcome than having enjoyed watching it move.
+        </p>
+        {/*
+          The next paragraph is close to the organization's own published
+          wording from the previous Eaglets website: "We use 3D-printing
+          technology and wood laser cutting to create the majority of our kit
+          components, allowing our kits to be economical compared to existing
+          robot kits on the market." Cost is the whole point — an affordable kit
+          is what makes a free camp possible.
+        */}
+        <p class="mt-5 leading-relaxed text-ink-muted">
+          Most of the kit is 3D-printed or laser-cut from wood by the team
+          itself. That is what keeps it affordable compared to the robot kits
+          already on the market, and affordable is what lets Eaglets put one in
+          every student's hands at a camp that costs them nothing.
+        </p>
+        <p class="mt-5 leading-relaxed text-ink-muted">
+          The kit has been through several generations. Each one came from
+          watching where students actually got stuck.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href="/kit/how-it-works">How it works</Button>
+          <Button href="/kit/evolution" variant="secondary">See how it evolved</Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  {/* --- Made, not bought -------------------------------------------------- */}
+  <Section>
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+      <Figure
+        asset="kitAssembledLid"
+        ratio="portrait"
+        caption="The lid, with the Eaglets mascot cut into it by the same laser that cuts the chassis."
+        sizes="(min-width: 1024px) 45vw, 100vw"
+      />
+      <div>
+        <h2 class="text-h2">Made, not bought</h2>
+        <p class="mt-5 text-body-lg leading-relaxed text-ink-muted">
+          The mascot on the lid is engraved by the same laser cutter that cuts
+          the chassis, in the same pass through the same sheet of plywood. It
+          costs nothing to add, which is exactly why it is there.
+        </p>
+        <p class="mt-5 leading-relaxed text-ink-muted">
+          Small detail, but campers notice it. A robot with a name and a face on
+          it reads as something that was made for you rather than something
+          ordered in bulk, and every student who builds one takes it home.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  {/* --- Subsystems ------------------------------------------------------- */}
+  <Section
+    tone="soft"
+    eyebrow="The system"
+    title="Five parts, one loop"
+    intro="Described by what each part is for. Exact components change between kit revisions, so this page stays at the level that stays true."
+  >
+    <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        subsystems.map((part) => (
+          <li class="flex h-full flex-col rounded-card border border-border bg-white p-6">
+            <span class="label-technical text-electric-ink">{part.label}</span>
+            <h3 class="mt-3 font-display text-[1.25rem] font-bold leading-snug">
+              {part.title}
+            </h3>
+            <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-muted">{part.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-8 max-w-2xl text-[0.875rem] text-ink-muted">
+      Looking for the exact parts list? It is held back until the technical
+      officers confirm the current revision. See{' '}
+      <a
+        href={href('/kit/evolution')}
+        class="font-medium text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+        >kit evolution</a
+      >.
+    </p>
+  </Section>
+
+  {/* --- Engineering process ---------------------------------------------- */}
+  <Section>
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+      <div>
+        <p class="label-technical text-electric-ink">Made by students</p>
+        <h2 class="mt-3 text-h2">Kits do not appear on their own</h2>
+        <p class="mt-5 leading-relaxed text-ink-muted">
+          Before a camp, students cut chassis, mount motors, run wiring, and test
+          every kit individually. A kit that fails on the day costs a camper an
+          hour of their program, so the testing matters as much as the building.
+        </p>
+        <p class="mt-4 leading-relaxed text-ink-muted">
+          This is also where most of the engineering learning happens. Assembling
+          fifty of something teaches you exactly which step in your design was a
+          bad idea.
+        </p>
+      </div>
+      <Figure
+        asset="kitAssemblyWorktable"
+        ratio="wide"
+        caption="Kit production in progress: parts, sub-assemblies, and finished kits staged for a camp."
+        sizes="(min-width: 1024px) 55vw, 100vw"
+      />
+    </div>
+  </Section>
+
+  {/* --- Challenges ------------------------------------------------------- */}
+  <Section
+    tone="inverse"
+    eyebrow="What students do with it"
+    title="Example challenges"
+    intro="Drawn from the curriculum. The point of each one is that it can fail in an interesting way."
+  >
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        challenges.map((challenge, i) => (
+          <li class="flex items-start gap-4 rounded-card border border-white/15 bg-white/5 p-5">
+            <span class="label-technical shrink-0 !text-spark">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span class="text-[0.9375rem] leading-relaxed text-sky/90">{challenge}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    {/* Section 10.4: do not publish a full camp answer key. */}
+    <p class="mt-8 text-[0.875rem] text-sky/70">
+      Solutions and instructor notes are not published here. They stay with the
+      curriculum for people running programs.
+    </p>
+  </Section>
+
+  {/* --- Next steps ------------------------------------------------------- */}
+  <Section tone="soft">
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        [
+          {
+            title: 'How it works',
+            body: 'Inputs, logic, and outputs: how the sensor, the controller, and the motors fit together.',
+            href: '/kit/how-it-works',
+          },
+          {
+            title: 'How it evolved',
+            body: 'Four generations of the kit, and what each change was trying to fix.',
+            href: '/kit/evolution',
+          },
+          {
+            title: 'Tutorials',
+            body: 'Setup guides, first programs, and troubleshooting by symptom.',
+            href: '/kit/tutorials',
+          },
+        ].map((card) => (
+          <div class="flex h-full flex-col rounded-card border border-border bg-white p-7">
+            <h3 class="text-h3">{card.title}</h3>
+            <p class="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">{card.body}</p>
+            <p class="mt-6">
+              <a
+                href={href(card.href)}
+                class="font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+              >
+                {card.title}
+              </a>
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import { CONTACTS } from '../lib/site';
+import { href } from '../lib/paths';
+
+/*
+  Every contact is role-based (Sections 7.3, 12.4, 13.4) so it survives officer
+  turnover — the packet contacts are already stale because officers are leaving.
+
+  There is no contact form. Section 3.2 rules out collecting personal data in
+  version one, and an embedded third-party form on a page used by parents of
+  minors is exactly the kind of thing that should wait for a deliberate decision.
+*/
+
+/*
+  The seven inquiry types from Section 15.1, plus accessibility — which Section
+  15.2 requires to have a private route of its own rather than going through a
+  general inbox.
+
+  Each `subject` pre-fills the email so the receiving officer can triage without
+  opening it.
+*/
+const routes = [
+  {
+    label: 'Program registration question',
+    email: CONTACTS.general,
+    subject: 'Registration question',
+    body: 'Dates, eligibility, what to bring, or anything about signing up.',
+    link: { label: 'Current programs', href: '/programs/current' },
+  },
+  {
+    label: 'Host a program',
+    email: CONTACTS.hostAProgram,
+    subject: 'Hosting inquiry',
+    body: 'Schools, libraries, youth programs, and community organizations.',
+    link: { label: 'What hosting involves', href: '/programs/host' },
+  },
+  {
+    label: 'Volunteer or membership',
+    email: CONTACTS.volunteer,
+    subject: 'Volunteering with Eaglets',
+    body: 'Students who want to build, test, or teach.',
+    link: { label: 'What volunteers do', href: '/get-involved/volunteer' },
+  },
+  {
+    label: 'Officer applications',
+    email: CONTACTS.general,
+    subject: 'Officer application question',
+    body: 'Questions about an open officer role or the application process.',
+    link: { label: 'Open roles', href: '/get-involved/officers' },
+  },
+  {
+    label: 'Sponsorship or grants',
+    email: CONTACTS.sponsor,
+    subject: 'Sponsorship enquiry',
+    body: 'Businesses, foundations, and individuals who want to fund kits or programs.',
+    link: { label: 'How sponsorship works', href: '/get-involved/sponsor' },
+  },
+  {
+    label: 'Media or partnership',
+    email: CONTACTS.press,
+    subject: 'Media enquiry',
+    body: 'Journalists, interview requests, fact checking, and partnership proposals.',
+    link: { label: 'Coverage so far', href: '/impact/news' },
+  },
+  {
+    label: 'Accessibility and accommodations',
+    email: CONTACTS.accessibility,
+    subject: 'Accommodation request',
+    body: 'A program accommodation, or a barrier using this website. Handled privately.',
+    link: { label: 'Accessibility statement', href: '/accessibility' },
+  },
+  {
+    label: 'Website correction',
+    email: CONTACTS.general,
+    subject: 'Website correction',
+    body: 'Something here is wrong, out of date, or broken. Please tell us.',
+  },
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description="How to reach Eaglets about programs, hosting, sponsorship, volunteering, accessibility, or press."
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Get in touch"
+    intro="Everything below reaches the same shared Eaglets inbox, which is monitored by the officers rather than by one individual. Choose the heading closest to your question and the subject line will route it to the right person."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+  />
+
+  <Section>
+    <ul class="grid gap-6 md:grid-cols-2">
+      {
+        routes.map((route) => (
+          <li class="flex h-full flex-col rounded-card border border-border bg-white p-7 shadow-card">
+            <h2 class="text-h3">{route.label}</h2>
+            <p class="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">
+              {route.body}
+            </p>
+            <p class="mt-5">
+              <a
+                href={`mailto:${route.email}?subject=${encodeURIComponent(route.subject)}`}
+                class="font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+              >
+                {route.email}
+              </a>
+            </p>
+            {route.link && (
+              <p class="mt-2 text-[0.875rem]">
+                <a
+                  href={href(route.link.href)}
+                  class="text-ink-muted underline decoration-1 underline-offset-4 hover:text-electric-ink"
+                >
+                  {route.link.label}
+                </a>
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  {/* --- Safeguarding note ------------------------------------------------ */}
+  <Section tone="soft">
+    <div class="max-w-3xl">
+      <h2 class="text-h2">A note on privacy</h2>
+      <p class="mt-4 leading-relaxed text-ink-muted">
+        Most Eaglets members are minors, and our programs serve students in
+        grades 3 through 8. Please do not send student names, contact details,
+        photographs, or any medical or health information by email.
+      </p>
+      <p class="mt-4 leading-relaxed text-ink-muted">
+        If your student needs an accommodation to take part in a program, tell us
+        what support would help. You never need to share a diagnosis or medical
+        records with us.
+      </p>
+      <p class="mt-4 leading-relaxed text-ink-muted">
+        Registration and consent are handled by the school or organization
+        hosting each program, through their own process.
+      </p>
+      <p class="mt-6">
+        <a
+          href={href('/privacy')}
+          class="font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+          >Read the privacy notice</a
+        >
+      </p>
+    </div>
+  </Section>
+</BaseLayout>

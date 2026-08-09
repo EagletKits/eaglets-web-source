@@ -1,0 +1,248 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import ProgramCard from '../../components/ProgramCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import Figure from '../../components/Figure.astro';
+import Button from '../../components/Button.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import { acceptingPrograms, pastPrograms, STATUS_META } from '../../lib/programs';
+import { PROGRAM_FAQ } from '../../lib/faq';
+import { href } from '../../lib/paths';
+
+const all = await getCollection('programs');
+const open = acceptingPrograms(all);
+const past = pastPrograms(all);
+
+// Statuses a visitor can actually encounter. 'draft' never renders.
+const publicStatuses = (
+  ['open', 'coming-soon', 'waitlist', 'closed', 'in-progress', 'completed', 'canceled'] as const
+);
+
+
+---
+
+<BaseLayout
+  title="Robotics Camps and Programs"
+  description="Eaglets robotics camps, workshops, and school programs for students in grades 3 through 8. Registration status, dates, cost, and eligibility on every program."
+>
+  <PageHero
+    eyebrow="Programs"
+    title="Robotics programs for grades 3 through 8"
+    intro="Students assemble a robot, program it, and work through engineering challenges taught by student instructors. Every program below states its registration status, dates, cost, and what is provided."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Programs' }]}
+  />
+
+  {/* --- Status summary --------------------------------------------------- */}
+  <Section
+    eyebrow="Right now"
+    title={open.length > 0 ? 'Open and upcoming' : 'Nothing is open today'}
+    intro={
+      open.length > 0
+        ? 'These are the programs currently accepting students or collecting interest.'
+        : undefined
+    }
+  >
+    {
+      open.length > 0 ? (
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {open.map((program) => (
+            <li class="h-full">
+              <ProgramCard program={program} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        /* Section 9.5, close to verbatim. */
+        <EmptyState
+          title="No Eaglets registration is open today"
+          body="We are planning future robotics programs and school partnerships. Join the interest list for announcements, or contact us about hosting a program."
+          primary={{ label: 'Join the interest list', href: '/contact' }}
+          secondary={{ label: 'Contact us about hosting', href: '/programs/host' }}
+        />
+      )
+    }
+  </Section>
+
+  {/* --- What the statuses mean ------------------------------------------ */}
+  <Section
+    tone="soft"
+    eyebrow="Reading a program"
+    title="What each status means"
+    intro="Every program carries exactly one status, and each status has one next step. No guessing whether something is still open."
+  >
+    <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        publicStatuses.map((status) => (
+          <div class="rounded-card border border-border bg-white p-5">
+            <dt>
+              <StatusBadge status={status} />
+            </dt>
+            <dd class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
+              {STATUS_META[status].meaning}
+              {STATUS_META[status].action && (
+                <span class="mt-2 block font-medium text-ink">
+                  Next step: {STATUS_META[status].action}
+                </span>
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Section>
+
+  {/* --- What a session looks like ---------------------------------------- */}
+  <Section eyebrow="In the room" title="What a session actually looks like">
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+      <Figure
+        asset="heroStudentsWorking"
+        ratio="wide"
+        caption="Students working through a build with an instructor alongside."
+        sizes="(min-width: 1024px) 55vw, 100vw"
+      />
+      <div>
+        <p class="text-body-lg leading-relaxed text-ink-muted">
+          Sessions are quieter than you might expect, and messier. Students work
+          in pairs or small clusters, instructors move between them, and most of
+          the noise comes from something not working yet.
+        </p>
+        <p class="mt-5 leading-relaxed text-ink-muted">
+          The instructors are high school students, a few years older than the
+          campers. That gap turns out to matter: a nine-year-old watching
+          somebody closer to their own age debug a circuit reaches "I could do
+          that" much faster than they would watching an adult do it perfectly.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  {/* --- Formats ---------------------------------------------------------- */}
+  {/*
+    Default tone, deliberately. The section above it is default too, but the
+    one below ("What students learn") is soft, and making this one soft would
+    put two soft bands back to back with no separation between them.
+  */}
+  <Section
+    eyebrow="Formats"
+    title="How programs run"
+    intro="Format depends on what a host site can support and how much time students have."
+  >
+    <ul class="grid gap-6 md:grid-cols-2">
+      {
+        [
+          {
+            name: 'Introductory workshop',
+            body: 'A single session. Students meet the robot, wire a basic circuit, and get something moving before they leave.',
+          },
+          {
+            name: 'Multi-session camp',
+            body: 'Several days or several Saturdays. Students build the full robot, learn to program it, and work through a sequence of challenges.',
+          },
+          {
+            name: 'Classroom series',
+            body: 'Runs inside a school day with a teacher, spread across weeks.',
+          },
+          {
+            name: 'Demonstration and hands-on station',
+            body: 'For STEM nights and community events. Shorter, higher throughput, less depth.',
+          },
+        ].map((f) => (
+          <li class="rounded-card border border-border bg-white p-6 shadow-card">
+            <h3 class="text-h3">{f.name}</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{f.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-8 text-[0.9375rem] text-ink-muted">
+      Not every format is available in every season.{' '}
+      <a
+        href={href('/programs/host')}
+        class="font-medium text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+        >Talk to us about hosting</a
+      > and we will tell you what is realistic for your dates.
+    </p>
+  </Section>
+
+  {/* --- What students learn --------------------------------------------- */}
+  <Section
+    tone="soft"
+    eyebrow="Curriculum"
+    title="What students learn"
+    intro="Programs cover the same ground at different depths depending on length and grade level."
+  >
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        [
+          'Robotics fundamentals',
+          'Programming, including Scratch and Python',
+          'Breadboards and basic circuits',
+          'Motors, sensors, and wiring',
+          'Mechanical design and assembly',
+          'Iterative problem solving',
+          'Teamwork and communication',
+          'Troubleshooting and debugging',
+        ].map((item) => (
+          <li class="flex items-start gap-3 rounded-card bg-white p-4">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-electric-ink" aria-hidden="true" />
+            <span class="text-[0.9375rem] leading-relaxed">{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  {/* --- FAQ -------------------------------------------------------------- */}
+  <Section eyebrow="Questions" title="Before you register">
+    <FAQAccordion items={PROGRAM_FAQ} class="max-w-3xl" />
+    <p class="mt-8 text-[0.9375rem] text-ink-muted">
+      More questions on the{' '}
+      <a
+        href={href('/faq')}
+        class="font-medium text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+        >full FAQ</a
+      >.
+    </p>
+  </Section>
+
+  {/* --- Past programs ---------------------------------------------------- */}
+  {
+    past.length > 0 && (
+      <Section
+        tone="soft"
+        eyebrow="Archive"
+        title="Past programs"
+        intro="What Eaglets has actually delivered, kept online as a record rather than removed."
+      >
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {past.map((program) => (
+            <li class="h-full">
+              <ProgramCard program={program} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  {/* --- Host CTA --------------------------------------------------------- */}
+  <section class="bg-midnight">
+    <div class="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
+      <h2 class="mx-auto max-w-2xl text-h2 text-white">
+        Want a program at your school?
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-body-lg text-sky/85">
+        Eaglets works with schools, libraries, youth programs, and community
+        organizations to bring hands-on robotics to students where they are.
+      </p>
+      <div class="mt-8">
+        <Button href="/programs/host" size="lg" variant="inverse">Plan a Program</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import ResourceEmpty from '../../components/ResourceEmpty.astro';
+import Button from '../../components/Button.astro';
+import { visible } from '../../lib/content';
+
+// Kit-focused subset. The full library lives at /resources/.
+const KIT_CATEGORIES = ['start-here', 'kit-setup', 'scratch', 'python'] as const;
+
+const resources = visible(await getCollection('resources'))
+  .filter((r) => (KIT_CATEGORIES as readonly string[]).includes(r.data.category))
+  .sort((a, b) => a.data.estimatedMinutes - b.data.estimatedMinutes);
+---
+
+<BaseLayout
+  title="Kit Tutorials"
+  description="Setup guides and first programs for the Eaglets robot kit."
+>
+  <PageHero
+    eyebrow="The kit"
+    title="Kit tutorials"
+    intro="Get the robot assembled, powered on, and running your first program. Start at the top if this is your first time."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'The Kit', href: '/kit' },
+      { label: 'Tutorials' },
+    ]}
+  />
+
+  <Section>
+    {
+      resources.length > 0 ? (
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {resources.map((resource) => (
+            <li class="h-full">
+              <ResourceCard resource={resource} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ResourceEmpty topic="Kit setup and coding" />
+      )
+    }
+
+    <div class="mt-12 flex flex-wrap gap-3">
+      <Button href="/resources/tutorials" variant="secondary">All tutorials</Button>
+      <Button href="/resources/troubleshooting" variant="secondary">Troubleshooting</Button>
+    </div>
+  </Section>
+</BaseLayout>

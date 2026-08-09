@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { href } from '../lib/paths';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="That page does not exist. Here is where to go instead."
+  noindex
+>
+  <section class="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 lg:py-32">
+    <p class="label-technical text-electric-ink">Error 404</p>
+    <h1 class="mt-4 text-h1">This page does not exist</h1>
+    <p class="mx-auto mt-5 max-w-xl text-body-lg text-ink-muted">
+      The link may be out of date, or the page may have moved when the site was
+      rebuilt. Nothing you did wrong.
+    </p>
+
+    <div class="mt-10 flex flex-wrap justify-center gap-3">
+      <Button href="/" size="lg">Go to the homepage</Button>
+      <Button href="/programs" size="lg" variant="secondary">See programs</Button>
+    </div>
+
+    <nav aria-label="Common destinations" class="mt-16 text-left">
+      <h2 class="label-technical text-center">Looking for one of these?</h2>
+      <ul class="mx-auto mt-6 grid max-w-xl gap-3 sm:grid-cols-2">
+        {
+          [
+            { label: 'Programs and registration', href: '/programs' },
+            { label: 'Bring Eaglets to your school', href: '/programs/host' },
+            { label: 'The robot kit', href: '/kit' },
+            { label: 'Volunteer or apply', href: '/get-involved' },
+            { label: 'Resources and tutorials', href: '/resources' },
+            { label: 'Contact us', href: '/contact' },
+          ].map((link) => (
+            <li>
+              <a
+                href={href(link.href)}
+                class="block rounded-card border border-border bg-white px-5 py-3 font-medium hover:border-border-strong hover:text-electric-ink"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </section>
+</BaseLayout>

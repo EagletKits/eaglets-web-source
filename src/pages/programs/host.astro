@@ -1,0 +1,317 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import Figure from '../../components/Figure.astro';
+import { CONTACTS } from '../../lib/site';
+
+/*
+  Section 9.7 calls this one of the most important conversion pages.
+
+  The inquiry form is deliberately a mailto with a structured checklist rather
+  than an embedded third-party form. Section 3.2 rules out collecting personal
+  data in version one, and an embedded form would put a tracker on a page aimed
+  at schools. Replace with a form on the Eaglets Google account when one exists —
+  the field list below is the spec for it.
+*/
+
+const formats = [
+  {
+    name: 'Introductory workshop',
+    availability: 'Available',
+    body: 'One session. Students meet the robot, wire a basic circuit, and get something moving before they leave.',
+  },
+  {
+    name: 'Multi-session camp',
+    availability: 'Limited',
+    body: 'Several days or several Saturdays. Students build the full robot, program it, and work through a sequence of challenges.',
+  },
+  {
+    name: 'Demonstration and hands-on station',
+    availability: 'Available',
+    body: 'For STEM nights and community events. Shorter, higher throughput, less depth.',
+  },
+  {
+    name: 'Teacher-supported classroom series',
+    availability: 'Under development',
+    body: 'Runs inside the school day with a classroom teacher, spread across several weeks.',
+  },
+  {
+    name: 'Volunteer-led outreach event',
+    availability: 'Limited',
+    body: 'A smaller team at a community or library event.',
+  },
+];
+
+const availabilityStyle: Record<string, string> = {
+  Available: 'text-status-open-ink bg-status-open-surface',
+  Limited: 'text-status-waitlist-ink bg-status-waitlist-surface',
+  'Under development': 'text-status-closed-ink bg-status-closed-surface',
+};
+
+const eaglets = [
+  'Robot kits for participating students',
+  'Curriculum and an activity plan matched to the grade range',
+  'Student instructors who have taught the material before',
+  'Volunteer training ahead of the program',
+  'Setup and troubleshooting guidance on the day',
+];
+
+const host = [
+  'Approved adult supervision throughout',
+  'Space, tables, power, and internet',
+  'Your own student registration and consent process',
+  'Local safety and emergency procedures',
+  'Laptops or devices, depending on the format',
+  'A planning contact we can reach',
+];
+
+const timeline = [
+  { step: 'Initial conversation', body: 'What you want students to get out of it, and what your site can support.' },
+  { step: 'Program fit and date check', body: 'We confirm which format works and whether the dates are realistic for our team.' },
+  { step: 'Responsibilities and budget', body: 'Who provides what, and what it costs.' },
+  { step: 'Registration and consent', body: 'You run registration and collect consent through your own process.' },
+  { step: 'Volunteer training', body: 'Our instructors rehearse the specific curriculum for your program.' },
+  { step: 'Delivery', body: 'We show up early, set up, and run it.' },
+  { step: 'Follow-up and evaluation', body: 'What worked, what did not, and what we would change.' },
+];
+
+// Section 9.7's inquiry field list. Note the absence of student names.
+const inquiryFields = [
+  'Organization',
+  'Contact name and work email',
+  'Contact role',
+  'City',
+  'Student grade range',
+  'Estimated student count',
+  'Preferred date range',
+  'Desired format',
+  'Available space and devices',
+  'Funding status',
+  'Accessibility needs, at a high level',
+  'Anything else we should know',
+];
+
+const mailtoBody = encodeURIComponent(
+  `Hello Eaglets,\n\nWe would like to talk about hosting a robotics program.\n\n` +
+    inquiryFields.map((f) => `${f}: `).join('\n') +
+    `\n\nThank you,\n`
+);
+const mailto = `mailto:${CONTACTS.hostAProgram}?subject=${encodeURIComponent(
+  'Hosting inquiry'
+)}&body=${mailtoBody}`;
+---
+
+<BaseLayout
+  title="Bring a Robotics Program to Your School"
+  description="Eaglets works with schools, libraries, and community organizations to bring student-built robot kits and hands-on robotics instruction to students in grades 3 through 8."
+>
+  <PageHero
+    eyebrow="Host a program"
+    title="We bring the robots to you"
+    intro="Our student instructors arrive with the kits, the curriculum, and the teaching. You provide the students, the room, and one adult who owns the day. Camps hosted in partner communities are free for the students who attend."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Programs', href: '/programs' },
+      { label: 'Host a program' },
+    ]}
+    primary={{ label: 'Start a conversation', href: mailto, external: true }}
+  />
+
+  {/* --- Who it is for ---------------------------------------------------- */}
+  <Section eyebrow="Who this is for" title="Where Eaglets programs work">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+        {
+          [
+            'Elementary and middle schools',
+            'Libraries',
+            'Youth programs',
+            'Community organizations',
+            'STEM nights and community events',
+          ].map((item) => (
+            <li class="flex items-start gap-3 rounded-card border border-border bg-white p-4">
+              <span
+                class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-electric-ink"
+                aria-hidden="true"
+              />
+              <span class="text-[0.9375rem]">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <Figure asset="programStudentsWiring" ratio="wide" sizes="(min-width: 1024px) 55vw, 100vw" />
+    </div>
+  </Section>
+
+  {/* --- Formats ---------------------------------------------------------- */}
+  <Section
+    tone="soft"
+    eyebrow="Formats"
+    title="What we can run"
+    intro="Availability changes with the season and how many trained student instructors we have. These labels are current."
+  >
+    <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        formats.map((format) => (
+          <li class="flex h-full flex-col rounded-card border border-border bg-white p-6">
+            <span
+              class:list={[
+                'w-fit rounded-pill px-2.5 py-1 text-[0.75rem] font-semibold',
+                availabilityStyle[format.availability],
+              ]}
+            >
+              {format.availability}
+            </span>
+            <h3 class="mt-4 text-h3">{format.name}</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{format.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  {/* --- Responsibilities ------------------------------------------------- */}
+  <Section
+    eyebrow="Who does what"
+    title="Splitting the work"
+    intro="Worth agreeing on early. Most of what goes wrong in a program traces back to an assumption on this list."
+  >
+    <div class="grid gap-8 md:grid-cols-2">
+      <div class="rounded-card border border-border bg-white p-7">
+        <h3 class="text-h3">Eaglets may provide</h3>
+        <ul class="mt-5 space-y-3">
+          {
+            eaglets.map((item) => (
+              <li class="flex items-start gap-3 text-[0.9375rem] leading-relaxed">
+                <svg
+                  class="mt-1 h-4 w-4 shrink-0 text-status-open-ink"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m3 8.5 3.5 3.5L13 4.5" />
+                </svg>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-5 text-[0.875rem] text-ink-muted">
+          What we can actually bring depends on the format and the season, so we
+          will be specific in the first conversation.
+        </p>
+      </div>
+
+      <div class="rounded-card border border-border bg-white p-7">
+        <h3 class="text-h3">The host provides</h3>
+        <ul class="mt-5 space-y-3">
+          {
+            host.map((item) => (
+              <li class="flex items-start gap-3 text-[0.9375rem] leading-relaxed">
+                <svg
+                  class="mt-1 h-4 w-4 shrink-0 text-electric-ink"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m3 8.5 3.5 3.5L13 4.5" />
+                </svg>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-5 text-[0.875rem] text-ink-muted">
+          Eaglets instructors are students. Adult supervision is the host's
+          responsibility, and it is not optional.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  {/* --- Timeline --------------------------------------------------------- */}
+  <Section
+    tone="soft"
+    eyebrow="Planning"
+    title="How a program comes together"
+    intro="Seven steps from first email to follow-up."
+  >
+    <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {
+        timeline.map((item, i) => (
+          <li class="rounded-card border border-border bg-white p-5">
+            <span class="label-technical text-electric-ink">
+              Step {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-2 font-display text-[1.0625rem] font-bold">{item.step}</h3>
+            <p class="mt-1.5 text-[0.875rem] leading-relaxed text-ink-muted">{item.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    {/*
+      Section 9.7 asks for a realistic minimum lead time and marks it
+      [VERIFY BEFORE PUBLISHING]. No number is stated until the officers agree
+      on one — a lead time we cannot hold is worse than none.
+    */}
+    <p class="mt-8 max-w-2xl text-[0.9375rem] text-ink-muted">
+      Lead time depends on the format and the season. Get in touch as early as
+      you can and we will tell you honestly whether your dates are workable.
+    </p>
+  </Section>
+
+  {/* --- Inquiry ---------------------------------------------------------- */}
+  <Section eyebrow="Get in touch" title="Tell us about your students">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+      <div>
+        <p class="text-body-lg text-ink-muted">
+          Email us with as much of the following as you know. Nothing here is
+          required to start a conversation. Send what you have.
+        </p>
+
+        <ul class="mt-8 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+          {
+            inquiryFields.map((field) => (
+              <li class="flex items-start gap-2.5 text-[0.9375rem]">
+                <span
+                  class="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate"
+                  aria-hidden="true"
+                />
+                {field}
+              </li>
+            ))
+          }
+        </ul>
+
+        {/* Section 9.7, verbatim: do not collect student names in this inquiry. */}
+        <p class="mt-8 rounded-card border border-border bg-sky p-5 text-[0.9375rem] leading-relaxed">
+          <strong class="font-semibold">Please do not send student names or
+            student contact details.</strong> Registration and consent stay with
+          your organization, through your own process.
+        </p>
+
+        <div class="mt-8">
+          <Button href={mailto} size="lg" external>Email us about hosting</Button>
+        </div>
+      </div>
+
+      <Figure
+        asset="volunteerClassroomInstruction"
+        ratio="wide"
+        sizes="(min-width: 1024px) 45vw, 100vw"
+      />
+    </div>
+  </Section>
+</BaseLayout>

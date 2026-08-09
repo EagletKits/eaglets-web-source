@@ -1,0 +1,101 @@
+---
+import { href as internalHref, externalLinkAttrs } from '../lib/paths';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'inverse';
+  size?: 'sm' | 'md' | 'lg';
+  fullWidth?: boolean;
+  /** Set for links leaving the site — adds rel="noopener noreferrer". */
+  external?: boolean;
+  type?: 'button' | 'submit';
+  disabled?: boolean;
+  class?: string;
+  'aria-label'?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  fullWidth = false,
+  external,
+  type = 'button',
+  disabled = false,
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+// Anything pointing off-site is treated as external whether or not the caller
+// remembered to say so — Section 2.4 found 57 unsafe new-tab links.
+const isExternal =
+  external ?? (href ? /^https?:\/\//.test(href) : false);
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-pill font-semibold ' +
+  'transition-[background-color,color,box-shadow,transform] duration-[--duration-fast] ' +
+  'ease-[--ease-out-quart] disabled:cursor-not-allowed disabled:opacity-55';
+
+const variants = {
+  // electric-ink, not the raw brand blue: white-on-#2F80ED is only 3.87:1.
+  primary:
+    'bg-electric-ink text-white hover:bg-electric-ink-strong active:translate-y-px shadow-card',
+  secondary:
+    'bg-white text-ink ring-1 ring-inset ring-border-strong hover:bg-sky hover:text-electric-ink-strong',
+  ghost: 'text-electric-ink hover:bg-sky hover:text-electric-ink-strong',
+  inverse: 'bg-white text-midnight hover:bg-sky active:translate-y-px',
+} as const;
+
+const sizes = {
+  sm: 'px-4 py-2 text-[0.875rem]',
+  md: 'px-5 py-2.5 text-[0.9375rem]',
+  lg: 'px-7 py-3.5 text-[1.0625rem]',
+} as const;
+
+const classes = [
+  base,
+  variants[variant],
+  sizes[size],
+  fullWidth ? 'w-full' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+
+const resolvedHref = href ? (isExternal ? href : internalHref(href)) : undefined;
+---
+
+{
+  resolvedHref ? (
+    <a
+      href={resolvedHref}
+      class={classes}
+      {...(isExternal ? externalLinkAttrs : {})}
+      {...rest}
+    >
+      <slot />
+      {isExternal && (
+        <>
+          <svg
+            class="h-3.5 w-3.5 shrink-0 opacity-70"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 3h7v7M13 3 6.5 9.5M11 9.5V13H3V5h3.5" />
+          </svg>
+          {/* Announced to screen readers, invisible on screen. */}
+          <span class="sr-only">(opens in a new tab)</span>
+        </>
+      )}
+    </a>
+  ) : (
+    <button type={type} class={classes} disabled={disabled} {...rest}>
+      <slot />
+    </button>
+  )
+}

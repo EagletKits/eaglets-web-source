@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import { resolveMedia, type MediaKey } from '../lib/media';
+import { PREVIEW_MODE } from '../lib/content';
+import MediaPlaceholder from './MediaPlaceholder.astro';
+
+interface Props {
+  asset: MediaKey;
+  /** Overrides the manifest alt when page context calls for something specific. */
+  alt?: string;
+  /** Set for images that repeat adjacent text — renders alt="". */
+  decorative?: boolean;
+  ratio?: 'wide' | 'square' | 'portrait' | 'hero' | 'natural';
+  /** Rendered width hint for the optimizer. */
+  widths?: number[];
+  sizes?: string;
+  /** Load eagerly for above-the-fold images. */
+  priority?: boolean;
+  caption?: string;
+  class?: string;
+}
+
+const {
+  asset: key,
+  alt,
+  decorative = false,
+  ratio = 'wide',
+  widths = [640, 960, 1280, 1920],
+  sizes = '(min-width: 1024px) 50vw, 100vw',
+  priority = false,
+  caption,
+  class: className = '',
+} = Astro.props;
+
+const { asset, image, canRender } = resolveMedia(key);
+
+const ratios = {
+  hero: 'aspect-[4/3] lg:aspect-[5/4]',
+  wide: 'aspect-[16/10]',
+  square: 'aspect-square',
+  portrait: 'aspect-[3/4]',
+  natural: '',
+} as const;
+
+// Section 6.6 / media-pack accessibility rule: a decorative image that repeats
+// nearby information takes an empty alt rather than a redundant description.
+const altText = decorative ? '' : (alt ?? asset.alt);
+---
+
+{
+  canRender && image ? (
+    <figure class={className}>
+      <Image
+        src={image}
+        alt={altText}
+        widths={widths}
+        sizes={sizes}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        decoding="async"
+        class:list={[
+          'w-full rounded-card object-cover',
+          ratio !== 'natural' && ratios[ratio],
+        ]}
+      />
+      {caption && (
+        <figcaption class="mt-3 text-[0.875rem] leading-relaxed text-ink-muted">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  ) : PREVIEW_MODE && image ? (
+    /*
+      Dev preview only. Shows the real photograph behind a warning so the layout
+      can be judged, and is unreachable in a static build — see PREVIEW_MODE in
+      src/lib/content.ts.
+    */
+    <figure class:list={['relative', className]}>
+      <Image
+        src={image}
+        alt={altText}
+        widths={widths}
+        sizes={sizes}
+        loading="lazy"
+        decoding="async"
+        class:list={[
+          'w-full rounded-card object-cover',
+          ratio !== 'natural' && ratios[ratio],
+        ]}
+      />
+      <p class="absolute inset-x-0 bottom-0 rounded-b-card bg-coral-ink px-3 py-2 text-center text-[0.75rem] font-semibold text-white">
+        PREVIEW ONLY: {asset.permission === 'release-required'
+          ? 'media release not confirmed'
+          : 'ownership not confirmed'}
+      </p>
+    </figure>
+  ) : (
+    <MediaPlaceholder brief={asset.brief} ratio={ratio === 'natural' ? 'wide' : ratio} class={className} />
+  )
+}

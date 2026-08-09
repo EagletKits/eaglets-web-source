@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import ResourceEmpty from '../../components/ResourceEmpty.astro';
+import { visible } from '../../lib/content';
+
+const CATEGORIES = ['teacher-volunteer', 'challenges', 'archived'] as const;
+
+const resources = visible(await getCollection('resources')).filter((r) =>
+  (CATEGORIES as readonly string[]).includes(r.data.category)
+);
+---
+
+<BaseLayout
+  title="Curriculum"
+  description="Eaglets curriculum, lesson plans, and instructor guides for teachers and student volunteers."
+>
+  <PageHero
+    eyebrow="Resources"
+    title="Curriculum and instructor guides"
+    intro="Material for the adults and student instructors running a session: lesson sequences, activity plans, and what to prepare beforehand."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Resources', href: '/resources' },
+      { label: 'Curriculum' },
+    ]}
+  />
+
+  <Section>
+    {
+      resources.length > 0 ? (
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {resources.map((resource) => (
+            <li class="h-full">
+              <ResourceCard resource={resource} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ResourceEmpty topic="Curriculum" />
+      )
+    }
+  </Section>
+
+  <Section tone="soft">
+    <div class="max-w-3xl">
+      <h2 class="text-h2">Running a session yourself</h2>
+      <p class="mt-4 leading-relaxed text-ink-muted">If you are a teacher planning to use Eaglets material without us in the room, tell us what you are teaching and to whom. We can point you at the right sequence and flag the steps that reliably go wrong.</p>
+    </div>
+  </Section>
+</BaseLayout>
