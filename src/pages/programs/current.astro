@@ -17,7 +17,6 @@ const open = acceptingPrograms(await getCollection('programs'));
   description="What Eaglets is running right now, with registration status, dates, and eligibility on every program."
 >
   <PageHero
-    eyebrow="Current and upcoming"
     title={open.length > 0 ? 'Open and upcoming programs' : 'Nothing is open today'}
     intro={
       open.length > 0

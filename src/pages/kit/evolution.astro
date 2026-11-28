@@ -39,7 +39,6 @@ const anyNarrative = versions.some(isVisible);
   description="Every version of the Eaglets robot kit, and what each revision was trying to fix."
 >
   <PageHero
-    eyebrow="The kit"
     title="How the kit evolved"
     intro="Every version of the kit, from the first prototype to the V6 now in development. Each one fixed problems found in the last."
     breadcrumbs={[
@@ -146,16 +145,14 @@ const anyNarrative = versions.some(isVisible);
   {/* --- Current engineering goals ---------------------------------------- */}
   <Section
     tone="soft"
-    eyebrow="What we are improving"
     title="Open problems"
-    intro="What the team is working on now."
   >
     {/*
       Section 10.6: publish these only as a curated "what we are improving"
       section, and do not promise features that are still experimental. Framed
       as open problems rather than upcoming features for exactly that reason.
     */}
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
       {
         [
           'Turns that repeat accurately, every time',
@@ -165,7 +162,7 @@ const anyNarrative = versions.some(isVisible);
           'Complete CAD documentation',
           'More durable assembly methods',
         ].map((goal) => (
-          <li class="flex items-start gap-3 rounded-card border border-border bg-white p-5">
+          <li class="flex items-start gap-3 border-b border-border py-3">
             <span
               class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-spark-ink"
               aria-hidden="true"

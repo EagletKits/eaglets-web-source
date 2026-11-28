@@ -33,7 +33,6 @@ const expectations = [
   description="What Eaglets volunteers do, what is expected, and how to get started."
 >
   <PageHero
-    eyebrow="Get involved"
     title="Volunteer with Eaglets"
     intro="Volunteers build and test kits, help teach at camps, and help younger students build with confidence."
     breadcrumbs={[
@@ -48,11 +47,11 @@ const expectations = [
     }}
   />
 
-  <Section eyebrow="The work" title="What volunteers do">
-    <ul class="grid gap-5 md:grid-cols-2">
+  <Section title="What volunteers do">
+    <ul class="grid gap-x-10 gap-y-8 md:grid-cols-2">
       {
         work.map((item) => (
-          <li class="rounded-card border border-border bg-white p-6">
+          <li class="border-t-2 border-ink pt-5">
             <h3 class="font-display text-[1.0625rem] font-bold">{item.title}</h3>
             <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{item.body}</p>
           </li>

@@ -30,14 +30,13 @@ const values = [
 
 <BaseLayout title="About Eaglets" description={SITE_DESCRIPTION}>
   <PageHero
-    eyebrow="About"
     title="About Eaglets"
     intro={SITE_DESCRIPTION}
     breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
   />
 
   {/* --- Origin ----------------------------------------------------------- */}
-  <Section eyebrow="Origin" title="Where this came from">
+  <Section title="Where this came from">
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
       <div>
         <p class="text-body-lg leading-relaxed text-ink-muted">
@@ -61,11 +60,11 @@ const values = [
   </Section>
 
   {/* --- Values ----------------------------------------------------------- */}
-  <Section tone="soft" eyebrow="Values" title="Our values">
-    <ul class="grid gap-6 md:grid-cols-2">
+  <Section tone="soft" title="Our values">
+    <ul class="grid gap-x-10 gap-y-8 md:grid-cols-2">
       {
         values.map((value) => (
-          <li class="rounded-card border border-border bg-white p-7">
+          <li class="border-t-2 border-ink pt-5">
             <h3 class="text-h3">{value.name}</h3>
             <p class="mt-3 leading-relaxed text-ink-muted">{value.body}</p>
           </li>
@@ -75,8 +74,8 @@ const values = [
   </Section>
 
   {/* --- How students lead ------------------------------------------------ */}
-  <Section eyebrow="The model" title="What student-led means">
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+  <Section title="What student-led means">
+    <div class="grid gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-4">
       {
         [
           ['Design', 'Students design and revise the physical robot kit.'],
@@ -84,7 +83,7 @@ const values = [
           ['Teaching', 'Students teach younger students at camps and outreach programs.'],
           ['Operations', 'Students manage volunteer training, logistics, partnerships, and delivery.'],
         ].map(([title, body]) => (
-          <div class="rounded-card border border-border bg-white p-6">
+          <div class="border-t-2 border-ink pt-4">
             <p class="label-technical text-electric-ink">{title}</p>
             <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{body}</p>
           </div>

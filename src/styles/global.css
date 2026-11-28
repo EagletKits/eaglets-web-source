@@ -83,7 +83,10 @@
   /* One self-hosted family (Inter Variable, bundled by the build from
      @fontsource-variable/inter) for headings and text, so every visitor sees
      the same type instead of whatever their system font happens to be. */
-  --font-display: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+  /* Headings use Recursive with its Casual axis turned partway up: rounded and
+     a little hand-made, chosen in Nov 2026 so the site stops reading as the
+     default Inter-everywhere template. Body text stays Inter. */
+  --font-display: "Recursive Variable", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -123,7 +126,9 @@
   --text-label--letter-spacing: 0;
 
   /* --- Space, radius, shadow -------------------------------------------- */
-  --radius-card: 0.75rem;
+  /* One small corner for cards and photos alike. The 12px it replaced is the
+     rounded-everything look generated sites default to. */
+  --radius-card: 0.375rem;
   /* Buttons: a firm 8px corner rather than a pill. */
   --radius-control: 0.5rem;
   --radius-pill: 999px;
@@ -186,8 +191,15 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 680;
+    font-weight: 720;
+    font-variation-settings: "CASL" 0.6;
+    letter-spacing: -0.01em;
     text-wrap: balance;
+  }
+
+  h3,
+  h4 {
+    font-weight: 680;
   }
 
   p {

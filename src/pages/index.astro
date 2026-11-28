@@ -7,9 +7,9 @@ import ProgramCard from '../components/ProgramCard.astro';
 import EmptyState from '../components/EmptyState.astro';
 import Figure from '../components/Figure.astro';
 import { href, externalLinkAttrs } from '../lib/paths';
+import type { MediaKey } from '../lib/media';
 import { acceptingPrograms } from '../lib/programs';
 import { visible } from '../lib/content';
-import { SITE_TAGLINE } from '../lib/site';
 import { RELEASE, SOFTWARE_NAME } from '../lib/software';
 
 // Section 8.2: show no more than three program cards.
@@ -18,6 +18,12 @@ const programs = acceptingPrograms(await getCollection('programs')).slice(0, 3);
 const press = visible(await getCollection('press'))
   .sort((a, b) => b.data.publishedOn.getTime() - a.data.publishedOn.getTime())
   .slice(0, 3);
+
+// Only the version name and photo are used here. The dated narrative for each
+// version is still in review and renders on /kit/evolution once it publishes.
+const kitTimeline = (await getCollection('kitVersions'))
+  .filter((v) => v.data.mediaKey)
+  .sort((a, b) => a.data.order - b.data.order);
 
 const stories = visible(await getCollection('stories')).filter((s) => s.data.featured);
 const story = stories[0];
@@ -35,11 +41,10 @@ const story = stories[0];
       camp photography carries the page instead.
     */}
     <div
-      class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-28 lg:px-8"
+      class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 lg:py-28 lg:px-8"
     >
       <div>
-        <p class="label-technical">Student-built robotics education</p>
-        <h1 class="mt-4 text-display">Build a robot.<br />Learn how it thinks.</h1>
+        <h1 class="text-display">Build a robot.<br />Learn how it thinks.</h1>
         <p class="mt-6 max-w-xl text-body-lg text-ink-muted">
           Eaglets is run by high school students who design robot kits, write the
           curriculum, and teach the camps themselves. Students in grades 3
@@ -47,21 +52,19 @@ const story = stories[0];
           works.
         </p>
 
-        <div class="mt-9 flex flex-wrap items-center gap-4">
+        {/*
+          One action, one alternative. "Bring Eaglets to your school" already
+          sits in the header, so it is a quiet link here, not a second button.
+        */}
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Button href="/programs" size="lg">Explore programs</Button>
-          <Button href="/programs/host" size="lg" variant="secondary">
-            Bring Eaglets to your school
-          </Button>
-        </div>
-
-        <p class="mt-6">
           <a
-            href={href('/get-involved/volunteer')}
-            class="font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+            href={href('/programs/host')}
+            class="inline-block py-2.5 font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
           >
-            Volunteer with Eaglets
+            or host a camp at your school
           </a>
-        </p>
+        </div>
       </div>
 
       {/*
@@ -79,11 +82,7 @@ const story = stories[0];
   </section>
 
   {/* --- Section 3: The model in three steps ----------------------------- */}
-  <Section
-    eyebrow="How it works"
-    title="How a camp works"
-    intro="Every camp follows the same three steps. Students build the robot, program it, then test it, find what breaks and fix it."
-  >
+  <Section title="How a camp works">
     <ol class="grid gap-6 md:grid-cols-3">
       {
         [
@@ -113,10 +112,9 @@ const story = stories[0];
               class="mb-5 overflow-hidden rounded-card"
               sizes="(min-width: 768px) 33vw, 100vw"
             />
-            <p class="label-technical">
-              Step {i + 1}
-            </p>
-            <h3 class="mt-2 text-h3">{card.step}</h3>
+            <h3 class="text-h3">
+              <span class="mr-2 text-electric-ink" aria-hidden="true">{i + 1}.</span>{card.step}
+            </h3>
             <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">{card.body}</p>
           </li>
         ))
@@ -125,58 +123,64 @@ const story = stories[0];
   </Section>
 
   {/* --- Section 4: Current programs ------------------------------------- */}
-  <Section
-    tone="soft"
-    eyebrow="Programs"
-    title="Current and upcoming programs"
-    intro="Each program shows whether registration is open, so you never have to email to find out."
-  >
+  <Section tone="soft" title="Coming up">
     {
       programs.length > 0 ? (
-        <>
-          <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul class="contents">
             {programs.map((program) => (
               <li class="h-full">
                 <ProgramCard program={program} />
               </li>
             ))}
-            {/*
-              With fewer than three programs open, a lone card in a three-column
-              row reads as a page that failed to load. Fill the row with the two
-              next steps a visitor is most likely to want instead.
-            */}
-            {programs.length < 3 && (
-              <li class="flex h-full flex-col justify-between rounded-card border border-border bg-white p-6">
-                <div>
-                  <h3 class="text-h3">Past programs</h3>
-                  <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
-                    Camps we have run, with where they were held and what students built.
-                  </p>
-                </div>
-                <p class="mt-6">
-                  <a href={href('/programs')} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4 hover:text-electric-ink-strong">
-                    See all programs
-                  </a>
-                </p>
-              </li>
-            )}
-            {programs.length < 2 && (
-              <li class="flex h-full flex-col justify-between rounded-card border border-border bg-white p-6">
-                <div>
-                  <h3 class="text-h3">Host a camp</h3>
-                  <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
-                    Have the students and the room? We bring the kits, curriculum and instructors.
-                  </p>
-                </div>
-                <p class="mt-6">
-                  <a href={href('/programs/host')} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4 hover:text-electric-ink-strong">
-                    Plan a program
-                  </a>
-                </p>
-              </li>
-            )}
           </ul>
-        </>
+          {/*
+            With fewer than three programs open, the rest of the row holds the
+            next places a visitor is likely to go. Plain links on the page, not
+            more cards: a box is for a thing (a program), not for a signpost.
+          */}
+          {programs.length < 3 && (
+            <ul
+              class:list={[
+                'self-start divide-y divide-border border-y border-border md:col-span-1',
+                programs.length === 1 && 'lg:col-span-2',
+              ]}
+            >
+              {[
+                {
+                  label: 'Past programs',
+                  body: 'Where we have run camps and what students built.',
+                  href: '/programs',
+                },
+                {
+                  label: 'Host a camp',
+                  body: 'You bring the students and the room. We bring kits, curriculum and instructors.',
+                  href: '/programs/host',
+                },
+                {
+                  label: 'How the kit got here',
+                  body: 'Every version of the robot, from V1 to the V6 in development.',
+                  href: '/kit/evolution',
+                },
+              ].map((link) => (
+                <li>
+                  <a
+                    href={href(link.href)}
+                    class="group flex items-baseline justify-between gap-6 py-5"
+                  >
+                    <span>
+                      <span class="block font-semibold text-ink underline decoration-border decoration-1 underline-offset-4 group-hover:decoration-electric-ink">
+                        {link.label}
+                      </span>
+                      <span class="mt-1 block text-[0.9375rem] text-ink-muted">{link.body}</span>
+                    </span>
+                    <span class="text-electric-ink" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       ) : (
         /*
           Section 8.2: with nothing open, show a deliberate empty state with an
@@ -201,16 +205,18 @@ const story = stories[0];
         kit sections carry real photography at launch while the camp sections
         wait on releases.
       */}
+      {/* The mascot laser-engraved into the lid: the brand as something
+          students made, not a logo file. V3.6 itself appears in the version
+          row below. */}
       <Figure
-        asset="kitV36"
-        ratio="wide"
-        alt="An Eaglets robot kit with its engraved wooden lid beside the open chassis, showing the wheels, motors, controller, battery, and wiring."
+        asset="kitAssembledLid"
+        ratio="portrait"
+        class="mx-auto w-full max-w-sm lg:max-w-md"
         sizes="(min-width: 1024px) 50vw, 100vw"
       />
 
       <div>
-        <p class="label-technical">The kit</p>
-        <h2 class="mt-3 text-h2">A robot built to be understood</h2>
+        <h2 class="text-h2">A robot built to be understood</h2>
         <p class="mt-4 text-body-lg text-ink-muted">
           Eaglets students design the kit themselves, and they design it to be
           taken apart. The wiring stays visible and every part is within reach,
@@ -255,14 +261,46 @@ const story = stories[0];
         </div>
       </div>
     </div>
+
+    {/*
+      The kit's own history, from the team's photographs. Real iteration is
+      the clearest sign this was built by people, so it sits on the homepage.
+    */}
+    {
+      kitTimeline.length > 1 && (
+        <div class="mt-16 border-t border-border pt-8">
+          <div class="flex flex-wrap items-baseline justify-between gap-4">
+            <h3 class="text-h3">From V1 to V6</h3>
+            <a
+              href={href('/kit/evolution')}
+              class="inline-block py-2.5 font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
+            >
+              What changed each time
+            </a>
+          </div>
+          <ol class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {kitTimeline.map((v) => (
+              <li>
+                <Figure
+                  asset={v.data.mediaKey as MediaKey}
+                  ratio="square"
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 640px) 25vw, 50vw"
+                />
+                <p class="mt-2 font-display text-[0.9375rem] font-semibold">{v.data.version}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )
+    }
   </Section>
 
   {/* --- Software: Eaglets Code ------------------------------------------ */}
-  <Section tone="soft">
+  <Section class="border-t border-border">
     <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
       <div>
-        <p class="label-technical">Software</p>
-        <h2 class="mt-3 text-h2">Program it with {SOFTWARE_NAME}</h2>
+        <h2 class="text-h2">Program it with {SOFTWARE_NAME}</h2>
         <p class="mt-4 text-body-lg text-ink-muted">
           Our own app for the kit. Students start by snapping blocks together,
           then switch to the Python those blocks make, and send it to the robot
@@ -282,12 +320,7 @@ const story = stories[0];
   </Section>
 
   {/* --- Section 6: Verified impact -------------------------------------- */}
-  <Section
-    tone="inverse"
-    eyebrow="Impact"
-    title="Our record so far"
-    intro="We only publish what our own records or outside reporting can back up. Where a number is still being checked, we say so."
-  >
+  <Section tone="inverse" title="What we have done so far">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
       <div>
         <h3 class="text-h3 text-white">Camp Code 2025</h3>
@@ -302,16 +335,17 @@ const story = stories[0];
           The clearest outside account came from East Texas, where BEST Robotics'
           national executive director told a reporter that the camps are created
           by the Allen students, who write the curriculum and do the teaching.
-          That is the claim we would most want verified by someone other than
-          ourselves, and it was.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <Button href="/programs/camp-code-2025" variant="inverse">
             Read the case study
           </Button>
-          <Button href="/impact" variant="ghost" class="!text-spark hover:!bg-white/10">
-            See how we measure impact
-          </Button>
+          <a
+            href={href('/impact')}
+            class="inline-block py-2.5 self-center font-semibold text-spark underline decoration-2 underline-offset-4 hover:text-white"
+          >
+            How we count
+          </a>
         </div>
       </div>
 
@@ -370,11 +404,10 @@ const story = stories[0];
   </Section>
 
   {/* --- Section 7: Host a program --------------------------------------- */}
-  <Section tone="soft">
+  <Section>
     <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div>
-        <p class="label-technical text-electric-ink">For schools and organizations</p>
-        <h2 class="mt-3 text-h2">Bring a camp to your school</h2>
+        <h2 class="text-h2">Bring a camp to your school</h2>
         <p class="mt-4 max-w-xl text-body-lg text-ink-muted">
           Camps hosted in partner communities are free for the students who
           attend. If you have the room and the students but not the equipment
@@ -411,12 +444,8 @@ const story = stories[0];
   </Section>
 
   {/* --- Section 8: Get involved ----------------------------------------- */}
-  <Section
-    eyebrow="Get involved"
-    title="Get involved"
-    intro="Eaglets runs on high school students who build and teach, and on the schools and sponsors who make the camps possible."
-  >
-    <ul class="grid gap-6 md:grid-cols-3">
+  <Section class="border-t border-border" title="Get involved">
+    <ul class="grid gap-x-10 gap-y-8 md:grid-cols-3">
       {
         [
           {
@@ -438,7 +467,7 @@ const story = stories[0];
             href: '/get-involved/sponsor',
           },
         ].map((card) => (
-          <li class="flex h-full flex-col rounded-card border border-border bg-white p-6">
+          <li class="flex h-full flex-col border-t-2 border-ink pt-5">
             <h3 class="text-h3">{card.title}</h3>
             <p class="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">
               {card.body}
@@ -460,7 +489,7 @@ const story = stories[0];
   {/* --- Section 9: Alumni or student story ------------------------------ */}
   {
     story && (
-      <Section tone="soft" eyebrow="Student story" title={story.data.title}>
+      <Section tone="soft" title={story.data.title}>
         <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-14">
           <Figure asset="impactCompletedRobots" ratio="square" sizes="(min-width: 1024px) 33vw, 100vw" />
           <div>
@@ -482,19 +511,4 @@ const story = stories[0];
     )
   }
 
-  {/* --- Section 10: Final call to action -------------------------------- */}
-  <section class="border-t border-border bg-surface">
-    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-      <div class="max-w-2xl">
-        <h2 class="text-h2">Bring robotics to your students</h2>
-        <p class="mt-3 text-body-lg text-ink-muted">{SITE_TAGLINE}</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <Button href="/programs" size="lg">Explore programs</Button>
-        <Button href="/programs/host" size="lg" variant="secondary">
-          Bring Eaglets to your school
-        </Button>
-      </div>
-    </div>
-  </section>
 </BaseLayout>

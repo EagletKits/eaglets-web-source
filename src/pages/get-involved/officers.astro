@@ -17,7 +17,6 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
   description="Eaglets officer roles, their responsibilities, and current availability."
 >
   <PageHero
-    eyebrow="Get involved"
     title="Officer roles"
     intro="Officers run Eaglets. They are responsible for the budget, the hardware, the curriculum, and making each camp happen."
     breadcrumbs={[
@@ -175,7 +174,7 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
   </Section>
 
   {/* --- How applications work -------------------------------------------- */}
-  <Section tone="soft" eyebrow="Process" title={open.length > 0 ? 'How applying works' : 'When applications open'}>
+  <Section tone="soft" title={open.length > 0 ? 'How applying works' : 'When applications open'}>
     <div class="grid gap-8 md:grid-cols-2 lg:gap-16">
       <div>
         <ol class="space-y-5">

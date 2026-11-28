@@ -11,11 +11,12 @@
     "check": "astro check",
     "check:contrast": "node scripts/check-contrast.mjs",
     "audit": "node scripts/audit-build.mjs",
-    "verify": "npm run check:contrast && astro check && astro build && npm run audit && npm run check:freshness",
+    "verify": "npm run check:contrast && astro check && astro build && npm run audit && npm run check:design && npm run check:freshness",
     "check:layout": "node scripts/check-layout.mjs",
     "check:freshness": "node scripts/check-freshness.mjs",
     "check:perf": "node scripts/check-performance.mjs",
-    "generate:icons": "node scripts/generate-icons.mjs"
+    "generate:icons": "node scripts/generate-icons.mjs",
+    "check:design": "node scripts/check-design.mjs"
   },
   "keywords": [],
   "author": "",
@@ -26,6 +27,7 @@
     "@astrojs/mdx": "^7.0.5",
     "@astrojs/sitemap": "^3.7.3",
     "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/recursive": "^5.3.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.2.0",
     "tailwindcss": "^4.3.3"

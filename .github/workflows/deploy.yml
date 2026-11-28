@@ -58,6 +58,9 @@ jobs:
         env:
           BASE_PATH: ${{ vars.BASE_PATH || format('/{0}', github.event.repository.name) }}
 
+      - name: Design budget (labels above headings, boxed groups)
+        run: npm run check:design
+
       # Section 24.4. Reports expired programs, passed deadlines, lapsed
       # sponsorships, and stale resources. Deliberately non-blocking — a date
       # that needs a human is not a reason to stop deploying — so read the log.

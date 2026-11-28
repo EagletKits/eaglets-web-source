@@ -108,7 +108,6 @@ const mailto = `mailto:${CONTACTS.hostAProgram}?subject=${encodeURIComponent(
   description="Eaglets works with schools, libraries, and community organizations to bring student-built robot kits and hands-on robotics instruction to students in grades 3 through 8."
 >
   <PageHero
-    eyebrow="Host a program"
     title="Host an Eaglets program"
     intro="Our student instructors arrive with the kits, the curriculum, and the teaching. You provide the students, the room, and an adult lead for the day. Camps hosted in partner communities are free for the students who attend."
     breadcrumbs={[
@@ -120,9 +119,9 @@ const mailto = `mailto:${CONTACTS.hostAProgram}?subject=${encodeURIComponent(
   />
 
   {/* --- Who it is for ---------------------------------------------------- */}
-  <Section eyebrow="Who this is for" title="Where Eaglets programs work">
+  <Section title="Where Eaglets programs work">
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
-      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+      <ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-1">
         {
           [
             'Elementary and middle schools',
@@ -131,7 +130,7 @@ const mailto = `mailto:${CONTACTS.hostAProgram}?subject=${encodeURIComponent(
             'Community organizations',
             'STEM nights and community events',
           ].map((item) => (
-            <li class="flex items-start gap-3 rounded-card border border-border bg-white p-4">
+            <li class="flex items-start gap-3 border-b border-border py-3">
               <span
                 class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-electric-ink"
                 aria-hidden="true"
@@ -149,14 +148,13 @@ const mailto = `mailto:${CONTACTS.hostAProgram}?subject=${encodeURIComponent(
   {/* --- Formats ---------------------------------------------------------- */}
   <Section
     tone="soft"
-    eyebrow="Formats"
     title="What we can run"
-    intro="Availability changes with the season and how many trained student instructors we have. These labels are current."
+    intro="Availability changes with the season and how many trained student instructors we have."
   >
-    <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <ul class="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
       {
         formats.map((format) => (
-          <li class="flex h-full flex-col rounded-card border border-border bg-white p-6">
+          <li class="flex h-full flex-col border-t-2 border-ink pt-5">
             <span
               class:list={[
                 'w-fit rounded-pill px-2.5 py-1 text-[0.75rem] font-semibold',
@@ -175,7 +173,6 @@ const mailto = `mailto:${CONTACTS.hostAProgram}?subject=${encodeURIComponent(
 
   {/* --- Responsibilities ------------------------------------------------- */}
   <Section
-    eyebrow="Who does what"
     title="Who provides what"
     intro="It helps to agree on this early, because most problems come from assumptions about it."
   >
@@ -242,14 +239,12 @@ const mailto = `mailto:${CONTACTS.hostAProgram}?subject=${encodeURIComponent(
   {/* --- Timeline --------------------------------------------------------- */}
   <Section
     tone="soft"
-    eyebrow="Planning"
     title="How a program comes together"
-    intro="Seven steps from first email to follow-up."
   >
-    <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <ol class="grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
       {
         timeline.map((item, i) => (
-          <li class="rounded-card border border-border bg-white p-5">
+          <li class="border-t-2 border-ink pt-4">
             <span class="label-technical text-electric-ink">
               Step {String(i + 1).padStart(2, '0')}
             </span>
@@ -272,7 +267,7 @@ const mailto = `mailto:${CONTACTS.hostAProgram}?subject=${encodeURIComponent(
   </Section>
 
   {/* --- Inquiry ---------------------------------------------------------- */}
-  <Section eyebrow="Get in touch" title="Tell us about your students">
+  <Section title="Tell us about your students">
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
       <div>
         <p class="text-body-lg text-ink-muted">

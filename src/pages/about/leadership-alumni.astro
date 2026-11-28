@@ -67,7 +67,6 @@ const structure = [
   description="How Eaglets is organized, who leads it, and where former members have gone."
 >
   <PageHero
-    eyebrow="About"
     title="Who runs Eaglets"
     intro="Eaglets is run by high school students. The officer team changes each year, and this page lists the officers who have confirmed their details."
     breadcrumbs={[
@@ -81,7 +80,7 @@ const structure = [
   {/* --- Confirmed leadership --------------------------------------------- */}
   {
     leadership.length > 0 && (
-      <Section eyebrow="Leadership" title="Current officers">
+      <Section title="Current officers">
         <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {leadership.map((person) => (
             <li>
@@ -116,14 +115,13 @@ const structure = [
   {/* --- Role structure --------------------------------------------------- */}
   <Section
     tone="soft"
-    eyebrow="Structure"
     title="How the organization is set up"
     intro="Nine officer roles and a technician pathway. All of them are filled. Names are added as each officer confirms their details for the school year."
   >
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {
         structure.map((item) => (
-          <li class="flex h-full flex-col rounded-card border border-border bg-white p-6">
+          <li class="flex h-full flex-col border-t-2 border-ink pt-5">
             <h3 class="font-display text-[1.0625rem] font-bold leading-snug">{item.role}</h3>
             <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{item.body}</p>
           </li>
@@ -140,7 +138,7 @@ const structure = [
   </Section>
 
   {/* --- Alumni ----------------------------------------------------------- */}
-  <Section eyebrow="Alumni" title="Where members go next">
+  <Section title="Where members go next">
     {
       alumni.length > 0 ? (
         <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -40,7 +40,6 @@ for (const r of resources) {
   description="Guides, tutorials, and troubleshooting for the Eaglets robot kit, for students, volunteers, and teachers."
 >
   <PageHero
-    eyebrow="Resources"
     title="Learn the kit"
     intro="Setup guides, programming tutorials, and troubleshooting. Every guide states which kit version it was written for and when it was last tested on real hardware."
     breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Resources' }]}
@@ -48,7 +47,7 @@ for (const r of resources) {
   />
 
   {/* --- Category index --------------------------------------------------- */}
-  <Section eyebrow="Browse" title="By category">
+  <Section title="By category">
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         CATEGORIES.map((cat) => {

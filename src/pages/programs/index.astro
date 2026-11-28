@@ -30,7 +30,6 @@ const publicStatuses = (
   description="Eaglets robotics camps, workshops, and school programs for students in grades 3 through 8. Registration status, dates, cost, and eligibility on every program."
 >
   <PageHero
-    eyebrow="Programs"
     title="Robotics programs for grades 3 through 8"
     intro="Students assemble a robot, program it, and work through engineering challenges taught by student instructors. Every program below states its registration status, dates, cost, and what is provided."
     breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Programs' }]}
@@ -38,13 +37,7 @@ const publicStatuses = (
 
   {/* --- Status summary --------------------------------------------------- */}
   <Section
-    eyebrow="Right now"
     title={open.length > 0 ? 'Open and upcoming' : 'Nothing is open today'}
-    intro={
-      open.length > 0
-        ? 'These are the programs currently accepting students or collecting interest.'
-        : undefined
-    }
   >
     {
       open.length > 0 ? (
@@ -70,14 +63,12 @@ const publicStatuses = (
   {/* --- What the statuses mean ------------------------------------------ */}
   <Section
     tone="soft"
-    eyebrow="Reading a program"
     title="What each status means"
-    intro="Each program has one status, and each status has one next step."
   >
     <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         publicStatuses.map((status) => (
-          <div class="rounded-card border border-border bg-white p-5">
+          <div class="border-t border-border pt-4">
             <dt>
               <StatusBadge status={status} />
             </dt>
@@ -96,7 +87,7 @@ const publicStatuses = (
   </Section>
 
   {/* --- What a session looks like ---------------------------------------- */}
-  <Section eyebrow="In the room" title="What a session looks like">
+  <Section title="What a session looks like">
     <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
       <Figure
         asset="heroStudentsWorking"
@@ -125,11 +116,10 @@ const publicStatuses = (
     put two soft bands back to back with no separation between them.
   */}
   <Section
-    eyebrow="Formats"
     title="How programs run"
     intro="Format depends on what a host site can support and how much time students have."
   >
-    <ul class="grid gap-6 md:grid-cols-2">
+    <ul class="grid gap-x-10 gap-y-8 md:grid-cols-2">
       {
         [
           {
@@ -149,7 +139,7 @@ const publicStatuses = (
             body: 'For STEM nights and community events. Shorter sessions for more students, with less depth.',
           },
         ].map((f) => (
-          <li class="rounded-card border border-border bg-white p-6 shadow-card">
+          <li class="border-t-2 border-ink pt-5">
             <h3 class="text-h3">{f.name}</h3>
             <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{f.body}</p>
           </li>
@@ -170,11 +160,10 @@ const publicStatuses = (
   {/* --- What students learn --------------------------------------------- */}
   <Section
     tone="soft"
-    eyebrow="Curriculum"
     title="What students learn"
     intro="Programs cover the same ground at different depths depending on length and grade level."
   >
-    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <ul class="grid max-w-4xl gap-x-10 sm:grid-cols-2">
       {
         [
           'Robotics fundamentals',
@@ -186,17 +175,14 @@ const publicStatuses = (
           'Teamwork and communication',
           'Troubleshooting and debugging',
         ].map((item) => (
-          <li class="flex items-start gap-3 rounded-card bg-white p-4">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-electric-ink" aria-hidden="true" />
-            <span class="text-[0.9375rem] leading-relaxed">{item}</span>
-          </li>
+          <li class="border-b border-border py-3 leading-relaxed">{item}</li>
         ))
       }
     </ul>
   </Section>
 
   {/* --- FAQ -------------------------------------------------------------- */}
-  <Section eyebrow="Questions" title="Before you register">
+  <Section title="Before you register">
     <FAQAccordion items={PROGRAM_FAQ} class="max-w-3xl" />
     <p class="mt-8 text-[0.9375rem] text-ink-muted">
       More questions on the{' '}
@@ -213,9 +199,7 @@ const publicStatuses = (
     past.length > 0 && (
       <Section
         tone="soft"
-        eyebrow="Archive"
         title="Past programs"
-        intro="Programs Eaglets has run, kept here as a record."
       >
         <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {past.map((program) => (

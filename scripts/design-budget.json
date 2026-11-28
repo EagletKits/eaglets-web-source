@@ -1,0 +1,238 @@
+{
+  "/": {
+    "eyebrows": 1,
+    "boxes": 2
+  },
+  "/404.html": {
+    "eyebrows": 1,
+    "boxes": 6
+  },
+  "/about.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/about/": {
+    "eyebrows": 0,
+    "boxes": 3
+  },
+  "/about/leadership-alumni/": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/about/partners/": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/about/story-values/": {
+    "eyebrows": 0,
+    "boxes": 1
+  },
+  "/accessibility/": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/camp-code.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/camps.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/contact.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/contact/": {
+    "eyebrows": 0,
+    "boxes": 8
+  },
+  "/curriculum.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/donate.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/events.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/faq/": {
+    "eyebrows": 0,
+    "boxes": 1
+  },
+  "/gallery.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/get-involved/": {
+    "eyebrows": 0,
+    "boxes": 3
+  },
+  "/get-involved/officers/": {
+    "eyebrows": 1,
+    "boxes": 5
+  },
+  "/get-involved/sponsor/": {
+    "eyebrows": 0,
+    "boxes": 6
+  },
+  "/get-involved/volunteer/": {
+    "eyebrows": 0,
+    "boxes": 1
+  },
+  "/home.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/impact.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/impact/": {
+    "eyebrows": 0,
+    "boxes": 1
+  },
+  "/impact/news/": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/impact/stories/": {
+    "eyebrows": 1,
+    "boxes": 0
+  },
+  "/join.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/kit.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/kit/": {
+    "eyebrows": 0,
+    "boxes": 4
+  },
+  "/kit/evolution/": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/kit/how-it-works/": {
+    "eyebrows": 5,
+    "boxes": 2
+  },
+  "/kit/tutorials/": {
+    "eyebrows": 1,
+    "boxes": 1
+  },
+  "/leadership.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/news.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/officers.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/privacy/": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/programs.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/programs/": {
+    "eyebrows": 1,
+    "boxes": 2
+  },
+  "/programs/camp-code-2025/": {
+    "eyebrows": 1,
+    "boxes": 5
+  },
+  "/programs/current/": {
+    "eyebrows": 1,
+    "boxes": 3
+  },
+  "/programs/host/": {
+    "eyebrows": 0,
+    "boxes": 3
+  },
+  "/register.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/resources.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/resources/": {
+    "eyebrows": 1,
+    "boxes": 11
+  },
+  "/resources/curriculum/": {
+    "eyebrows": 1,
+    "boxes": 1
+  },
+  "/resources/troubleshooting/": {
+    "eyebrows": 1,
+    "boxes": 1
+  },
+  "/resources/tutorials/": {
+    "eyebrows": 1,
+    "boxes": 1
+  },
+  "/robot.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/software/": {
+    "eyebrows": 0,
+    "boxes": 7
+  },
+  "/sponsors.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/sponsorship.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/spring-camp-2023.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/spring-camp.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/summer-camp.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/team.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/tutorials.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/volunteer.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/winter-camp-2024.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  },
+  "/winter-camp.html": {
+    "eyebrows": 0,
+    "boxes": 0
+  }
+}

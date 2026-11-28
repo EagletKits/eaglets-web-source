@@ -47,6 +47,14 @@ stale silently the next time someone edits a script, disabling it with no error.
 layout overflow, page-weight and CLS budget, and content freshness. All run in
 CI on every push.
 
+**A design budget against the template look.**
+[`scripts/check-design.mjs`](scripts/check-design.mjs) counts two things on
+every built page: small labels stacked above headings, and bordered boxes. Each
+page has a ceiling in `scripts/design-budget.json`; going over fails the build.
+The rule behind it: a label has to say something its heading cannot, and a box
+is for a thing (a program, a person, a download), not for a group of related
+points. Without a check, those two patterns creep back one section at a time.
+
 The general lesson, learned the expensive way: *check what ships.* An earlier
 version of this site shipped 1.2 GB of unreferenced imagery because a glob
 imported more than the pages used, and it was invisible from the source.

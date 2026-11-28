@@ -34,7 +34,6 @@ const values = [
   description="How Eaglets started, what it stands for, and how those values show up in the work."
 >
   <PageHero
-    eyebrow="About"
     title="Our story"
     intro="Eaglets was started in 2020 by five high school students who wanted younger kids to build robots, not just watch them."
     breadcrumbs={[
@@ -102,15 +101,15 @@ const values = [
     </div>
   </Section>
 
-  <Section tone="soft" eyebrow="Values" title="Our values">
+  <Section tone="soft" title="Our values">
     <p class="mb-8 max-w-3xl leading-relaxed text-ink-muted">
       These are the four values Eaglets states in its own sponsorship materials.
       Under each one is what it looks like in practice.
     </p>
-    <ul class="space-y-6">
+    <ul class="space-y-10">
       {
         values.map((value) => (
-          <li class="rounded-card border border-border bg-white p-7">
+          <li class="border-t-2 border-ink pt-6">
             <div class="grid gap-6 lg:grid-cols-[14rem_1fr] lg:gap-10">
               <h2 class="text-h3">{value.name}</h2>
               <div>

@@ -134,7 +134,6 @@ const uses = [
   description="Sponsor student-built robot kits and hands-on robotics programs for students in grades 3 through 8."
 >
   <PageHero
-    eyebrow="Get involved"
     title="Sponsor Eaglets"
     intro="Sponsorship pays for robot kits, spare parts, and programs at schools that could not otherwise run one. We will tell you exactly what your support pays for."
     breadcrumbs={[
@@ -151,16 +150,16 @@ const uses = [
   />
 
   {/* --- The need --------------------------------------------------------- */}
-  <Section eyebrow="The need" title="What the money is for">
+  <Section title="What the money is for">
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
       <div>
         <p class="text-body-lg leading-relaxed text-ink-muted">
           The number of students a program can take is set by how many working kits we have.
         </p>
-        <ul class="mt-8 space-y-5">
+        <ul class="mt-8 space-y-6">
           {
             uses.map((use) => (
-              <li class="rounded-card border border-border bg-white p-6">
+              <li class="border-t-2 border-ink pt-5">
                 <h3 class="font-display text-[1.0625rem] font-bold">{use.title}</h3>
                 <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{use.body}</p>
               </li>
@@ -173,7 +172,7 @@ const uses = [
   </Section>
 
   {/* --- Why the model is efficient --------------------------------------- */}
-  <Section tone="soft" eyebrow="Why this model" title="Why sponsorship goes further">
+  <Section tone="soft" title="Why sponsorship goes further">
     <div class="grid gap-8 md:grid-cols-3">
       {
         [
@@ -200,7 +199,7 @@ const uses = [
   </Section>
 
   {/* --- Levels ----------------------------------------------------------- */}
-  <Section eyebrow="Levels" title="What recognition looks like at each level">
+  <Section title="What recognition looks like at each level">
     <div class="max-w-3xl">
       <p class="text-body-lg leading-relaxed text-ink-muted">
         Recognition grows with the level of support. A logo on a robot kit is seen by a student every time they open the box.
@@ -303,7 +302,7 @@ const uses = [
   </Section>
 
   {/* --- Budget ----------------------------------------------------------- */}
-  <Section tone="soft" eyebrow="Budget" title="Where a season's funding goes">
+  <Section tone="soft" title="Where a season's funding goes">
     <div class="max-w-3xl">
       <p class="text-body-lg leading-relaxed text-ink-muted">
         This is the preliminary budget for the 2026&ndash;2027 season, built
@@ -370,7 +369,7 @@ const uses = [
   </Section>
 
   {/* --- Track record ----------------------------------------------------- */}
-  <Section eyebrow="Track record" title="Our track record">
+  <Section title="Our track record">
     <div class="max-w-3xl">
       <p class="text-body-lg leading-relaxed text-ink-muted">
         During Camp Code 2025, Eaglets students helped bring hands-on robotics
@@ -390,7 +389,7 @@ const uses = [
   </Section>
 
   {/* --- Recognition ------------------------------------------------------ */}
-  <Section tone="soft" eyebrow="Recognition" title="How sponsors are acknowledged">
+  <Section tone="soft" title="How sponsors are acknowledged">
     <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
         <p class="leading-relaxed text-ink-muted">
