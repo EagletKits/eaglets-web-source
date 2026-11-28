@@ -32,14 +32,14 @@ const isExternal =
   external ?? (href ? /^https?:\/\//.test(href) : false);
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-pill font-semibold ' +
+  'inline-flex items-center justify-center gap-2 rounded-control font-semibold ' +
   'transition-[background-color,color,box-shadow,transform] duration-[--duration-fast] ' +
   'ease-[--ease-out-quart] disabled:cursor-not-allowed disabled:opacity-55';
 
 const variants = {
   // electric-ink, not the raw brand blue: white-on-#2F80ED is only 3.87:1.
   primary:
-    'bg-electric-ink text-white hover:bg-electric-ink-strong active:translate-y-px shadow-card',
+    'bg-electric-ink text-white hover:bg-electric-ink-strong active:translate-y-px',
   secondary:
     'bg-white text-ink ring-1 ring-inset ring-border-strong hover:bg-sky hover:text-electric-ink-strong',
   ghost: 'text-electric-ink hover:bg-sky hover:text-electric-ink-strong',
@@ -49,7 +49,7 @@ const variants = {
 const sizes = {
   sm: 'px-4 py-2 text-[0.875rem]',
   md: 'px-5 py-2.5 text-[0.9375rem]',
-  lg: 'px-7 py-3.5 text-[1.0625rem]',
+  lg: 'px-6 py-3 text-[1rem]',
 } as const;
 
 const classes = [

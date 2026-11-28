@@ -18,7 +18,7 @@ const open = acceptingPrograms(await getCollection('programs'));
 >
   <PageHero
     eyebrow="Current and upcoming"
-    title={open.length > 0 ? 'What is running now' : 'Nothing is open today'}
+    title={open.length > 0 ? 'Open and upcoming programs' : 'Nothing is open today'}
     intro={
       open.length > 0
         ? 'Every program below is either accepting registrations or collecting interest for a confirmed date.'
@@ -60,13 +60,13 @@ const open = acceptingPrograms(await getCollection('programs'));
   <Section
     tone="soft"
     title="While you wait"
-    intro="Two things worth doing even when nothing is open."
+    intro="Two things you can do in the meantime."
   >
     <div class="grid gap-6 md:grid-cols-2">
       <div class="rounded-card border border-border bg-white p-7">
         <h3 class="text-h3">Look at the kit</h3>
         <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
-          See what students actually build: the controller, the motors, the
+          See what students build: the controller, the motors, the
           sensor, and how code turns into movement.
         </p>
         <p class="mt-5">

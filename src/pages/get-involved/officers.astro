@@ -14,12 +14,12 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
 
 <BaseLayout
   title="Officer Roles"
-  description="Open Eaglets officer roles: what each one does, how much time it takes, and how to apply."
+  description="Eaglets officer roles, their responsibilities, and current availability."
 >
   <PageHero
     eyebrow="Get involved"
     title="Officer roles"
-    intro="Officers run Eaglets. Not as a title on a college application, but as the people who own the budget, the hardware, the curriculum, and whether a camp happens."
+    intro="Officers run Eaglets. They are responsible for the budget, the hardware, the curriculum, and making each camp happen."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'Get Involved', href: '/get-involved' },
@@ -29,11 +29,11 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
   />
 
   <Section
-    eyebrow={open.length > 0 ? `${open.length} open` : 'Recruiting'}
+    eyebrow={open.length > 0 ? `${open.length} open` : 'Availability'}
     title={open.length > 0 ? 'Roles open now' : 'No roles are open right now'}
     intro={
       open.length > 0
-        ? 'Each role below is genuinely vacant. Read the commitment honestly before you apply, because these are real responsibilities and other people depend on them.'
+        ? 'Each role below is open. Read the time commitment carefully before you apply: these are real responsibilities, and other people depend on them.'
         : undefined
     }
   >
@@ -175,14 +175,14 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
   </Section>
 
   {/* --- How applications work -------------------------------------------- */}
-  <Section tone="soft" eyebrow="Process" title="How applying works">
+  <Section tone="soft" eyebrow="Process" title={open.length > 0 ? 'How applying works' : 'When applications open'}>
     <div class="grid gap-8 md:grid-cols-2 lg:gap-16">
       <div>
         <ol class="space-y-5">
           {
             [
               ['Apply', 'Fill in the application form for the role you want. It takes about fifteen minutes.'],
-              ['Conversation', 'Current officers talk with you about the role and what you would take on. It is not an interrogation.'],
+              ['Conversation', 'Current officers talk with you about the role and what you would take on. '],
               ['Decision', 'You hear back either way. If it is a no, we will tell you why.'],
               ['Handover', 'The outgoing officer walks you through the role before you are on your own.'],
             ].map(([title, body], i) => (
@@ -203,7 +203,7 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
       <div class="rounded-card border border-border bg-white p-7">
         <h3 class="text-h3">Before you apply</h3>
         <p class="mt-3 leading-relaxed text-ink-muted">
-          Be honest with yourself about the time. Every one of these roles has
+          Think carefully about the time. Every one of these roles has
           weeks where it is quiet and weeks, usually right before a camp, where
           it is not. The program works when officers can be relied on.
         </p>

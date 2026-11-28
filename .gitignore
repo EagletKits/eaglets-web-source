@@ -1,0 +1,27 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Real content does not belong in this repository (see README, "What is
+# deliberately not here"). In particular, never commit raw camp photography
+# or entries for people who have not approved publication: a public git
+# history is permanent in a way a web page is not.

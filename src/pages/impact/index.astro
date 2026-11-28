@@ -38,28 +38,24 @@ const evidenceOrder = [
 
 <BaseLayout
   title="Impact"
-  description="What Eaglets has actually delivered, what outside sources reported, and how the organization measures its own programs."
+  description="What Eaglets has delivered, what outside sources reported, and how the organization measures its own programs."
 >
   <PageHero
     eyebrow="Impact"
-    title="What the record shows"
-    intro="Eaglets publishes what program records and outside sources support. Where the evidence is not there yet, this page says so instead of estimating."
+    title="Our impact"
+    intro="What our program records and outside reporting show. Where a figure is still being checked, we say so rather than estimate."
     breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Impact' }]}
   />
 
   {/* --- The problem ------------------------------------------------------ */}
-  <Section eyebrow="The gap" title="Watching a robot is not understanding one">
+  <Section eyebrow="The gap" title="Why hands-on matters">
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
       <div>
         <p class="text-body-lg leading-relaxed text-ink-muted">
-          Plenty of students get to see a robot. Far fewer get to build one, wire
-          it wrong, find the mistake, and fix it. That second experience is what
-          changes whether a student thinks engineering is something they could
-          do, and it usually requires equipment, curriculum, and someone with
-          time to teach.
+          Plenty of students get to see a robot. Far fewer get to build one, wire it wrong, find the mistake, and fix it. That hands-on experience helps students see engineering as something they could do, but it takes equipment, curriculum, and someone with time to teach.
         </p>
         <p class="mt-5 leading-relaxed text-ink-muted">
-          Eaglets exists to close that gap for students in grades 3 through 8,
+          Eaglets provides that for students in grades 3 through 8,
           particularly at schools and community sites that would not otherwise
           run a program like this.
         </p>
@@ -69,21 +65,21 @@ const evidenceOrder = [
   </Section>
 
   {/* --- The model -------------------------------------------------------- */}
-  <Section tone="soft" eyebrow="The model" title="Why students teaching students works">
+  <Section tone="soft" eyebrow="The model" title="Students teaching students">
     <ul class="grid gap-5 md:grid-cols-3">
       {
         [
           {
             title: 'Students design the kit',
-            body: 'The people building the curriculum are close enough in age to remember which explanations actually landed.',
+            body: 'The people writing the curriculum are close enough in age to remember which explanations made sense to them.',
           },
           {
             title: 'Students teach it',
-            body: 'A younger student watching a high schooler solve a wiring problem gets a much shorter path to "I could do that" than watching an adult do the same thing.',
+            body: 'Seeing a high schooler solve a wiring problem helps a younger student picture doing it themselves.',
           },
           {
             title: 'Students run the program',
-            body: 'Logistics, partnerships, budgets, and training are all student responsibilities. That is the second curriculum, and it is not simulated.',
+            body: 'Students handle logistics, partnerships, budgets, and training, and learn to run a real organization along the way.',
           },
         ].map((item) => (
           <li class="rounded-card border border-border bg-white p-7">
@@ -178,18 +174,14 @@ const evidenceOrder = [
     <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
         <p class="leading-relaxed text-ink-muted">
-          It is easy to make an outreach number look bigger than it is: count
-          every session a repeat student attends, add projected camps to
-          delivered ones, or round an estimate into a fact. Eaglets tracks each
+          Eaglets tracks each
           program against a register: host, dates, sessions, unique registered
           students, unique attending students, volunteer hours, kits used. It
           publishes a figure only once the register supports it and the counting
           method is written down.
         </p>
         <p class="mt-5 leading-relaxed text-ink-muted">
-          That is why you will not find a headline participation total on this
-          page yet. The reconciliation is in progress. When a number goes up, the
-          method behind it goes up with it.
+          We haven't published a total participation figure yet while the records are reconciled. When we do, the counting method will be published with it.
         </p>
       </div>
 
@@ -285,8 +277,7 @@ const evidenceOrder = [
     <div class="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
       <h2 class="mx-auto max-w-2xl text-h2 text-white">Help this reach more students</h2>
       <p class="mx-auto mt-4 max-w-2xl text-body-lg text-sky/85">
-        Programs happen when a school asks for one and when someone funds the
-        kits. Both routes are open.
+        Host a program at your school, or help fund the kits.
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-4">
         <Button href="/programs/host" size="lg" variant="inverse">Host a program</Button>

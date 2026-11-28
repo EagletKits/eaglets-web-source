@@ -36,12 +36,12 @@ const anyNarrative = versions.some(isVisible);
 
 <BaseLayout
   title="Kit Evolution"
-  description="Four generations of the Eaglets robot kit, and what each revision was trying to fix."
+  description="Every version of the Eaglets robot kit, and what each revision was trying to fix."
 >
   <PageHero
     eyebrow="The kit"
     title="How the kit evolved"
-    intro="Four generations, each one built because the last one taught the team something. This is the part of engineering that does not usually get photographed."
+    intro="Every version of the kit, from the first prototype to the V6 now in development. Each one fixed problems found in the last."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'The Kit', href: '/kit' },
@@ -137,9 +137,7 @@ const anyNarrative = versions.some(isVisible);
       !anyNarrative && versions.length > 0 && (
         <p class="mt-16 max-w-2xl rounded-card border border-border bg-sky p-6 text-[0.9375rem] leading-relaxed text-ink-muted">
           The detailed history behind each revision, meaning what problem it solved,
-          what changed, and what the team learned, is being confirmed with the
-          technical officers before it goes up. We would rather publish it late
-          than publish it wrong.
+          what changed, and what the team learned, is being confirmed with the technical officers and will be added here.
         </p>
       )
     }
@@ -150,7 +148,7 @@ const anyNarrative = versions.some(isVisible);
     tone="soft"
     eyebrow="What we are improving"
     title="Open problems"
-    intro="Not a roadmap and not a promise. Just what the team is currently working on."
+    intro="What the team is working on now."
   >
     {/*
       Section 10.6: publish these only as a curated "what we are improving"
@@ -180,7 +178,7 @@ const anyNarrative = versions.some(isVisible);
 
     <div class="mt-10">
       <Button href="/get-involved/officers" variant="secondary">
-        Help solve these: officer roles are open
+        See leadership role availability
       </Button>
     </div>
   </Section>

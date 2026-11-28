@@ -73,48 +73,45 @@ export const GLOBAL_FAQ: FaqItem[] = [
     topic: 'logistics',
     q: 'Is the camp one day or multiple days?',
     a:
-      'It depends on the program. Every program page lists each session date ' +
-      'individually rather than a vague range, and states whether registration ' +
-      'covers the full series. For multi-session camps each session builds on ' +
-      'the last, so attending all of them matters.',
+      'It depends on the program. Each program page lists every session date ' +
+      'and says whether registration covers the whole series. In multi-session ' +
+      'camps each session builds on the last, so students should attend all of ' +
+      'them.',
   },
   {
     topic: 'logistics',
     q: 'Is a robot kit provided, and does my student keep it?',
     a:
-      'We provide the kit, and the student keeps it. That is the point of the ' +
-      'design. The robot goes home so the learning can continue after the camp ' +
-      'ends, and we publish a manual with further projects and troubleshooting ' +
-      'for exactly that reason. Every kit and every material is included; ' +
-      'families are never asked to buy anything.',
+      'We provide the kit, and the student keeps it, so the learning can carry ' +
+      'on at home after the camp. We publish a manual with more projects and ' +
+      'troubleshooting for that reason. Every kit and material is included; ' +
+      'families never have to buy anything.',
   },
   {
     topic: 'logistics',
     q: 'Does my student need a laptop?',
     a:
-      'No. We provide a laptop for each student during the session. Bring ' +
-      'nothing. The tools, parts, and printed materials are all supplied.',
+      'No. We provide a laptop for each student during the session, along with ' +
+      'all the tools, parts, and printed materials. Students don\'t need to ' +
+      'bring anything.',
   },
   {
     topic: 'cost',
     q: 'What does it cost?',
     a:
       'Camps hosted in partner communities are free for the students who ' +
-      'attend, which is what the grant funding is for. Our sessions at the ' +
-      'Allen ISD STEAM Center have carried a $50 enrolment fee covering the ' +
-      'robot kit and every supply used. The exact cost is stated on each ' +
-      'program page, and where there is no fee the page says so plainly rather ' +
-      'than leaving the field blank.',
+      'attend; that is what the grant funding is for. Our sessions at the Allen ' +
+      'ISD STEAM Center have carried a $50 enrolment fee, covering the robot ' +
+      'kit and every supply used. Each program page states its exact cost, ' +
+      'including when there is no fee.',
   },
   {
     topic: 'cost',
     q: 'What if $50 is difficult?',
     a:
-      'Then ask, and we will waive it. Fee waivers are available for families ' +
-      'who need them, and we do not require documentation of need on a public ' +
-      'form. Cost is not going to be the reason a student misses out. That is ' +
-      'the whole premise of the organization, and it would be strange to apply ' +
-      'it everywhere except our own registration.',
+      'Ask us and we will waive it. Fee waivers are available for families who ' +
+      'need them, and we don\'t ask for proof of need on a public form. Cost ' +
+      'should never be the reason a student misses out.',
   },
   {
     topic: 'support',
@@ -122,10 +119,10 @@ export const GLOBAL_FAQ: FaqItem[] = [
     a:
       'Yes, and the earlier the better. Write to us before you register and we ' +
       'will plan for it. You never need to share a diagnosis or medical ' +
-      'records; tell us what support would help and we will arrange it, ' +
-      'working with you and with certified teachers where that is useful. The ' +
-      'curriculum is hands-on, visual, and instructor-guided by design, which ' +
-      'makes most accommodations straightforward to put in place.',
+      'records: tell us what support would help and we will arrange it, working ' +
+      'with you and with certified teachers where that helps. The curriculum is ' +
+      'hands-on, visual, and instructor-guided, which makes most accommodations ' +
+      'straightforward.',
   },
   {
     topic: 'support',
@@ -141,34 +138,31 @@ export const GLOBAL_FAQ: FaqItem[] = [
     q: 'Is this a competition team?',
     a:
       'No. Eaglets is an education program: students come to learn how a robot ' +
-      'works by building one, not to compete. The program grew out of student ' +
-      'robotics work and shares people with it, but joining an Eaglets camp is ' +
-      'not joining a competition team.',
+      'works by building one, not to compete. It grew out of student robotics ' +
+      'and shares members with it, but an Eaglets camp is not a competition ' +
+      'team.',
   },
   {
     topic: 'about',
-    q: 'Who actually teaches the sessions?',
+    q: 'Who teaches the sessions?',
     a:
       'High school students. Eaglets members design the kit, write the ' +
-      'curriculum, and teach the programs themselves, with adult oversight from ' +
-      'the host site. You do not have to take our word for it: the national ' +
-      'executive director of BEST Robotics told a television reporter covering ' +
-      'one of our camps that the camps are created by the Allen students, who ' +
-      'do all of the curriculum and all of the teaching. The arrangement is ' +
-      'deliberate. A nine-year-old watching someone a few years older debug a ' +
-      'circuit takes a much shorter route to "I could do that".',
+      'curriculum, and teach the programs, with adult oversight from the host ' +
+      'site. The national executive director of BEST Robotics told a television ' +
+      'reporter covering one of our camps that the camps are created by the ' +
+      'Allen students, who do all of the curriculum and all of the teaching. ' +
+      'Learning from someone only a few years older helps campers picture ' +
+      'themselves doing the same work.',
   },
   {
     topic: 'about',
-    q: 'What does my student actually learn?',
+    q: 'What will my student learn?',
     a:
-      'The sequence starts further back than most people expect. Before any ' +
-      'code is written, campers work through what electricity is, why a circuit ' +
-      'has to close, what a resistor does, and how a breadboard connects things ' +
-      'underneath. Programming follows once the robot exists and there is ' +
-      'something to control. By the end, students program the robot to drive a ' +
-      'set distance, draw with a marker, and use its distance sensor to decide ' +
-      'when to turn inside a maze.',
+      'Campers start with the basics before any code: what electricity is, why ' +
+      'a circuit has to be closed, what a resistor does, and how a breadboard ' +
+      'connects parts. Programming comes once the robot is built. By the end, ' +
+      'students program it to drive a set distance, draw with a marker, and use ' +
+      'its distance sensor to decide when to turn in a maze.',
   },
   {
     topic: 'logistics',

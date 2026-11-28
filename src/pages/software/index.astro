@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Figure from '../../components/Figure.astro';
+import { href, externalLinkAttrs } from '../../lib/paths';
+import { RELEASE, SOFTWARE_NAME, SOURCE_REPO, checksumsUrl, docUrl, downloadUrl, formatMB, releaseDate, releaseUrl } from '../../lib/software';
+
+/*
+  The download page for Eaglets Code, the app students use to program the kit.
+
+  Downloads are plain same-tab links: GitHub serves release assets as
+  attachments, so the file downloads and the visitor stays on this page. A new
+  tab would open, sit blank and close, which looks broken.
+
+  Every fact about the release comes from src/lib/software.ts.
+*/
+
+const features = [
+  {
+    title: 'Blocks',
+    body: 'Snap blocks together to drive, read sensors and light up the robot. Checks catch an empty slot or a missing start block before anything runs.',
+  },
+  {
+    title: 'Python',
+    body: 'Switch to Code to see the exact MicroPython the robot runs, or write your own. If a program crashes, the line it stopped on is highlighted.',
+  },
+  {
+    title: 'Simulator',
+    body: 'A practice robot on screen, with a distance sensor, lights and a maze. Useful when there are fewer robots than students.',
+  },
+  {
+    title: 'Sets up the robot',
+    body: 'Installs MicroPython onto a Raspberry Pi Pico 2 or Pico straight from the app, with no internet needed, and copies over the robot library.',
+  },
+  {
+    title: 'Shell and files',
+    body: 'Try Python one line at a time, see and manage the files on the robot, and graph the numbers a program prints.',
+  },
+  {
+    title: 'For teachers',
+    body: 'Beginner mode keeps the first lessons simple. Teacher debug mode shows board details and a log you can copy and send.',
+  },
+];
+
+const mb = (n: number) => formatMB(n);
+---
+
+<BaseLayout
+  title={`${SOFTWARE_NAME}: Download | Eaglets`}
+  description={`Download ${SOFTWARE_NAME}, the free block and Python programming app for the Eaglets robot kit. For Mac and Windows.`}
+>
+  <PageHero
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Software' }]}
+    eyebrow="Software"
+    title={SOFTWARE_NAME}
+    intro="The app students use to program the Eaglets robot. Start with blocks, move on to Python, and send programs to the robot over USB. Free, for Mac and Windows."
+    primary={{ label: 'Download', href: '/software#download' }}
+  />
+
+  <section class="border-b border-border bg-surface">
+    <div class="mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 lg:px-8">
+      <div class="overflow-hidden rounded-card border border-border bg-white shadow-card-lift">
+        <Figure asset="softwareBlocksSimulator" ratio="natural" priority sizes="(min-width: 1280px) 1216px, 100vw" widths={[640, 1280, 1920, 2560]} />
+      </div>
+    </div>
+  </section>
+
+  <Section id="download" title={`Download ${SOFTWARE_NAME} ${RELEASE.version}`}>
+    {
+      RELEASE.earlyRelease && (
+        <div class="mb-10 max-w-3xl rounded-card border border-status-waitlist-ink/25 bg-status-waitlist-surface p-5">
+          <p class="font-semibold text-ink">This is an early release</p>
+          <p class="mt-1.5 text-[0.9375rem] text-ink-muted">
+            It has been tested on a real Raspberry Pi Pico, but not yet on the V6 robot, which is still being built. Keep the
+            wheels off the table the first time you run a new program, and treat the robot's power switch as the emergency stop.
+          </p>
+        </div>
+      )
+    }
+
+    <ul class="grid gap-4 md:grid-cols-3">
+      {
+        RELEASE.downloads.map((d) => (
+          <li class="flex flex-col rounded-card border border-border bg-white p-6">
+            <h3 class="text-h3">{d.label}</h3>
+            <p class="mt-1 text-[0.9375rem] text-ink-muted">{d.detail}</p>
+            <p class="mt-6 text-[0.875rem] text-ink-muted">
+              {d.file.endsWith('.dmg') ? 'Disk image' : 'Installer'} · {mb(d.bytes)}
+            </p>
+            <a
+              href={downloadUrl(d)}
+              class="mt-3 inline-flex items-center justify-center gap-2 rounded-control bg-electric-ink px-5 py-2.5 font-semibold text-white transition-colors duration-[--duration-fast] hover:bg-electric-ink-strong"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10" />
+              </svg>
+              Download for {d.platform === 'windows' ? 'Windows' : 'Mac'}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-6 text-[0.9375rem] text-ink-muted">
+      Version {RELEASE.version}, released {releaseDate}.{' '}
+      <a href={releaseUrl} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4 hover:text-electric-ink-strong" {...externalLinkAttrs}>
+        Release notes<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+      {' · '}
+      <a href={`${SOURCE_REPO}/releases`} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4 hover:text-electric-ink-strong" {...externalLinkAttrs}>
+        Earlier versions<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </p>
+
+    <details class="mt-6 max-w-4xl rounded-card border border-border bg-white px-5 py-1.5">
+      {/* py-2.5 keeps the toggle a 44px+ touch target (check:layout). */}
+      <summary class="cursor-pointer py-2.5 font-semibold">Check a download</summary>
+      <p class="mt-3 text-[0.9375rem] text-ink-muted">
+        Each file's SHA-256 checksum should match the one below. On a Mac, run <code class="font-mono text-[0.875rem]">shasum -a 256</code> followed by the
+        file name in Terminal. On Windows, run <code class="font-mono text-[0.875rem]">certutil -hashfile</code> followed by the file name and
+        <code class="font-mono text-[0.875rem]">SHA256</code>. The same list is in
+        <a href={checksumsUrl} class="text-electric-ink underline underline-offset-4">SHA256SUMS.txt</a>.
+      </p>
+      <dl class="mt-4 mb-3 space-y-3">
+        {
+          RELEASE.downloads.map((d) => (
+            <div>
+              <dt class="text-[0.875rem] font-semibold">{d.file}</dt>
+              <dd class="mt-0.5 break-all font-mono text-[0.8125rem] text-ink-muted">{d.sha256}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </details>
+  </Section>
+
+  <Section tone="soft" title="What's in it">
+    <ul class="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map((f) => (
+          <li>
+            <h3 class="text-[1.0625rem] font-semibold">{f.title}</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{f.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-14 overflow-hidden rounded-card border border-border bg-white">
+      <Figure asset="softwareCodeShell" ratio="natural" sizes="(min-width: 1280px) 1216px, 100vw" widths={[640, 1280, 1920, 2560]} />
+    </div>
+  </Section>
+
+  <Section title="Installing">
+    <div class="grid gap-10 md:grid-cols-2">
+      <div>
+        <h3 class="text-h3">Mac</h3>
+        <ol class="mt-4 list-decimal space-y-2 pl-5 text-ink-muted marker:text-ink-muted">
+          <li>Open the downloaded <span class="font-medium text-ink">.dmg</span> and drag Eaglets Code into Applications.</li>
+          <li>Open Eaglets Code. macOS says it can't check the app for malware.</li>
+          <li>Go to <span class="font-medium text-ink">System Settings → Privacy &amp; Security</span>, scroll down and click <span class="font-medium text-ink">Open Anyway</span>.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="text-h3">Windows</h3>
+        <ol class="mt-4 list-decimal space-y-2 pl-5 text-ink-muted marker:text-ink-muted">
+          <li>Run the downloaded <span class="font-medium text-ink">.exe</span>.</li>
+          <li>If "Windows protected your PC" appears, click <span class="font-medium text-ink">More info</span>, then <span class="font-medium text-ink">Run anyway</span>.</li>
+          <li>Follow the installer. Eaglets Code appears in the Start menu.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="mt-8 max-w-3xl text-[0.9375rem] text-ink-muted">
+      Those warnings appear because the app isn't signed with an Apple or Microsoft developer certificate yet. They show up
+      once, the first time you open it.
+    </p>
+  </Section>
+
+  <Section tone="soft" title="What you need">
+    <dl class="grid max-w-4xl gap-x-10 gap-y-6 sm:grid-cols-[12rem_1fr]">
+      <dt class="font-semibold">Computer</dt>
+      <dd class="text-ink-muted">A Mac with macOS 12 or later, or a 64-bit Windows 10 or 11 PC.</dd>
+      <dt class="font-semibold">Robot</dt>
+      <dd class="text-ink-muted">An Eaglets robot with a Raspberry Pi Pico 2 (the V6 kit). An original Raspberry Pi Pico works too.</dd>
+      <dt class="font-semibold">Cable</dt>
+      <dd class="text-ink-muted">A USB data cable. Some cables only charge; if the robot doesn't show up, try another.</dd>
+      <dt class="font-semibold">Internet</dt>
+      <dd class="text-ink-muted">Only to download the app. Everything else, including installing MicroPython, works offline.</dd>
+    </dl>
+  </Section>
+
+  <Section title="Privacy and source code">
+    <div class="grid max-w-5xl gap-10 md:grid-cols-2">
+      <div>
+        <h3 class="text-[1.0625rem] font-semibold">Nothing leaves the computer</h3>
+        <p class="mt-2 text-ink-muted">
+          Eaglets Code has no accounts, ads or tracking, and doesn't connect to the internet. Programs are saved on the computer
+          and copied to the robot over USB.
+        </p>
+        <p class="mt-3">
+          <a href={docUrl('PRIVACY.md')} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4 hover:text-electric-ink-strong" {...externalLinkAttrs}>
+            Read the app's privacy policy<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+      </div>
+      <div>
+        <h3 class="text-[1.0625rem] font-semibold">Open source</h3>
+        <p class="mt-2 text-ink-muted">
+          Built by Eaglets students and released under the MIT licence. Teachers can read the instructor guide, including the
+          robot safety checklist, alongside the code.
+        </p>
+        <p class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+          <a href={SOURCE_REPO} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4 hover:text-electric-ink-strong" {...externalLinkAttrs}>
+            Source code on GitHub<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href={docUrl('docs/INSTRUCTOR-GUIDE.md')} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4 hover:text-electric-ink-strong" {...externalLinkAttrs}>
+            Instructor guide<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+      </div>
+    </div>
+    <p class="mt-12 text-[0.9375rem] text-ink-muted">
+      Questions or a problem with the app? <a href={href('/contact')} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4">Get in touch</a>.
+    </p>
+  </Section>
+</BaseLayout>

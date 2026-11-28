@@ -17,7 +17,7 @@ const stages = [
     n: '01',
     label: 'Input',
     title: 'The sensor reads the environment',
-    body: 'The distance sensor measures how far away the nearest thing in front of the robot is, many times a second. On its own that number means nothing. It is just a reading.',
+    body: 'The distance sensor measures how far away the nearest thing in front of the robot is, many times a second. ',
   },
   {
     n: '02',
@@ -41,7 +41,7 @@ const stages = [
     n: '05',
     label: 'Structure',
     title: 'The chassis holds the system together',
-    body: 'A laser-cut base gives everything a fixed position. It also means a student can take one part off, change it, and put it back, which is what iteration requires.',
+    body: 'A laser-cut base gives everything a fixed position. It also means a student can take one part off, change it, and put it back.',
   },
 ];
 ---
@@ -53,7 +53,7 @@ const stages = [
   <PageHero
     eyebrow="The kit"
     title="How it works"
-    intro="Every robot, from this one to a self-driving car, runs the same loop: sense something, decide something, do something. The kit makes that loop small enough to hold."
+    intro="Every robot, from this one to a self-driving car, follows the same loop: sense, decide, act. The kit makes that loop small enough to see and hold."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'The Kit', href: '/kit' },
@@ -147,27 +147,25 @@ const stages = [
       <Figure
         asset="kitAssembledOpen"
         ratio="portrait"
-        caption="An assembled robot with the lid off. Every connection is reachable, and that is the design decision."
+        caption="An assembled robot with the lid off. Every connection is within reach."
         sizes="(min-width: 1024px) 55vw, 100vw"
       />
       <div>
         <h2 class="text-h2">Why nothing is hidden</h2>
         <p class="mt-5 leading-relaxed text-ink-muted">
-          It would be easier to ship the robot as a sealed unit. It would also be
-          useless for teaching. When a wire is loose and the robot only turns
+          A sealed robot would be easier to build, but much harder to learn from. When a wire is loose and the robot only turns
           left, a student who can see the wiring has a problem they can solve. A
           student holding a sealed box has a problem they can only report.
         </p>
         <p class="mt-4 leading-relaxed text-ink-muted">
-          Almost every genuinely valuable moment in an Eaglets program happens
-          when something stops working.
+          Some of the best learning at camp happens when something stops working.
         </p>
       </div>
     </div>
   </Section>
 
   {/* --- The board underneath --------------------------------------------- */}
-  <Section eyebrow="Underneath" title="Somebody drew this">
+  <Section eyebrow="Underneath" title="Designed by students">
     <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
       <div>
         <p class="text-body-lg leading-relaxed text-ink-muted">
@@ -176,17 +174,10 @@ const stages = [
           the controller, the motors, the indicator LEDs, and the light sensors.
         </p>
         <p class="mt-5 leading-relaxed text-ink-muted">
-          It is worth pausing on what that means. A student decided where each
-          track runs, checked that nothing crossed that should not, sent the
-          files to be manufactured, and then found out whether it worked. Getting
-          a board back that does not work is an expensive and instructive
-          afternoon, and it is one of the reasons the technical officer roles
-          here are not decorative.
+          A student decided where each track runs, checked the design, sent the files to be manufactured, and then tested the boards that came back.
         </p>
         <p class="mt-5 leading-relaxed text-ink-muted">
-          Campers never see this file. They see the finished board, plug things
-          into it, and get on with their programme, which is the point of doing
-          the work properly.
+          Campers only see the finished board, which they plug their components into.
         </p>
       </div>
       <Figure
@@ -202,8 +193,7 @@ const stages = [
     <div class="rounded-card border border-border bg-white p-8 text-center sm:p-12">
       <h2 class="text-h3">Want to try it?</h2>
       <p class="mx-auto mt-3 max-w-xl text-ink-muted">
-        Setup guides and first programs live in the tutorials. Troubleshooting is
-        organized by what went wrong, not by what chapter it is in.
+        Setup guides and first programs live in the tutorials. Troubleshooting is organized by symptom.
       </p>
       <div class="mt-7 flex flex-wrap justify-center gap-3">
         <Button href="/kit/tutorials">Tutorials</Button>

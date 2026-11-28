@@ -9,22 +9,22 @@ const values = [
   {
     name: 'Student-Led',
     behaviour: 'Students design the kit, create the learning activities, teach the sessions, and run the program, with appropriate adult oversight.',
-    test: 'If an adult had to write the curriculum, it is not this.',
+    test: 'Students write the curriculum and teach it.',
   },
   {
     name: 'Accessibility',
     behaviour: 'Programs are built to welcome students who are new to robotics, with clear prerequisites, transparent costs, and a real path to request an accommodation.',
-    test: 'A parent should be able to answer “is this for my kid?” in two minutes, without emailing anyone.',
+    test: 'Each program page lists grades, cost, and requirements, so families can decide without having to email us.',
   },
   {
     name: 'Community Impact',
     behaviour: 'Eaglets works with schools and community organizations to bring hands-on learning to students where they already are.',
-    test: 'The program travels to the students. They do not have to find their way to us.',
+    test: 'Camps run at partner schools and community sites, close to where students live.',
   },
   {
     name: 'Innovation',
-    behaviour: 'The team tests its hardware, software, curriculum, and teaching methods, and changes them based on what actually happened in the room.',
-    test: 'Every kit revision exists because something failed in front of a camper.',
+    behaviour: 'The team tests its hardware, software, curriculum, and teaching methods, and improves them based on what happens at camps.',
+    test: 'Each kit revision fixes a problem found at a camp.',
   },
 ];
 ---
@@ -36,7 +36,7 @@ const values = [
   <PageHero
     eyebrow="About"
     title="Our story"
-    intro="Five students, no model to follow, and a conviction that the distance between watching a robot and understanding one was worth closing."
+    intro="Eaglets was started in 2020 by five high school students who wanted younger kids to build robots, not just watch them."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'About', href: '/about' },
@@ -48,10 +48,7 @@ const values = [
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
       <div class="max-w-3xl">
         <p class="text-body-lg leading-relaxed">
-          Eaglets began in 2020 with five students in their junior year of high
-          school, working from the observation that robotics demonstrations were
-          easy to find and chances to actually build something were not. Watching
-          a robot move teaches you very little about why it moves.
+          Eaglets began in 2020 with five students in their junior year of high school. They had noticed that robotics demonstrations were easy to find, but chances to build a robot yourself were not.
         </p>
         <p class="mt-5 leading-relaxed text-ink-muted">
           They had limited resources and no existing programme to copy. By the
@@ -66,21 +63,16 @@ const values = [
           What they built was a robot simple enough for a younger student to
           assemble, wire, program, test, and improve. The first version was
           rough. Assembly consumed most of the session and left almost no time
-          for the programming the camp existed to teach, which turned out to be
-          the most instructive failure of the year: every revision since has been
-          measured against how much of a camper's morning it gives back.
+          for the programming the camp existed to teach. Every version since has tried to shorten assembly and leave more time for programming.
         </p>
         <p class="mt-5 leading-relaxed text-ink-muted">
           The kit is now several generations on, and each generation exists
           because the previous one broke, confused someone, or ran out of battery
           partway through a challenge. The project grew into camps across Texas,
-          a written curriculum, and outreach that reaches well beyond the
-          students who attend.
+          a written curriculum, and outreach at schools.
         </p>
         <p class="mt-5 leading-relaxed text-ink-muted">
-          Nobody running Eaglets today was there in 2020. That is deliberate.
-          Officers hand the organization to the next group, who change it. What
-          has not changed is who does the work.
+          None of today’s officers were there in 2020. Each year’s officers hand Eaglets on to the next group, and students still do all of the work.
         </p>
 
         {/*
@@ -110,11 +102,10 @@ const values = [
     </div>
   </Section>
 
-  <Section tone="soft" eyebrow="Values" title="Four commitments, and how you would know">
+  <Section tone="soft" eyebrow="Values" title="Our values">
     <p class="mb-8 max-w-3xl leading-relaxed text-ink-muted">
       These are the four values Eaglets states in its own sponsorship materials.
-      Values are cheap to declare, so each one below is paired with the
-      observable thing that would tell you whether it holds.
+      Under each one is what it looks like in practice.
     </p>
     <ul class="space-y-6">
       {
@@ -137,7 +128,7 @@ const values = [
 
   <Section>
     <div class="rounded-card border border-border bg-white p-8 text-center sm:p-12">
-      <h2 class="text-h2">This only works with people</h2>
+      <h2 class="text-h2">Get involved</h2>
       <p class="mx-auto mt-4 max-w-2xl text-body-lg text-ink-muted">
         Every camp needs student instructors, tested kits, and a school willing to
         open a room.

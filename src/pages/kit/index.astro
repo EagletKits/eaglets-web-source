@@ -71,8 +71,8 @@ const challenges = [
 >
   <PageHero
     eyebrow="The kit"
-    title="The kit is the classroom"
-    intro="Students design this robot to be understood rather than admired. The wiring stays visible, the components stay reachable, and every part is there to give a camper something to ask about."
+    title="The Eaglets robot kit"
+    intro="Designed and built by Eaglets students to be taken apart and understood. The wiring stays visible and every part is within reach, so campers can see how the whole robot fits together."
     breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'The Kit' }]}
   />
 
@@ -110,8 +110,7 @@ const challenges = [
           every student's hands at a camp that costs them nothing.
         </p>
         <p class="mt-5 leading-relaxed text-ink-muted">
-          The kit has been through several generations. Each one came from
-          watching where students actually got stuck.
+          The kit has been through several generations. Each one fixed places where students got stuck.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <Button href="/kit/how-it-works">How it works</Button>
@@ -183,7 +182,7 @@ const challenges = [
     <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
       <div>
         <p class="label-technical text-electric-ink">Made by students</p>
-        <h2 class="mt-3 text-h2">Kits do not appear on their own</h2>
+        <h2 class="mt-3 text-h2">Built and tested by students</h2>
         <p class="mt-5 leading-relaxed text-ink-muted">
           Before a camp, students cut chassis, mount motors, run wiring, and test
           every kit individually. A kit that fails on the day costs a camper an
@@ -233,7 +232,7 @@ const challenges = [
 
   {/* --- Next steps ------------------------------------------------------- */}
   <Section tone="soft">
-    <div class="grid gap-6 md:grid-cols-3">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
       {
         [
           {
@@ -243,7 +242,7 @@ const challenges = [
           },
           {
             title: 'How it evolved',
-            body: 'Four generations of the kit, and what each change was trying to fix.',
+            body: 'Every version of the kit, and what each change fixed.',
             href: '/kit/evolution',
           },
           {
@@ -251,8 +250,13 @@ const challenges = [
             body: 'Setup guides, first programs, and troubleshooting by symptom.',
             href: '/kit/tutorials',
           },
+          {
+            title: 'Eaglets Code',
+            body: 'The free app students use to program the robot, with blocks or Python. For Mac and Windows.',
+            href: '/software',
+          },
         ].map((card) => (
-          <div class="flex h-full flex-col rounded-card border border-border bg-white p-7">
+          <div class="flex h-full flex-col rounded-card border border-border bg-white p-6">
             <h3 class="text-h3">{card.title}</h3>
             <p class="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">{card.body}</p>
             <p class="mt-6">

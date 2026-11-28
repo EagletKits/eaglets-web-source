@@ -69,8 +69,7 @@ approved publication, and a public git history is permanent in a way a website
 is not. Removing a name from a page is an edit; removing it from a public
 history is not.
 
-**No brand assets.** The mascot, logo, and wordmark are not licensed. See
-[LICENSE](LICENSE).
+**No brand assets.** The mascot, logo, and wordmark are not licensed. See [LICENSE](LICENSE). The favicons in `public/` are plain blue placeholder squares, there only so the icon links resolve; replace them with your own.
 
 ## Running it
 

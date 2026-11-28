@@ -60,7 +60,8 @@ const facts = [
 
   <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{data.summary}</p>
 
-  <dl class="mt-5 grid gap-x-6 gap-y-2 text-[0.875rem] sm:grid-cols-2">
+  {/* One fact per row: values like the cost run to a sentence, and a two-column grid squeezed them into a narrow strip. */}
+  <dl class="mt-5 grid gap-y-3 border-t border-border pt-4 text-[0.875rem]">
     {
       facts.map((fact) => (
         <div>

@@ -10,7 +10,7 @@ const work = [
   { title: 'Assemble and test kits', body: 'Build kits before a camp and test every one. A kit that fails on the day costs a camper an hour.' },
   { title: 'Learn the curriculum', body: 'Know the lesson well enough to teach it when a student asks something off-script.' },
   { title: 'Help teach coding and electronics', body: 'Work with small groups, mostly by asking questions rather than giving answers.' },
-  { title: 'Prepare materials', body: 'Sort parts, pack boxes, print worksheets, charge batteries. Unglamorous and load-bearing.' },
+  { title: 'Prepare materials', body: 'Sort parts, pack boxes, print worksheets, charge batteries.' },
   { title: 'Support check-in and room setup', body: 'Get the room ready before students arrive and reset it after.' },
   { title: 'Document approved activities', body: 'Photograph and write up programs, within the permission rules.' },
   { title: 'Help with sponsor research and outreach', body: 'Find organizations who might fund or host, and help make the ask.' },
@@ -30,12 +30,12 @@ const expectations = [
 
 <BaseLayout
   title="Volunteer with Eaglets"
-  description="What Eaglets volunteers actually do, what is expected, and how to get started."
+  description="What Eaglets volunteers do, what is expected, and how to get started."
 >
   <PageHero
     eyebrow="Get involved"
     title="Volunteer with Eaglets"
-    intro="Eaglets needs people who will show up, learn the system, and help younger students build with confidence."
+    intro="Volunteers build and test kits, help teach at camps, and help younger students build with confidence."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'Get Involved', href: '/get-involved' },
@@ -48,7 +48,7 @@ const expectations = [
     }}
   />
 
-  <Section eyebrow="The work" title="What volunteers actually do">
+  <Section eyebrow="The work" title="What volunteers do">
     <ul class="grid gap-5 md:grid-cols-2">
       {
         work.map((item) => (
@@ -67,8 +67,7 @@ const expectations = [
       <div>
         <h2 class="text-h2">What is expected</h2>
         <p class="mt-4 leading-relaxed text-ink-muted">
-          Stated plainly, because a volunteer who does not know the expectations
-          cannot meet them.
+          What we ask of every volunteer.
         </p>
         <ul class="mt-7 space-y-3">
           {
@@ -100,8 +99,7 @@ const expectations = [
       <h2 class="text-h2">Ready to start?</h2>
       <p class="mx-auto mt-4 max-w-2xl text-body-lg text-ink-muted">
         Email us and tell us a bit about yourself: your grade, whether you have
-        done anything with robotics or code before, and how much time you can
-        realistically give. No experience needed for most of what we do.
+        done anything with robotics or code before, and how much time you can give. No experience needed for most of what we do.
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <Button
@@ -112,7 +110,7 @@ const expectations = [
           Email us about volunteering
         </Button>
         <Button href="/get-involved/officers" size="lg" variant="secondary">
-          Or apply for an officer role
+          View leadership role availability
         </Button>
       </div>
     </div>

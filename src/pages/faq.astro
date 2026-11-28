@@ -41,7 +41,7 @@ const updated = new Intl.DateTimeFormat('en-US', {
   <PageHero
     eyebrow="Questions"
     title="Frequently asked questions"
-    intro="The questions families email us most. If a specific program differs from an answer here, that program's page is the one to trust."
+    intro="The questions families email us most. If a program’s own page says something different, follow the program page."
     breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
     updated={updated}
   />
@@ -66,8 +66,7 @@ const updated = new Intl.DateTimeFormat('en-US', {
     <div class="rounded-card border border-border bg-white p-8 text-center sm:p-12">
       <h2 class="text-h2">Still not sure?</h2>
       <p class="mx-auto mt-4 max-w-2xl text-body-lg text-ink-muted">
-        Ask us directly. There is no question too basic. If something on this
-        site is unclear, that is a problem with the site, not with you.
+        Ask us directly. There is no question too basic.
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <Button href="/contact" size="lg">Contact us</Button>
@@ -87,7 +86,7 @@ const updated = new Intl.DateTimeFormat('en-US', {
           href={href('/contact')}
           class="underline decoration-1 underline-offset-4 hover:text-electric-ink"
           >Tell us</a
-        > and we would rather fix it than have it mislead the next family.
+        > so we can fix it.
       </p>
     </div>
   </Section>

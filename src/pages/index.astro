@@ -10,6 +10,7 @@ import { href, externalLinkAttrs } from '../lib/paths';
 import { acceptingPrograms } from '../lib/programs';
 import { visible } from '../lib/content';
 import { SITE_TAGLINE } from '../lib/site';
+import { RELEASE, SOFTWARE_NAME } from '../lib/software';
 
 // Section 8.2: show no more than three program cards.
 const programs = acceptingPrograms(await getCollection('programs')).slice(0, 3);
@@ -29,34 +30,10 @@ const story = stories[0];
   {/* --- Section 2: Hero ------------------------------------------------- */}
   <section class="relative overflow-hidden border-b border-border bg-surface">
     {/*
-      Section 6.2 asks for graphic lines that suggest robot paths. Purely
-      decorative, hidden from assistive technology, and it does not animate —
-      Section 6.7 allows a single trace on load, which is added only once a real
-      hero image exists to trace across.
+      Section 6.2's dashed "robot path" lines were removed in November 2026:
+      behind body copy they read as noise rather than an accent. The kit and
+      camp photography carries the page instead.
     */}
-    {/*
-      Hidden below lg. At narrow widths the single-column hero puts this path
-      directly behind the body copy, and a dashed line running through a
-      paragraph reads as a rendering fault rather than an accent.
-    */}
-    <svg
-      class="pointer-events-none absolute inset-0 hidden h-full w-full opacity-[0.07] lg:block"
-      aria-hidden="true"
-      preserveAspectRatio="none"
-      viewBox="0 0 1200 600"
-      fill="none"
-    >
-      <path
-        d="M-40 480 H320 V300 H600 V420 H900 V180 H1240"
-        stroke="var(--color-midnight)"
-        stroke-width="2"
-        stroke-dasharray="10 12"
-      ></path>
-      <circle cx="320" cy="300" r="6" fill="var(--color-midnight)"></circle>
-      <circle cx="600" cy="420" r="6" fill="var(--color-midnight)"></circle>
-      <circle cx="900" cy="180" r="6" fill="var(--color-midnight)"></circle>
-    </svg>
-
     <div
       class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-28 lg:px-8"
     >
@@ -71,9 +48,9 @@ const story = stories[0];
         </p>
 
         <div class="mt-9 flex flex-wrap items-center gap-4">
-          <Button href="/programs" size="lg">Explore Programs</Button>
+          <Button href="/programs" size="lg">Explore programs</Button>
           <Button href="/programs/host" size="lg" variant="secondary">
-            Bring Eaglets to Your School
+            Bring Eaglets to your school
           </Button>
         </div>
 
@@ -104,8 +81,8 @@ const story = stories[0];
   {/* --- Section 3: The model in three steps ----------------------------- */}
   <Section
     eyebrow="How it works"
-    title="Nothing arrives assembled"
-    intro="Every camp runs the same loop. A student builds the robot, programs it, watches it fail at something, and works out why. The failing is not a setback in the plan; it is the plan."
+    title="How a camp works"
+    intro="Every camp follows the same three steps. Students build the robot, program it, then test it, find what breaks and fix it."
   >
     <ol class="grid gap-6 md:grid-cols-3">
       {
@@ -125,19 +102,19 @@ const story = stories[0];
           {
             step: 'Test',
             label: 'Iterate',
-            body: 'Run the challenge, find where it breaks, change one thing, run it again. Debugging is where the understanding actually forms.',
+            body: 'Run the challenge, find where it breaks, change one thing, run it again. Most of the learning happens while debugging.',
             asset: 'impactRobotChallenge' as const,
           },
         ].map((card, i) => (
-          <li class="flex flex-col rounded-card border border-border bg-white p-6 shadow-card">
+          <li class="flex flex-col">
             <Figure
               asset={card.asset}
               ratio="wide"
-              class="mb-6"
+              class="mb-5 overflow-hidden rounded-card"
               sizes="(min-width: 768px) 33vw, 100vw"
             />
             <p class="label-technical">
-              Step {i + 1}: {card.label}
+              Step {i + 1}
             </p>
             <h3 class="mt-2 text-h3">{card.step}</h3>
             <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">{card.body}</p>
@@ -151,8 +128,8 @@ const story = stories[0];
   <Section
     tone="soft"
     eyebrow="Programs"
-    title="What is running now"
-    intro="Every card states its registration status plainly. You should never have to email us to find out whether something is still open."
+    title="Current and upcoming programs"
+    intro="Each program shows whether registration is open, so you never have to email to find out."
   >
     {
       programs.length > 0 ? (
@@ -163,12 +140,42 @@ const story = stories[0];
                 <ProgramCard program={program} />
               </li>
             ))}
+            {/*
+              With fewer than three programs open, a lone card in a three-column
+              row reads as a page that failed to load. Fill the row with the two
+              next steps a visitor is most likely to want instead.
+            */}
+            {programs.length < 3 && (
+              <li class="flex h-full flex-col justify-between rounded-card border border-border bg-white p-6">
+                <div>
+                  <h3 class="text-h3">Past programs</h3>
+                  <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
+                    Camps we have run, with where they were held and what students built.
+                  </p>
+                </div>
+                <p class="mt-6">
+                  <a href={href('/programs')} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4 hover:text-electric-ink-strong">
+                    See all programs
+                  </a>
+                </p>
+              </li>
+            )}
+            {programs.length < 2 && (
+              <li class="flex h-full flex-col justify-between rounded-card border border-border bg-white p-6">
+                <div>
+                  <h3 class="text-h3">Host a camp</h3>
+                  <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
+                    Have the students and the room? We bring the kits, curriculum and instructors.
+                  </p>
+                </div>
+                <p class="mt-6">
+                  <a href={href('/programs/host')} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4 hover:text-electric-ink-strong">
+                    Plan a program
+                  </a>
+                </p>
+              </li>
+            )}
           </ul>
-          <div class="mt-10">
-            <Button href="/programs" variant="secondary">
-              See all programs
-            </Button>
-          </div>
         </>
       ) : (
         /*
@@ -203,12 +210,11 @@ const story = stories[0];
 
       <div>
         <p class="label-technical">The kit</p>
-        <h2 class="mt-3 text-h2">The kit is the classroom</h2>
+        <h2 class="mt-3 text-h2">A robot built to be understood</h2>
         <p class="mt-4 text-body-lg text-ink-muted">
-          Students design this robot to be taken apart and understood, which is a
-          different goal from making it easy to assemble. The wiring stays
-          visible. The components stay reachable. Every part exists to give a
-          camper something to ask about.
+          Eaglets students design the kit themselves, and they design it to be
+          taken apart. The wiring stays visible and every part is within reach,
+          so campers can see how each piece connects to the next.
         </p>
 
         {/*
@@ -236,17 +242,41 @@ const story = stories[0];
               */
               { label: 'Breadboard and circuits', body: 'Makes every connection visible.' },
             ].map((item) => (
-              <li class="rounded-card border border-border bg-white p-4">
-                <p class="label-technical text-electric-ink">{item.label}</p>
-                <p class="mt-1.5 text-[0.9375rem] text-ink-muted">{item.body}</p>
+              <li class="border-t border-border pt-3">
+                <p class="font-semibold text-ink">{item.label}</p>
+                <p class="mt-1 text-[0.9375rem] text-ink-muted">{item.body}</p>
               </li>
             ))
           }
         </ul>
 
         <div class="mt-8">
-          <Button href="/kit">Explore the Kit</Button>
+          <Button href="/kit">Explore the kit</Button>
         </div>
+      </div>
+    </div>
+  </Section>
+
+  {/* --- Software: Eaglets Code ------------------------------------------ */}
+  <Section tone="soft">
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+      <div>
+        <p class="label-technical">Software</p>
+        <h2 class="mt-3 text-h2">Program it with {SOFTWARE_NAME}</h2>
+        <p class="mt-4 text-body-lg text-ink-muted">
+          Our own app for the kit. Students start by snapping blocks together,
+          then switch to the Python those blocks make, and send it to the robot
+          over USB. It also sets up a new robot, with no internet needed.
+        </p>
+        <p class="mt-4 text-ink-muted">
+          Free for Mac and Windows. Version {RELEASE.version}.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href="/software">Download {SOFTWARE_NAME}</Button>
+        </div>
+      </div>
+      <div class="overflow-hidden rounded-card border border-border bg-white shadow-card-lift">
+        <Figure asset="softwareBlocksSimulator" ratio="natural" sizes="(min-width: 1024px) 55vw, 100vw" />
       </div>
     </div>
   </Section>
@@ -255,8 +285,8 @@ const story = stories[0];
   <Section
     tone="inverse"
     eyebrow="Impact"
-    title="What the record actually shows"
-    intro="We publish what outside sources and our own records will support, and stop there. Where a number is still being reconciled, we say so rather than round it up."
+    title="Our record so far"
+    intro="We only publish what our own records or outside reporting can back up. Where a number is still being checked, we say so."
   >
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
       <div>
@@ -344,7 +374,7 @@ const story = stories[0];
     <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div>
         <p class="label-technical text-electric-ink">For schools and organizations</p>
-        <h2 class="mt-3 text-h2">We travel to the students</h2>
+        <h2 class="mt-3 text-h2">Bring a camp to your school</h2>
         <p class="mt-4 max-w-xl text-body-lg text-ink-muted">
           Camps hosted in partner communities are free for the students who
           attend. If you have the room and the students but not the equipment
@@ -368,7 +398,7 @@ const story = stories[0];
         </dl>
 
         <div class="mt-9">
-          <Button href="/programs/host" size="lg">Plan a Program</Button>
+          <Button href="/programs/host" size="lg">Plan a program</Button>
         </div>
       </div>
 
@@ -383,8 +413,8 @@ const story = stories[0];
   {/* --- Section 8: Get involved ----------------------------------------- */}
   <Section
     eyebrow="Get involved"
-    title="Three ways to be part of this"
-    intro="Eaglets works because students turn up and do the work, and because schools and sponsors make it possible for them to."
+    title="Get involved"
+    intro="Eaglets runs on high school students who build and teach, and on the schools and sponsors who make the camps possible."
   >
     <ul class="grid gap-6 md:grid-cols-3">
       {
@@ -396,9 +426,9 @@ const story = stories[0];
             href: '/get-involved/officers',
           },
           {
-            title: 'Take an officer role',
-            body: 'Officers own the technical, financial, and programme sides of an organization that genuinely depends on them. Several seats are open.',
-            action: 'See open roles',
+            title: 'Leadership roles',
+            body: 'Officers own the technical, financial, and programme sides of an organization that depends on them. All current roles are filled.',
+            action: 'View role availability',
             href: '/get-involved/officers',
           },
           {
@@ -408,7 +438,7 @@ const story = stories[0];
             href: '/get-involved/sponsor',
           },
         ].map((card) => (
-          <li class="flex h-full flex-col rounded-card border border-border bg-white p-7 shadow-card">
+          <li class="flex h-full flex-col rounded-card border border-border bg-white p-6">
             <h3 class="text-h3">{card.title}</h3>
             <p class="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">
               {card.body}
@@ -453,21 +483,16 @@ const story = stories[0];
   }
 
   {/* --- Section 10: Final call to action -------------------------------- */}
-  <section class="bg-midnight">
-    <div class="mx-auto max-w-7xl px-4 py-24 text-center sm:px-6 lg:px-8">
-      <h2 class="mx-auto max-w-3xl text-h1 text-white">
-        Start with one robot and one student
-      </h2>
-      <p class="mx-auto mt-5 max-w-2xl text-body-lg text-sky/85">{SITE_TAGLINE}</p>
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-        <Button href="/programs" size="lg" variant="inverse">Explore Programs</Button>
-        <Button
-          href="/programs/host"
-          size="lg"
-          variant="ghost"
-          class="!text-white ring-1 ring-inset ring-white/30 hover:!bg-white/10"
-        >
-          Bring Eaglets to Your School
+  <section class="border-t border-border bg-surface">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-h2">Bring robotics to your students</h2>
+        <p class="mt-3 text-body-lg text-ink-muted">{SITE_TAGLINE}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <Button href="/programs" size="lg">Explore programs</Button>
+        <Button href="/programs/host" size="lg" variant="secondary">
+          Bring Eaglets to your school
         </Button>
       </div>
     </div>

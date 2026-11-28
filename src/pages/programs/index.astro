@@ -72,7 +72,7 @@ const publicStatuses = (
     tone="soft"
     eyebrow="Reading a program"
     title="What each status means"
-    intro="Every program carries exactly one status, and each status has one next step. No guessing whether something is still open."
+    intro="Each program has one status, and each status has one next step."
   >
     <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
       {
@@ -96,7 +96,7 @@ const publicStatuses = (
   </Section>
 
   {/* --- What a session looks like ---------------------------------------- */}
-  <Section eyebrow="In the room" title="What a session actually looks like">
+  <Section eyebrow="In the room" title="What a session looks like">
     <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
       <Figure
         asset="heroStudentsWorking"
@@ -112,9 +112,7 @@ const publicStatuses = (
         </p>
         <p class="mt-5 leading-relaxed text-ink-muted">
           The instructors are high school students, a few years older than the
-          campers. That gap turns out to matter: a nine-year-old watching
-          somebody closer to their own age debug a circuit reaches "I could do
-          that" much faster than they would watching an adult do it perfectly.
+          campers. Seeing someone only a few years older debug a circuit makes it easier for a camper to picture doing it themselves.
         </p>
       </div>
     </div>
@@ -148,7 +146,7 @@ const publicStatuses = (
           },
           {
             name: 'Demonstration and hands-on station',
-            body: 'For STEM nights and community events. Shorter, higher throughput, less depth.',
+            body: 'For STEM nights and community events. Shorter sessions for more students, with less depth.',
           },
         ].map((f) => (
           <li class="rounded-card border border-border bg-white p-6 shadow-card">
@@ -217,7 +215,7 @@ const publicStatuses = (
         tone="soft"
         eyebrow="Archive"
         title="Past programs"
-        intro="What Eaglets has actually delivered, kept online as a record rather than removed."
+        intro="Programs Eaglets has run, kept here as a record."
       >
         <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {past.map((program) => (
@@ -241,7 +239,7 @@ const publicStatuses = (
         organizations to bring hands-on robotics to students where they are.
       </p>
       <div class="mt-8">
-        <Button href="/programs/host" size="lg" variant="inverse">Plan a Program</Button>
+        <Button href="/programs/host" size="lg" variant="inverse">Plan a program</Button>
       </div>
     </div>
   </section>

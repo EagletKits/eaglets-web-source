@@ -164,6 +164,30 @@ export const MEDIA = {
     driveFileId: 'EXAMPLE_ID',
     brief: 'The circuit board students designed, as a board layout.',
   },
+  /* Screenshots of the Eaglets Code app: interface only, no people. */
+  softwareBlocksSimulator: {
+    file: '06-software/eaglets-code-app-blocks-simulator.jpg',
+    alt:
+      'Eaglets Code in Blocks mode. An "Obstacle Detection" program built from coloured blocks ' +
+      'drives forward with green lights until something is closer than 15 cm, then stops and ' +
+      'turns the lights red. On the right, the Simulator shows a practice robot driving across ' +
+      'a grid toward a box, with its eight LEDs lit green.',
+    permission: 'cleared',
+    sourceEvent: 'Screenshot of Eaglets Code 1.1.0',
+    driveFileId: 'none (screenshot of the app)',
+    brief: 'Eaglets Code in Blocks mode, with the Simulator running.',
+  },
+  softwareCodeShell: {
+    file: '06-software/eaglets-code-app-code-shell.jpg',
+    alt:
+      'Eaglets Code in Code mode, showing the same program as MicroPython. Below the editor, ' +
+      'the Shell has answered 2 + 2 with 4 and printed "Hello from the robot!". The robot ' +
+      'panel on the right says Connected, with Files and Disconnect buttons.',
+    permission: 'cleared',
+    sourceEvent: 'Screenshot of Eaglets Code 1.1.0',
+    driveFileId: 'none (screenshot of the app)',
+    brief: 'Eaglets Code in Code mode, with the Shell.',
+  },
   heroMentorAndStudent: {
     file: '01-homepage-release-check-required/hero-mentor-and-student-building-robot.jpg',
     alt: 'An Eaglets student instructor helps a younger student connect components on a robot kit.',

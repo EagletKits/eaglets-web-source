@@ -23,7 +23,7 @@ const values = [
   },
   {
     name: 'Innovation',
-    body: 'The team tests its hardware, software, curriculum, and teaching methods, and changes them based on what actually happened in the room.',
+    body: 'The team tests its hardware, software, curriculum, and teaching methods, and improves them based on what happens at camps.',
   },
 ];
 ---
@@ -31,7 +31,7 @@ const values = [
 <BaseLayout title="About Eaglets" description={SITE_DESCRIPTION}>
   <PageHero
     eyebrow="About"
-    title="Students build the robots. Students teach the next generation."
+    title="About Eaglets"
     intro={SITE_DESCRIPTION}
     breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
   />
@@ -49,8 +49,7 @@ const values = [
         <p class="mt-5 leading-relaxed text-ink-muted">
           That project grew into student-led camps, curriculum, outreach, and a
           continuing effort to make robotics education more accessible. The kit
-          has been through several generations since. Each one was built because the
-          last one taught the team something.
+          has been through several generations since. Each version fixed problems the team found in the one before.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <Button href="/about/story-values">Our story and values</Button>
@@ -62,7 +61,7 @@ const values = [
   </Section>
 
   {/* --- Values ----------------------------------------------------------- */}
-  <Section tone="soft" eyebrow="Values" title="What we hold ourselves to">
+  <Section tone="soft" eyebrow="Values" title="Our values">
     <ul class="grid gap-6 md:grid-cols-2">
       {
         values.map((value) => (
@@ -76,7 +75,7 @@ const values = [
   </Section>
 
   {/* --- How students lead ------------------------------------------------ */}
-  <Section eyebrow="The model" title="What “student-led” actually means here">
+  <Section eyebrow="The model" title="What student-led means">
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
       {
         [
@@ -94,9 +93,7 @@ const values = [
     </div>
 
     <p class="mt-8 max-w-3xl leading-relaxed text-ink-muted">
-      Adults are involved where they should be: supervision, safety, and the
-      things a student cannot legally sign. The engineering and the teaching are
-      not among them.
+      Adults handle supervision, safety, and anything that needs an adult’s signature. Students do the engineering and the teaching.
     </p>
   </Section>
 

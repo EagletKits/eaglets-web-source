@@ -20,8 +20,8 @@ const resources = visible(await getCollection('resources')).filter((r) =>
 >
   <PageHero
     eyebrow="Resources"
-    title="When the robot will not cooperate"
-    intro="Organized by what is actually happening in front of you, not by which chapter it belongs to."
+    title="Troubleshooting"
+    intro="Organized by symptom: start with what you are seeing."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'Resources', href: '/resources' },
@@ -47,27 +47,23 @@ const resources = visible(await getCollection('resources')).filter((r) =>
 
   <Section tone="soft">
     <div class="max-w-3xl">
-      <h2 class="text-h2">The order worth checking</h2>
+      <h2 class="text-h2">Where to start</h2>
       <p class="mt-4 leading-relaxed text-ink-muted">
         Almost every fault is one of three things: power, a connection, or code
         doing exactly what you wrote rather than what you meant. Work through
-        them in that order. It is faster than starting with the most interesting
-        theory, and the interesting theory is rarely the right one.
+        them in that order.
       </p>
       <p class="mt-5 leading-relaxed text-ink-muted">
-        Two failures are worth knowing about in advance, because neither
-        announces itself clearly. A weak battery does not look like a flat one.
-        the wheel simply resists more in one direction than the other, which you
+        Two problems are easy to miss. A weak battery does not look like a flat one: the wheel simply resists more in one direction than the other, which you
         can feel by hand before you reach for a meter. And if your computer
         cannot see the Pico at all, the usual cause is not the cable but the
         board shorting through the breadboard beneath it.
       </p>
       <p class="mt-5 leading-relaxed text-ink-muted">
-        Error messages deserve more patience than they usually get. They
+        Read error messages carefully. They
         generally state what is wrong on the first line and where it happened on
         the next. In Python, indentation groups lines the way brackets do
-        elsewhere, so an inconsistent indent is a real syntax error rather than
-        an untidy habit, and a tab followed by a space will fail even though it
+        elsewhere, so an inconsistent indent is a real syntax error, and a tab followed by a space will fail even though it
         looks correct.
       </p>
     </div>
