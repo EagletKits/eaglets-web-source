@@ -93,9 +93,13 @@ jobs:
         with:
           path: dist
 
+  # This repository is a public mirror with placeholder content and no Pages
+  # site, so deploying is opt-in: set the repository variable DEPLOY_PAGES to
+  # "true" (Settings > Secrets and variables > Actions > Variables) in a fork
+  # that should publish. The checks above run either way.
   deploy:
     needs: verify
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_PAGES == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

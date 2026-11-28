@@ -101,6 +101,10 @@ Deployment target is set in [`astro.config.mjs`](astro.config.mjs) via
 is a two-variable change. Internal links go through `href()` in
 [`src/lib/paths.ts`](src/lib/paths.ts) rather than being written by hand.
 
+CI runs every check on each push. Publishing to GitHub Pages is off in this
+repository; in a fork, enable Pages and set the Actions variable
+`DEPLOY_PAGES` to `true`.
+
 ## Reusing this for your own organization
 
 It is set up for that. Replace `src/content/` with your own entries, swap the
